@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="auditlog.Chatter" t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//t[@name='chatter-topbar-left-buttons']/button[1]" position="before">
+            <button class="o-mail-Chatter-activity btn btn-info text-nowrap me-1" t-att-class="{ 'my-2': !props.compactHeight }"
+                    t-on-click="() => this.onClickAuditLog()">
+                Audit Log
+            </button>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="quality_point_view_form" model="ir.ui.view">
+        <field name="name">quality_point_view_form</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header>
+                    <button name="generate_quality_check_step" type="object"
+                            string="Generate Quality Check Step"
+                            class="btn btn-outline-primary"
+                            invisible="is_quality_check_step_generated"/>
+                </header>
+            </sheet>
+            <field name="product_ids" position="before">
+                <field name="quality_check_step"/>
+                <field name="is_quality_check_step_generated" invisible="1"/>
+            </field>
+            <field name="product_ids" position="attributes">
+                <attribute name="domain">[('quality_check_step', '=', quality_check_step)]</attribute>
+            </field>
+            <notebook position="inside">
+                <page name="Ground Check" invisible="not quality_point_line_ids or not is_quality_check_step_generated">
+                    <field name="quality_point_line_ids">
+                        <list create="0" delete="0">
+                            <field name="step"/>
+                            <field name="responsible_id"/>
+                            <field name="checked" optional="hide"/>
+                            <field name="state"/>
+                            <field name="remark"/>
+                            <button type="object" name="action_checked" string="Check" class="btn btn-primary"
+                                    invisible="checked"/>
+                            <button type="object" name="action_not_ok" string="Not OK" class="btn btn-primary"
+                                    invisible="state"/>
+                            <button type="object" name="action_ok" string="OK" class="btn btn-primary"
+                                    invisible="state"/>
+                        </list>
+                        <form>
+                            <header>
+                                <button type="object" name="action_checked" string="Check" class="btn btn-primary"
+                                        invisible="checked"/>
+                                <button type="object" name="action_not_ok" string="Not OK" class="btn btn-primary"
+                                        invisible="state"/>
+                                <button type="object" name="action_ok" string="OK" class="btn btn-primary"
+                                        invisible="state"/>
+                            </header>
+                            <group>
+                                <group>
+                                    <field name="step"/>
+                                    <field name="responsible_id"/>
+                                </group>
+                                <group>
+                                    <field name="checked"/>
+                                    <field name="state"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="remark"/>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

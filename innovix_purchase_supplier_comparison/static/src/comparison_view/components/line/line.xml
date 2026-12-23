@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="innovix_purchase_supplier_comparison.Line">
+       <div class="d-flex mx-2">
+            <h5 class="mx-2"><b><t t-out="label"/></b></h5>
+            <h5 class="mx-2">:</h5>
+            <h5 class="mx-2"><t t-out="value"/></h5>
+        </div>
+    </t>
+</templates>

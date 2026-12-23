@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_quant_tree_inventory_editable_inherited_stock_internal" model="ir.ui.view">
+            <field name="name">stock.quant.form.inherited.stock.internal</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_uom_id']" position="before">
+                    <field name="current_cost"/>
+                    <field name="submit_cost"/>
+                    <field name="approve_cost"/>
+                    <field name="approve_state"/>
+                </xpath>
+                <xpath expr="//field[@name='product_id']" position="before">
+                    <field name="product_code"/>
+                </xpath>
+                <xpath expr="//field[@name='product_id']" position="replace">
+                    <field name="product_id" readonly="context.get('single_product', False) or id" force_save="1"
+                           options="{'no_create': True}" widget="many2one" context="{'display_default_code': False}"/>
+                </xpath>
+                <!--                <xpath expr="//button[@name='action_apply_inventory']" position="attributes">-->
+                <!--                    <attribute name="invisible">approve_state != 'approve' or not inventory_quantity_set</attribute>-->
+                <!--                </xpath>-->
+                <!--                <xpath expr="//button[@name='action_apply_inventory']" position="after">-->
+                <!--                    <button name="action_approve_inventory" type="object" string="Approve" groups="account.group_account_manager" class="btn btn-link" icon="fa-check" invisible="approve_state != 'draft'"/>-->
+                <!--                </xpath>-->
+                <!--                <xpath expr="//field[@name='quantity']" position="after">-->
+                <!--                    <field name="allow_uom_qty" optional="hide"/>-->
+                <!--                </xpath>-->
+            </field>
+        </record>
+
+        <record id="view_stock_quant_tree_editable_inherited_stock_internal" model="ir.ui.view">
+            <field name="name">stock.quant.form.inherited.stock.internal</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="before">
+                    <field name="product_code"/>
+                </xpath>
+                <xpath expr="//field[@name='product_id']" position="replace">
+                    <field name="product_id" readonly="context.get('single_product', False) or id" force_save="1"
+                           options="{'no_create': True}" widget="many2one" context="{'display_default_code': False}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_stock_quant_tree_inherit_lot_measurement" model="ir.ui.view">
+            <field name="name">stock.quant.tree.inherit.lot.measurement</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='lot_id']" position="after">
+                    <field name="total_meter"/>
+                    <field name="meter_pr_mt"/>
+                    <field name="total_ft"/>
+                    <field name="ft_per_mt"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

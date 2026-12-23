@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_form_purchase_stock_price_revaluation" model="ir.ui.view">
+        <field name="name">account.move.form.purchase.stock.price.revaluation</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_purchase_price_revaluation" type="object"
+                        class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="not purchase_stock_revaluation_id">
+                    <field name="purchase_price_revaluation_count"
+                           string="Stock Revaluation" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="purchase_stock_revaluation_source_id"
+                       invisible="not purchase_stock_revaluation_source_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_category_form_purchase_stock_revaluation" model="ir.ui.view">
+        <field name="name">product.category.form.purchase.stock.revaluation</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="stock_account.view_category_property_form"/>
+        <field name="arch" type="xml">
+            <field name="property_stock_account_output_categ_id" position="after">
+                <field name="property_cogs_shortage_account_categ_id"
+                       options="{'no_create': True}"
+                       required="property_valuation == 'real_time'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_inherit_packing_lists" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.packing</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_packing_lists" type="object" string="Create Packing Lists" class="btn-info"
+                        invisible="state not in ('purchase','done') or is_finish_packing_lists or has_subcontract"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_packing" type="object" class="oe_stat_button" icon="fa-list"
+                        invisible="packing_count == 0 or has_subcontract">
+                    <field name="packing_count" widget="statinfo" string="Packing Lists"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='effective_date']" position="after">
+                <field name="is_finish_packing_lists" invisible="1"/>
+                <field name="has_subcontract" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@id='bid_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@id='draft_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="after">
+                <field name="tolerance_amt" invisible="1"/>
+                <field name="tolerance_available_amt" optional="hide"/>
+                <field name="done_packing_qty" column_invisible="1"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="view_purchase_order_form_inherit_packing_lists_for_resupply" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.packing.resupply</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_view_picking']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']" position="replace">
+                <button name="action_view_picking"
+                    string="Receive Products" class="oe_highlight" type="object"
+                    invisible="not has_subcontract"
+                    data-hotkey="y" groups="stock.group_stock_user">
+                    <field name="incoming_picking_count" widget="statinfo" string="Receipts" help="Incoming Shipments"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_sale_return_form_inherited_allow_uom_control" model="ir.ui.view">
+            <field name="name">stock.sale.return.form.inherited.allow.uom.control</field>
+            <field name="model">stock.sale.return</field>
+            <field name="inherit_id" ref="stock_return_enhancement.view_stock_sale_return_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='return_line_ids']/list/field[@name='balance']" position="after">
+                    <field name="allow_uom_ids" widget="many2many_tags" column_invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_view_partner_form_partner_sequence" model="ir.ui.view">
+        <field name="name">res.partner.form.partner.sequence</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_address_format')]"
+                   position="after">
+                <field name="partner_type_id" required="True"  domain="[('partner_type', 'in', supplier_rank > 0 and ('supplier',None) or ('customer',None))]" readonly="state == 'approved'"/>
+                <field name="code" />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_tree_inherited_base_internal" model="ir.ui.view">
+        <field name="name">res.partner.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="partner_type_id" widget="badge" optional="show" decoration-danger="is_license_expired"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Primary form = alternative root view. Used only when the action below selects it. -->
+  <record id="view_account_asset_expense_form" model="ir.ui.view">
+    <field name="name">account.asset.expense.form.primary</field>
+    <field name="model">account.asset</field>
+    <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+    <field name="mode">primary</field>
+    <field name="priority" eval="50"/>
+    <field name="arch" type="xml">
+
+      <!-- Title -->
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Expense Recognition</attribute>
+      </xpath>
+      <xpath expr="//form/sheet/notebook/page[@name='main_page']" position="attributes">
+        <attribute name="string">Deferred Expense</attribute>
+      </xpath>
+
+      <!-- Internal helper -->
+      <xpath expr="//sheet" position="inside">
+        <field name="asset_type" invisible="1"/>
+      </xpath>
+
+      <!-- Labels and wording -->
+      <xpath expr="//button[@name='compute_depreciation_board']" position="attributes">
+        <attribute name="string">Compute Expense</attribute>
+      </xpath>
+      <xpath expr="//button[@name='action_asset_modify']" position="attributes">
+        <attribute name="string">Modify Expense</attribute>
+      </xpath>
+      <xpath expr="//page[@name='related_items']" position="attributes">
+        <attribute name="string">Related Expenses</attribute>
+      </xpath>
+      <xpath expr="//label[@name='name_label']" position="attributes">
+        <attribute name="string">Deferred Expense name</attribute>
+      </xpath>
+      <xpath expr="//label[@name='model_name_label']" position="attributes">
+        <attribute name="string">Deferred Expense Model name</attribute>
+      </xpath>
+      <xpath expr="//page[@name='depreciation_board']" position="attributes">
+        <attribute name="string">Expense Board</attribute>
+      </xpath>
+
+      <!-- Account fields: allow any account -->
+      <xpath expr="//page[@name='main_page']//field[@name='account_depreciation_id']" position="attributes">
+        <attribute name="string">Deferred Expense Account</attribute>
+        <attribute name="domain">[]</attribute>
+        <attribute name="help">Account used to recognize the revenue</attribute>
+      </xpath>
+
+      <xpath expr="//page[@name='main_page']//field[@name='account_depreciation_expense_id']" position="attributes">
+        <attribute name="string">Expense Account</attribute>
+        <attribute name="domain">[]</attribute>
+        <attribute name="help">Account used to record the deferred income</attribute>
+      </xpath>
+      <xpath expr="//page[@name='main_page']//field[@name='account_asset_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+<!--      <xpath expr="//field[@name='account_depreciation_id']" position="attributes">-->
+<!--        <attribute name="string">Deferred Expense Account</attribute>-->
+<!--        <attribute name="domain">[]</attribute>-->
+<!--        <attribute name="help">Account used to record the deferred expense</attribute>-->
+<!--      </xpath>-->
+
+      <!-- Amount labels -->
+      <xpath expr="//field[@name='book_value']" position="attributes">
+        <attribute name="string">Deferred Expense Amount</attribute>
+      </xpath>
+
+      <!-- Model selection restricted to Expense models -->
+      <xpath expr="//field[@name='model_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+        <attribute name="context">{'default_asset_type': 'expense'}</attribute>
+      </xpath>
+      <xpath expr="//field[@name='asset_group_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+        <attribute name="context">{'default_asset_type': 'expense'}</attribute>
+      </xpath>
+      <xpath expr="//field[@name='account_asset_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+
+      <!-- Board column headers -->
+      <xpath expr="//field[@name='depreciation_move_ids']/list" position="attributes">
+        <attribute name="string">Expense Lines</attribute>
+      </xpath>
+      <xpath expr="//field[@name='depreciation_move_ids']//field[@name='date']" position="attributes">
+        <attribute name="string">Expense Date</attribute>
+      </xpath>
+      <xpath expr="//field[@name='depreciation_move_ids']//field[@name='asset_depreciated_value']" position="attributes">
+        <attribute name="string">Cumulative Expense</attribute>
+      </xpath>
+      <xpath expr="//field[@name='depreciation_move_ids']//field[@name='depreciation_value']" position="attributes">
+        <attribute name="string">Expense</attribute>
+      </xpath>
+      <xpath expr="//field[@name='depreciation_move_ids']//field[@name='asset_remaining_value']" position="attributes">
+        <attribute name="string">Next Period Expense</attribute>
+      </xpath>
+
+      <!-- Source move lines for Expenses: debit lines -->
+      <xpath expr="//field[@name='original_move_line_ids']" position="attributes">
+        <attribute name="domain">[('credit', '=', 0), ('move_id.state', '=', 'posted')]</attribute>
+      </xpath>
+      <xpath expr="//field[@name='method']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='salvage_value_pct']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="sheet/group[1]/group[2]/field[@name='account_asset_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//group[@name='asset_values']/field[@name='asset_code']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//group[@name='asset_values']/field[@name='old_code']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//form/sheet/notebook/page[@name='main_page']/group/group[3]" position="attributes">
+        <attribute name="string">Method</attribute>
+      </xpath>
+      <xpath expr="//form/sheet/notebook/page[@name='main_page']/group/group[3]/field[@name='method']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Expense list -->
+  <record id="view_account_asset_expense_list" model="ir.ui.view">
+    <field name="name">account.asset.expense.list</field>
+    <field name="model">account.asset</field>
+    <field name="arch" type="xml">
+      <list string="Deferred Expenses">
+        <field name="name"/>
+        <field name="acquisition_date"/>
+        <field name="value_residual" widget="monetary"/>
+        <field name="currency_id"/>
+        <field name="company_id"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Action for Deferred Expenses, using the primary form above -->
+  <record id="action_account_asset_expense_form" model="ir.actions.act_window">
+    <field name="name">Deferred Expenses</field>
+    <field name="res_model">account.asset</field>
+    <field name="domain">[('state','!=','model'), ('asset_type','=','expense')]</field>
+    <field name="context">{'default_asset_type': 'expense'}</field>
+    <field name="view_mode">list,form,graph,pivot,kanban</field>
+    <field name="view_ids" eval="[(5,0,0),
+      (0,0,{'view_mode':'list','view_id':ref('view_account_asset_expense_list')}),
+      (0,0,{'view_mode':'form','view_id':ref('view_account_asset_expense_form')})]"/>
+  </record>
+
+  <!-- Models (templates) for Deferred Expenses -->
+  <record id="action_account_expense_model_form" model="ir.actions.act_window">
+    <field name="name">Deferred Expense Models</field>
+    <field name="res_model">account.asset</field>
+    <field name="domain">[('state','=','model'), ('asset_type','=','expense')]</field>
+    <field name="context">{'default_state':'model','default_asset_type':'expense'}</field>
+    <field name="view_mode">list,form,kanban</field>
+    <field name="view_ids" eval="[(5,0,0),
+      (0,0,{'view_mode':'list','view_id':ref('view_account_asset_expense_list')}),
+      (0,0,{'view_mode':'form','view_id':ref('view_account_asset_expense_form')})]"/>
+  </record>
+</odoo>

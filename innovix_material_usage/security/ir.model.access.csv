@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_material_usage,access.material.usage,model_material_usage,stock.group_stock_user,1,1,1,1
+access_material_usage_line,access.material.usage.line,model_material_usage_line,stock.group_stock_user,1,1,1,1
+access_usage_type,access.usage.type,model_usage_type,,1,1,1,1

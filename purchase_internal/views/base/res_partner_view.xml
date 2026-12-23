@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_partner_form_inherit">
+        <field name="name">view_partner_form_inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="customer_rank" invisible="1" />
+                <field name="date" readonly="state == 'approved'"/>
+<!--                <field name="partner_code" />-->
+                <field name="country_id" readonly="state == 'approved'"/>
+                <field name="nature_of_business" readonly="state == 'approved'"/>
+                <field name="supplier_mill_name" readonly="state == 'approved'"/>
+                <field name="supplier_type_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="registration_no" invisible="not is_company" readonly="state == 'approved'"/>
+                <label for="business_license_from" string="Business License Date" />
+                <div class="o_row">
+                    <field name="business_license_from" nolabel="1" readonly="state == 'approved'"/>
+                    <field name="business_license_to" nolabel="1" readonly="state == 'approved'"/>
+                </div>
+                <field name="tax_registration_code" readonly="state == 'approved'"/>
+                <field name="fax" readonly="state == 'approved'"/>
+                <field name="is_customer"  />
+                <field name="is_vendor" readonly="False" />
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="string">URL</attribute>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page name="main_sale_products" string="Main Sales Product">
+                    <field name="vendor_product_ids" widget="many2many_tags" readonly="state == 'approved'"/>
+                </page>
+            </xpath>
+
+            <xpath
+                expr="//page[@name='sales_purchases']/group/group[@name='misc']/field[@name='industry_id']"
+                position='replace'>
+
+                <field name="new_industry_id" widget="many2many_tags" string='Industry' readonly="state == 'approved'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

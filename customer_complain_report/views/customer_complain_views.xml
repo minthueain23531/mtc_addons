@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="customer_complain_wizard_report" model="ir.ui.view">
+        <field name="name">customer.complain.form</field>
+        <field name="model">customer.complain</field>
+        <field name="arch" type="xml">
+            <form string="Customer Complain Report">
+                <group>
+                    <group>
+                        <field name="company_id" options="{ 'no_create': True, 'no_create_edit': True ,'no_open': True }"/>
+                        <label for="date_from" string="Complain Date"/>
+                        <div class="o_row">
+                            <field name="date_from" nolabel="1"/>
+                            <field name="date_to" nolabel="1"/>
+                        </div>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_report" type="object"
+                            string="View" class="oe_highlight"/>
+                    <button string="Cancel" class="btn btn-default"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_customer_complain_wizard" model="ir.actions.act_window">
+        <field name="name">Customer Complain Wizard</field>
+        <field name="res_model">customer.complain</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_customer_complain"
+              name="Customer Complain Report"
+              parent="crm.crm_menu_report"
+              action="action_customer_complain_wizard"/>
+</odoo>

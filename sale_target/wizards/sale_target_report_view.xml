@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form View for Sale Target Quantity Report -->
+        <record id="view_sale_target_report_wizard" model="ir.ui.view">
+            <field name="name">sale.target.report.form</field>
+            <field name="model">sale.target.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <!-- Company Field -->
+                            <field name="company_id" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+
+                            <!-- From Date and To Date Fields with Labels -->
+                            <label for="from_date" string="From Date" />
+                            <div class="o_row">
+                                <field name="from_date" nolabel="1"/>
+                                <label for="to_date" string="To Date" />
+                                <field name="to_date" nolabel="1"/>
+                            </div>
+
+                            <field name="category_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            <!-- Product Selection with Tags Widget -->
+                            <field name="product_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" />
+
+                            <!-- Sales Teams, and Salesperson -->
+                            <field name="sale_team_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+
+                            <field name="salesperson_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <!-- Footer with Buttons -->
+                    <footer>
+                        <button name="print_report" string="Generate Report" type="object" class="btn-primary"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to Open the Wizard Form -->
+        <record id="action_sale_target_report" model="ir.actions.act_window">
+            <field name="name">Sale Target Report</field>
+            <field name="res_model">sale.target.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menu Item to Access the Report Wizard -->
+        <menuitem
+            action="action_sale_target_report"
+            id="menu_sale_target_report"
+            parent="sale.menu_sale_report"
+        />
+    </data>
+</odoo>

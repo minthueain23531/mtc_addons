@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_stock_revaluation_company_rule" model="ir.rule">
+        <field name="name">Purchase Stock Revaluation: multi-company</field>
+        <field name="model_id" ref="model_purchase_stock_revaluation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="purchase_stock_revaluation_line_company_rule" model="ir.rule">
+        <field name="name">Purchase Stock Revaluation Line: multi-company</field>
+        <field name="model_id" ref="model_purchase_stock_revaluation_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

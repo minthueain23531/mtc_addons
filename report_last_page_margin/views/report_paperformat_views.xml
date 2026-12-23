@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_paperformat_form_last_page_margin" model="ir.ui.view">
+        <field name="name">report.paperformat.form.last.page.margin</field>
+        <field name="model">report.paperformat</field>
+        <field name="inherit_id" ref="base.paperformat_view_form"/>
+        <field name="arch" type="xml">
+            <field name="margin_bottom" position="after">
+                <field name="last_page_bottom_margin_only"/>
+                <field name="other_pages_bottom_margin" invisible="not last_page_bottom_margin_only"/>
+            </field>
+        </field>
+    </record>
+</odoo>

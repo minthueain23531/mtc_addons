@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_multicurrency_revaluation_wizard" model="ir.ui.view">
+        <field name="name">account.multicurrency.revaluation.wizard.view.custom.entries</field>
+        <field name="model">account.multicurrency.revaluation.wizard</field>
+        <field name="inherit_id" ref="account_reports.view_account_multicurrency_revaluation_wizard"/>
+        <field name="arch" type="xml">
+            <field name="expense_provision_account_id" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+            <field name="income_provision_account_id" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

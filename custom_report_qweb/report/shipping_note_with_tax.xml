@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="shipping_tax_template_static">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="tax">
+                <t t-call="custom_report_qweb.custom_external_layout_logo_address">
+                    <t t-set="doc" t-value="tax"/>
+
+                    <div class="page" style="font-family: Arial, 'Pyidaungsu',sans-serif;">
+
+                        <!--                        <div class="text-center"-->
+                        <!--                             style="font-size: 12;font-weight: bold; margin-top: 20px;">SHIPPING-->
+                        <!--                            NOTE-->
+                        <!--                        </div>-->
+                        <!--                        <table-->
+                        <!--                               style="border: 1px solid #000; border-collapse: separate;width:100%;margin-top: 10px">-->
+                        <!--                            <tbody>-->
+                        <!--                                <tr style="font-size:9;">-->
+                        <!--                                    <td style="border: none;width:20%;padding:4px">-->
+                        <!--                                        <b>Customer Code</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;width:2%;">:</td>-->
+                        <!--                                    <td style="border: none;width:43%;">-->
+                        <!--                                        <t t-esc="tax.partner_id.code"/>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;width:20%;">-->
+                        <!--                                        <b>Shipping No</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;width:2%;">:</td>-->
+                        <!--                                    <td style="border: none;width:20%;">-->
+                        <!--                                        <t t-esc="tax.name"/>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                                <tr style="font-size:9;">-->
+                        <!--                                    <td style="border: none;padding:4px">-->
+                        <!--                                        <b>Customer Name</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">:</td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <t t-esc="tax.partner_id.name"/>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <b>Shipping Date</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">:</td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <t t-esc="tax.date.strftime('%d/%m/%Y')"/>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                                <tr style="font-size:9;">-->
+                        <!--                                    <td style="border: none;padding:4px">-->
+                        <!--                                        <b>Delivery Address</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">:</td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <t t-esc="tax.delivery_address"/>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <b>Sales Orders No</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">:</td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <t t-esc="tax.sale_order_id.name"/>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                                <tr style="font-size:9;">-->
+                        <!--                                    &lt;!&ndash;                                    <td style="border: none;">&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                        <b>Time</b>&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                    </td>&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                    <td style="border: none;">:</td>&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                    <td style="border: none;">&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                        <t t-esc="tax.get_print_time()"/>&ndash;&gt;-->
+                        <!--                                    &lt;!&ndash;                                    </td>&ndash;&gt;-->
+                        <!--                                    <td style="border: none;padding:4px">-->
+                        <!--                                        <b>Reserves</b>-->
+                        <!--                                    </td>-->
+                        <!--                                    <td style="border: none;">:</td>-->
+                        <!--                                    <td style="border: none;">-->
+                        <!--                                        <t t-esc="tax.get_reserves()"/>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                            </tbody>-->
+                        <!--                        </table>-->
+
+                        <table class="table table-sm"
+                               style="width:100%; border:1px solid black; border-collapse: collapse; page-break-inside: avoid; break-inside: avoid;">
+                            <thead style="display: table-header-group;">
+                                <tr style="font-size:9;">
+                                    <th style="border:1px solid black;text-align:center; width:5%;font-weight: bold;">
+                                        <b>NO</b>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center; width:11%;font-weight: bold;">
+                                        <b>SKU Code</b>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center;font-weight: bold;">
+                                        <b>DESCRIPTION</b>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center; width:10%;font-weight: bold;">
+                                        <b>UOM</b>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center; width:10%;font-weight: bold;">
+                                        <b>QTY</b>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center; width:10%;font-weight: bold;line-height:17px;">
+                                        <b>QTY (Nos/Sheet)</b>
+                                    </th>
+                                    <!--                                    <th style="border:1px solid black;text-align:center; width:8%; color:white;">-->
+                                    <!--                                        <b>Sales Qty</b>-->
+                                    <!--                                    </th>-->
+                                    <!--                                    <th style="border:1px solid black;text-align:center; width:8%; color:white;">-->
+                                    <!--                                        <b>Sales UOM</b>-->
+                                    <!--                                    </th>-->
+                                    <th style="border:1px solid black;text-align:center; width:10%;font-weight: bold;">
+                                        <b>Remark</b>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody style="border:none;">
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="tax.packing_lists_line_ids" t-as="line">
+                                    <t t-set="snapshots"
+                                       t-value="env['stock.lot.qty.snapshot'].get_lot_snapshots('packing.lists.line', line.id)"/>
+                                    <tr style="font-size:9;page-break-inside: avoid;">
+                                        <td style="border:1px solid black; text-align:center;">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+                                        <td style="border:1px solid black; text-align:center;">
+                                            <span t-field="line.product_id.default_code"/>
+                                        </td>
+                                        <td style="border:1px solid black;padding:6px;">
+                                            <t t-esc="line.product_id.name or ''"/>
+                                            <br/>
+                                            <!--                                            <t t-if="line.packing_qty and line.product_id.type != 'service'">-->
+                                            <!--                                                - -->
+                                            <!--                                                <t t-esc="'{0:g}'.format(line.packing_qty)"/>-->
+                                            <!--                                                <t t-esc="line.uom_id.name or ''"/>-->
+                                            <t t-if="snapshots">
+                                                <t t-foreach="snapshots" t-as="snapshot">
+                                                    <t t-esc="snapshot.lot_id.name"/>-<t t-esc="'{:.3f}{}'.format(snapshot.quantity, snapshot.product_uom_id.name or '')"/>-<t t-esc="'{:.0f}M'.format(snapshot.total_meter or 0.0)"/>
+                                                    <t t-if="not snapshot_last">,</t>
+                                                    <br/>
+                                                </t>
+                                            </t>
+                                            <!--                                            </t>-->
+                                        </td>
+                                        <!--                                        <td style="border:1px solid black; text-align:center;">-->
+                                        <!--                                            <span t-esc="'%.2f' % line.sale_qty"/>-->
+                                        <!--                                        </td>-->
+                                        <!--                                        <td style="border:1px solid black; text-align:center;">-->
+                                        <!--                                            <span t-field="line.sale_uom_id.name"/>-->
+                                        <!--                                        </td>-->
+                                        <td style="border:1px solid black; text-align:center;">
+                                            <span t-field="line.base_uom_name"/>
+                                        </td>
+                                        <td style="border:1px solid black; text-align:right;">
+                                            <span t-esc="('%.5f' % line.base_qty)"/>
+                                        </td>
+                                        <td style="border:1px solid black; text-align:right;">
+                                            <t t-if="float((line.ground_qty or '0').split()[0]) != 0">
+                                                <span t-esc="0 if line.hide_sale_qty_uom else int(float((line.ground_qty or '0').split()[0]))"/>
+                                            </t>
+                                        </td>
+                                        <td style="border:1px solid black; text-align:left;">
+                                            <span t-field="line.remark"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div style="page-break-inside: avoid; break-inside: avoid;">
+                            <table style="border-collapse: separate; border-spacing: 0; border:1px solid black; width:100%; page-break-inside: avoid; break-inside: avoid;">
+                                <tbody>
+                                    <tr style="font-size: 12;">
+                                        <td colspan="4" style="width:100%;padding:4px;font-weight: bold;">
+                                            REMARK:
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="width:20%;padding:4px;font-weight: bold" colspan="2">Order
+                                            Confirm Date
+                                        </td>
+                                        <td style="width:5%;padding:4px;">:</td>
+                                        <td style="width:75%;padding:4px;"
+                                            t-esc="tax.confirmed_date and tax.confirmed_date.strftime('%d/%m/%Y')"/>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">1.</td>
+                                        <td style="padding:4px;font-weight: bold">Loading at</td>
+                                        <td style="width:5%;padding:4px;">:</td>
+                                        <td style="width:72%;padding:4px;">
+                                            <t t-esc="tax.loading_at"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">2.</td>
+                                        <td style="padding:4px;font-weight: bold">Unloading to</td>
+                                        <td style="padding:4px;;">:</td>
+                                        <td style="padding:4px;">
+                                            <t t-esc="tax.unloading_at"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">3.</td>
+                                        <td style="padding:4px;font-weight: bold">Delivery Date</td>
+                                        <td style="padding:4px;">:</td>
+                                        <td style="padding:4px;"
+                                            t-if="tax.delivery_date" t-esc="tax.delivery_date.strftime('%d/%m/%Y')"/>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">4.</td>
+                                        <td style="padding:4px;font-weight: bold">TC</td>
+                                        <td style="padding:4px;">:</td>
+                                        <td style="padding:4px;">
+                                            <t t-esc="tax.tc_info"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">5.</td>
+                                        <td style="padding:4px;font-weight: bold">Other Service</td>
+                                        <td style="padding:4px;">:</td>
+                                        <td style="padding:4px;">
+                                            <t t-esc="tax.other_service"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;font-weight: bold">6.</td>
+                                        <td style="padding:4px;font-weight: bold">Contact Info</td>
+                                        <td style="padding:4px;">:</td>
+                                        <td style="padding:4px;">
+                                            <t t-esc="tax.contact_info"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td style="padding:4px;;font-weight: bold">7.</td>
+                                        <td style="padding:4px;font-weight: bold">Truck Info</td>
+                                        <td style="padding:4px;">:</td>
+                                        <td style="padding:4px;" t-esc="tax.truck_info or ''"/>
+                                    </tr>
+                                    <tr style="font-size: 9;">
+                                        <td colspan="4"
+                                            style="width:100%; padding:4px;white-space:pre-line;font-weight: bold;">
+                                            <t t-esc="tax.note"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!--                        <p style="margin-top:10px; font-size: 9;">* We are not responsible for the goods taken out of-->
+                        <!--                            the warehouse*-->
+                        <!--                        </p>-->
+                        <!--                        <div style="margin-top: 3rem; font-size: 9;">-->
+
+                        <!--                            <table style="width:100%; font-size: 14px; text-align:center; border-collapse:separate;">-->
+                        <!--                                <tbody>-->
+                        <!--                                    <tr style="font-size:9;">-->
+                        <!--                                        <td style="width:50%;">-->
+                        <!--                                            <b>Approved By</b>-->
+                        <!--                                        </td>-->
+                        <!--                                        <td style="width:50%;">-->
+                        <!--                                            <b>Data Key By</b>-->
+                        <!--                                        </td>-->
+                        <!--                                    </tr>-->
+                        <!--                                    <tr style="font-size:9;">-->
+                        <!--                                        <td style="padding-top:40px;"></td>-->
+                        <!--                                        <td style="padding-top:40px;"></td>-->
+                        <!--                                    </tr>-->
+                        <!--                                    <tr style="font-size:9;">-->
+                        <!--                                        <td style="padding-top:20px;">-->
+                        <!--                                            <hr style="border-top: 1px solid black; margin: 0 auto; width: 80%;"/>-->
+                        <!--                                        </td>-->
+                        <!--                                        <td style="padding-top:20px;">-->
+                        <!--                                            <hr style="border-top: 1px solid black; margin: 0 auto; width: 80%;"/>-->
+                        <!--                                        </td>-->
+                        <!--                                    </tr>-->
+                        <!--                                    <tr style="font-size:9;">-->
+                        <!--                                        <td></td>-->
+                        <!--                                        <td style="padding-top:5px;">-->
+                        <!--                                            <t t-esc="tax.date.strftime('%d/%m/%Y')"/>-->
+                        <!--                                        </td>-->
+                        <!--                                    </tr>-->
+                        <!--                                </tbody>-->
+                        <!--                            </table>-->
+                        <!--                        </div>-->
+                        <!-- Footer Section -->
+                        <!--                        <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+                        <!--                        <t t-set="footer_value_1"-->
+                        <!--                           t-value="tax.date.strftime('%d/%m/%Y') if tax.date else ''"/>-->
+                        <!--                        <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+                        <!--                        <t t-set="footer_value_2"-->
+                        <!--                           t-value="tax.date.strftime('%d/%m/%Y') if tax.date else ''"/>-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

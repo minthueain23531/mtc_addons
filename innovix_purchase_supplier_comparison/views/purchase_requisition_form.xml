@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_purchase_requisition_form_inherited" model="ir.ui.view">
+        <field name="name">view_purchase_requisition_form</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <field name="state" position="attributes">
+                <attribute name="statusbar_visible">draft,picked,confirmed,done,reject</attribute>
+            </field>
+            <xpath expr="//field[@name='reference']" position="after">
+                <field name="purchase_request_ids" readonly="picked == True" widget="many2many_tags"
+                       domain="[('state', '=', 'final_approve'),('picked', '=', False)]"
+                       options="{'no_create': True}"/>
+                <field name="purchase_request_names" invisible="1"/>
+                <field name="purchase_request_dates" />
+            </xpath>
+            <xpath expr="//field[@name='reference']" position="attributes">
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='company_id']" position="attributes">
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_start']" position="attributes">
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="attributes">
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="after">
+                <!--                <field name="purchase_inquiry_ids" widget="many2many_tags"-->
+                <!--                       domain="[('purchase_request_id', '=', purchase_request_id)]"/>-->
+                <field name="has_po" invisible="1"/>
+            </xpath>
+            <xpath expr="//list/field[@name='product_qty']" position="before">
+                <field name="pr_qty" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--                    invisible="state != 'draft'" string="Confirm" type="object" class="btn-primary"/>-->
+            <xpath expr="//sheet/group/group/field[@name='requisition_type']" position="after">
+                <field name="order_type" readonly="1" force_save="1" options="{'no_create': True}"/>
+                <field name="purchase_sequence_type_id" required="1" readonly="name != 'New'" force_save="1"
+                       options="{'no_create': True}"/>
+                <field name="request_type_ids" readonly="1"/>
+                <!--                <field name="purchase_request_id"/>-->
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='requisition_type']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='vendor_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+                <attribute name="domain">[('state', '=', 'approved')]</attribute>
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <!--            <xpath expr="//sheet/group/group/field[@name='vendor_id']" position="before">-->
+            <!--                <field name="code" string="Vendor Code"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//sheet/group/group/field[@name='user_id']" position="attributes">
+                <attribute name="readonly">picked == True</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='currency_id']" position="after">
+                <field name="exchange_rate"/>
+                <field name="standard" readonly="picked == True"/>
+
+            </xpath>
+            <!--            <xpath expr="//field[@name='line_ids']/list/field[@name='product_qty']" position="before">-->
+            <!--                <field name="purchase_inquiry_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//sheet/group/group/field[@name='company_id']" position="after">
+                <!--                <field name="shipment_date" readonly="picked == True"/>-->
+                <field name="shipment" readonly="picked == True"/>
+                <field name="invoice_method" readonly="picked == True"/>
+                <field name="tax_type" readonly="picked == True"/>-->
+                <field name="price_validity_text" readonly="picked == True"/>
+                <field name="quotation_date" readonly="picked == True"/>
+                <field name="port_of_loading" readonly="picked == True"/>
+                <field name="quantity_tolerance" readonly="picked == True"/>
+                <field name="weight_tolerance" readonly="picked == True"/>
+                <field name="backup_data_ref" readonly="picked == True"/>
+                <field name="mi_ref" invisible="1"/>
+                <!--                <field name="payment_term_id" readonly="state != 'draft'"/>-->
+                <!--                <field name="tax_type" readonly="state != 'draft'"/>-->
+            </xpath>
+            <!--            <xpath expr="//field[@name='trade_term_id']" position="after">-->
+            <!--                <field name="payment_term_id" readonly="state != 'draft'"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='line_ids']/list" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="before">
+                <field name="product_code" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="replace">
+                <field name="product_id"
+                       domain="[('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                       context="{'display_default_code': False}" string="Stock Name" readonly="1" force_save="1"/>
+                <field name="purchase_request_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='%(purchase_requisition.action_purchase_requisition_to_so)d']"
+                   position="replace">
+                <button name="%(purchase_requisition.action_purchase_requisition_to_so)d" type="action"
+                        string="New Quotation" class="btn-primary"
+                        context="{'default_currency_id': currency_id, 'default_user_id': user_id}"
+                        invisible="state != 'confirmed' or has_po"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='price_unit']" position="after">
+                <field name="tax_amt" optional="hide"/>
+                <field name="subtotal_with_tax" optional="hide"/>
+                <field name="tax_ids"
+                       widget="many2many_tags"
+                       domain="[('type_tax_use', '=', 'purchase'), ('company_id', 'parent_of', parent.company_id)]"
+                       column_invisible="parent.tax_type != 'tax'"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">parent.picked == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id']" position="attributes">
+                <attribute name="string">Doc UOM</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_qty']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id']" position="after">
+                <field name="product_qty" string="Doc Qty"/>
+            </xpath>
+            <xpath expr="//page[@name='products']" position="after">
+                <page string="Remark">
+                    <field name="mr_line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                           readonly="True">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="product_uom"/>
+                            <field name="product_uom_qty"/>
+                            <field name="remark"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_requisition_form_many2many" model="ir.ui.view">
+        <field name="name">view.purchase.requisition.form.many2many</field>
+        <field name="model">purchase.requisition</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="purchase_request_ids" readonly="1" widget="many2many_tags"/>
+                        <button name="action_pick_up_wizard" class="btn btn-primary" type="object"
+                                string="Pick Up"
+                                invisible="parent.state != 'open'"
+                        />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_purchase_requisition_tree_inherit" model="ir.ui.view">
+        <field name="name">purchase.requisition.tree.inherit</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="replace">
+                <list string="Purchase Agreements" sample="1">
+                    <field name="quotation_date" optional="show"/>
+                    <field name="name" decoration-bf="1" string="RFQ No."/>
+                    <field name="vendor_id" optional="show"/>
+                    <field name="order_type" optional="show"/>
+                    <field name="requisition_type" optional="show"/>
+                    <field name="purchase_request_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="supplier_comparison_id" string="Price Comparison No" invisible="not picked"/>
+                    <field name="request_type_ids"/>
+                    <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                    <field name="date_start" optional="show"/>
+                    <field name="date_end" optional="show" widget="remaining_days"
+                           decoration-danger="date_end and date_end&lt;current_date"
+                           invisible="state in ('done', 'cancel')"/>
+                    <field name="reference" optional="show"/>
+                    <field name="state" optional="show" widget="badge" decoration-success="state == 'done'"
+                           decoration-info="state not in ('done', 'cancel')"/>
+                    <field name="activity_exception_decoration" widget="activity_exception"/>
+                    <field name="message_needaction" column_invisible="True"/>
+                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"
+                           optional="show" column_invisible="True"/>
+                </list>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_purchase_requisition_filter_inherit" model="ir.ui.view">
+        <field name="name">purchase.requisition.filter.inherit</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='name']" position="attributes">
+                <attribute name="string">Agreement</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_requisition.menu_purchase_requisition_pro_mgt" model="ir.ui.menu">
+        <field name="name">Request for Quotation</field>
+    </record>
+    <record id="purchase_requisition.action_purchase_requisition" model="ir.actions.act_window">
+        <field name="name">Request for Quotation</field>
+    </record>
+</odoo>

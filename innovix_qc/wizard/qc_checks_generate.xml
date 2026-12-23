@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+		<record id="quality_checks_generate_wizard_view" model="ir.ui.view">
+			<field name="name">quality.checks.generate.wizard</field>
+			<field name="model">quality.checks.generate</field>
+			<field name="arch" type="xml">
+				<form>
+					<sheet>
+						<group>
+							<group>
+								<field name="picking_id" />
+								<field name="stock_move_ids" domain="[('picking_id','=',picking_id)]" context="{'qc_stock_move_product_name': True}" widget="many2many_tags" />
+								<field name="type" />
+								<field name="quality_check_step" />
+							</group>
+						</group>
+					</sheet>
+					<footer>
+					   <group colspan="4" col="4">
+						   <button name="action_submit" string="Submit" type="object" icon="fa-check fa-1x" class="oe_highlight" />
+<!--						   <button name="do_generate" string="Generate" type="object" icon="fa-print fa-x2" class="oe_highlight" />-->
+						   <button string="CANCEL" special="cancel" icon="fa-ban fa-x2"/>
+					   </group>
+					</footer>
+				</form>
+			</field>
+	  </record>
+
+	<record id="quality_checks_generate_action" model="ir.actions.act_window">
+		<field name="name">Generate Checks</field>
+		<field name="res_model">quality.checks.generate</field>
+		<field name="view_mode">form</field>
+        <field name="target">new</field>
+		<field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('quality_checks_generate_wizard_view')})]"/>
+	</record>
+	<menuitem id="menu_quality_checks_generate"
+			  name="Generate Checks"
+			  sequence="101"
+			  parent='quality_control.menu_quality_control'
+			  action="quality_checks_generate_action"/>
+
+	<record id="generated_check_list_view_tree" model="ir.ui.view">
+	    <field name="name">generated_check_list_view_tree</field>
+	    <field name="model">quality.checks.generate</field>
+	    <field name="arch" type="xml">
+	        <list string="_tree">
+	            <field name="picking_id"/>
+				<field name="type"/>
+				<field name="quality_check_step"/>
+				<field name="state" />
+				<field name="state"
+                           decoration-success="state == 'generated'"
+                           decoration-warning="state == 'submitted'"
+                           decoration-info="state == 'approved'"
+                           decoration-muted="state == 'draft'"
+                           optional="show" widget="badge" class="text-dark"/>
+	        </list>
+	    </field>
+	</record>
+
+	<record id="generated_check_list_view_form" model="ir.ui.view">
+	    <field name="name">generated_check_list_view_form</field>
+	    <field name="model">quality.checks.generate</field>
+	    <field name="arch" type="xml">
+	        <form string="Generated Check List">
+				<header>
+					<button name="action_approved" string="Approved" type="object"
+							class="oe_highlight" invisible="state != 'submitted'" />
+					<button name="do_generate" string="Generate" type="object" icon="fa-print fa-x2"
+							class="oe_highlight" invisible="state != 'approved'" />
+					<button string="CANCEL" special="cancel" icon="fa-ban fa-x2" invisible="state != 'draft'"/>
+					<field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,generated" />
+				</header>
+	            <sheet>
+	                <group>
+						<group>
+							<field name="picking_id"/>
+							<field name="type"/>
+							<field name="quality_check_step"/>
+						</group>
+					</group>
+	            </sheet>
+				<chatter/>
+	        </form>
+	    </field>
+	</record>
+
+	<record id="generated_check_list_action" model="ir.actions.act_window">
+	    <field name="name">Generated Check List</field>
+	    <field name="type">ir.actions.act_window</field>
+	    <field name="res_model">quality.checks.generate</field>
+	    <field name="view_mode">list,form</field>
+		<field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'list', 'view_id': ref('generated_check_list_view_tree')}),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('generated_check_list_view_form')})]"/>
+		<field name="domain">[('state','!=','draft')]</field>
+	</record>
+
+	<!-- This Menu Item must have a parent and an action -->
+	<menuitem id="menu_generated_check_list"
+			  name="Generated Check List"
+			  parent="quality_control.menu_quality_control"
+			  action="generated_check_list_action"
+			  sequence="20"/>
+</openerp>

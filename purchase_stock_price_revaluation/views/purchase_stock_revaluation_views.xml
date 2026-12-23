@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_stock_revaluation_view_list" model="ir.ui.view">
+        <field name="name">purchase.stock.revaluation.list</field>
+        <field name="model">purchase.stock.revaluation</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'submitted'" decoration-success="state == 'validated'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="bill_id"/>
+                <field name="mode"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_stock_revaluation_view_search" model="ir.ui.view">
+        <field name="name">purchase.stock.revaluation.search</field>
+        <field name="model">purchase.stock.revaluation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="bill_id"/>
+                <field name="picking_ids"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="validated" string="Validated" domain="[('state', '=', 'validated')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_bill" string="Vendor Bill" context="{'group_by': 'bill_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="purchase_stock_revaluation_view_form" model="ir.ui.view">
+        <field name="name">purchase.stock.revaluation.form</field>
+        <field name="model">purchase.stock.revaluation</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Stock Revaluation">
+                <header>
+                    <button name="action_recompute" string="Recompute" type="object"
+                            class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_submit" string="Submit" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_validate" string="Validate" type="object"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            confirm="This will reverse the posted journal entry and valuation layers. Continue?"
+                            invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,validated,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_entries" type="object" class="oe_stat_button"
+                                icon="fa-book" invisible="not entry_id">
+                            <field name="entry_count" string="Journal Entries" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="mode" readonly="state != 'draft'"/>
+                            <field name="bill_id" readonly="state != 'draft'"/>
+                            <field name="packing_list_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="picking_ids" widget="many2many_tags"
+                                   readonly="state != 'draft' or mode == 'auto'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="entry_id" readonly="1" invisible="not entry_id"/>
+                            <field name="reversal_entry_id" readonly="1"
+                                   invisible="not reversal_entry_id"/>
+                            <field name="cancellation_date" readonly="1"
+                                   invisible="not cancellation_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Calculation">
+                            <field name="line_ids" nolabel="1" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="product_uom_id" column_invisible="True"/>
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="location_id" readonly="1"
+                                           column_invisible="parent.mode == 'manual'"/>
+                                    <field name="bill_qty" readonly="1"/>
+                                    <field name="bill_price" readonly="1"/>
+                                    <field name="bill_total_amount" readonly="1"/>
+                                    <field name="grn_total_qty" readonly="1"/>
+                                    <field name="grn_cost" readonly="1"/>
+                                    <field name="grn_total_cost" readonly="1"/>
+                                    <field name="system_cogs_qty" readonly="1"
+                                           column_invisible="parent.mode == 'manual'"/>
+                                    <field name="cogs_qty"
+                                           column_invisible="parent.mode == 'manual'"/>
+                                    <field name="closing_qty" readonly="1"
+                                           column_invisible="parent.mode == 'manual'"/>
+                                    <field name="difference" readonly="1"/>
+                                    <field name="closing_amount" readonly="1"
+                                           column_invisible="parent.mode == 'manual'"/>
+                                    <field name="cogs_amount" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Adjustment &amp; Audit" invisible="mode == 'manual'">
+                            <field name="adjustment_reason" readonly="state != 'draft'"
+                                   placeholder="Required when Adjusted COGS Qty differs from System COGS Qty..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_stock_revaluation_action" model="ir.actions.act_window">
+        <field name="name">Purchase Stock Revaluations</field>
+        <field name="res_model">purchase.stock.revaluation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="purchase_stock_revaluation_view_search"/>
+    </record>
+
+    <menuitem id="purchase_stock_revaluation_menu"
+              name="Purchase Stock Revaluations"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="purchase_stock_revaluation_action"
+              sequence="95"
+              groups="stock.group_stock_manager,account.group_account_user"/>
+</odoo>

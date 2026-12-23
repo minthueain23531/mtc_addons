@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+		<record id="quality_print_control_wizard_view" model="ir.ui.view">
+			<field name="name">Quality Print Control</field>
+			<field name="model">quality.print.control</field>
+			<field name="arch" type="xml">
+				<form>
+					<sheet>
+						<group colspan="4" col="4">
+							<field name="is_lot_product" invisible="1"/>
+							<field name="inspection_type"/>
+						   	<field name="product_id" invisible="res_model != 'stock.picking'" domain="[('id','in', product_ids)]"/>
+							<field name="product_lot_id"
+								invisible="res_model != 'stock.picking' or inspection_type != 'detailed' or not is_lot_product"
+								required="res_model == 'stock.picking' and inspection_type == 'detailed' and is_lot_product"
+								domain="[('product_id', '=', product_id), ('picking_id', '=', res_id)]"/>
+							<field name="res_id" invisible="1"/>
+							<field name="res_model" invisible="1" />
+
+					    </group>
+						<div class="alert alert-info mb-0" role="alert" style="text-align: center;" >
+							Click Print Button.
+						</div>
+<!--						<group>-->
+<!--							<group>-->
+<!--								&lt;!&ndash;Additional Fields&ndash;&gt;-->
+<!--								<field name="product_ids" widget="many2many_tags" invisible="1"/>-->
+<!--								<field name="date" invisible="1" />-->
+<!--								<field name="total_qty" invisible="1" />-->
+<!--								<field name="inspection_qty" invisible="1" />-->
+<!--								<field name="received_date" invisible="1" />-->
+<!--								<field name="commodity_name" invisible="1" />-->
+<!--								<field name="mill_name" invisible="1" />-->
+<!--								<field name="pack_qty" invisible="1" />-->
+<!--								<field name="ref_no" invisible="1" />-->
+<!--								<field name="eta" invisible="1" />-->
+<!--								<field name="actual_take_out_date" invisible="1" />-->
+<!--								<field name="inspection_time" invisible="1" />-->
+<!--								<field name="pick_no" invisible="1" />-->
+<!--								<field name="partner_name" invisible="1" />-->
+<!--								<field name="country_origin" invisible="1" />-->
+<!--								<field name="pr_no" invisible="1" />-->
+<!--								<field name="vessel" invisible="1" />-->
+<!--								<field name="port_of_discharge" invisible="1" />-->
+<!--								<field name="trick_no" invisible="1" />-->
+<!--								<field name="aql_limit_level" invisible="1" />-->
+<!--								<field name="desc" invisible="1"/>-->
+<!--								<field name="print_type" invisible="1"/>-->
+<!--							</group>-->
+<!--						</group>-->
+					</sheet>
+					<footer>
+					   <group colspan="4" col="4">
+						   <button name="do_print" string="PRINT" type="object" icon="fa-print fa-x2" class="oe_highlight" />
+						   <button string="CANCEL" special="cancel" icon="fa-ban fa-x2"/>
+					   </group>
+					</footer>
+				</form>
+			</field>
+	  </record>
+	</data>
+</openerp>

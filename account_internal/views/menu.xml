@@ -1,0 +1,18 @@
+<odoo>
+    <!--    for product category menu-->
+    <menuitem id="menu_account_product_category_level1"
+              name="Main Categories"
+              parent="account.menu_product_product_categories"
+              sequence="1"
+              action="product_internal.action_product_category_level1"/>
+    <menuitem id="menu_account_product_category_level2"
+              name="Group Categories"
+              parent="account.menu_product_product_categories"
+              sequence="2"
+              action="product_internal.action_product_category_level2"/>
+    <menuitem id="menu_account_product_category_level3"
+              name="Sub Categories"
+             parent="account.menu_product_product_categories"
+              sequence="3"
+              action="product_internal.action_product_category_level3"/>
+</odoo>

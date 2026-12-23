@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_view_form_valuation_reversal" model="ir.ui.view">
+        <field name="name">stock.picking.form.valuation.reversal</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='%(stock.act_stock_return_picking)d']" position="attributes">
+                <attribute name="invisible">not show_standard_return</attribute>
+                <attribute name="string">Return</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate'][1]" position="attributes">
+                <attribute name="invisible">state in ('draft', 'confirmed', 'done', 'cancel') or is_valuation_reversal</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate'][2]" position="attributes">
+                <attribute name="invisible">state in ('waiting', 'assigned', 'done', 'cancel') or is_valuation_reversal</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_validate'][2]" position="after">
+                <button name="action_validate_valuation_reversal"
+                        string="Validate"
+                        type="object"
+                        class="oe_highlight"
+                        groups="stock.group_stock_manager"
+                        invisible="not is_valuation_reversal or state in ('done', 'cancel')"/>
+                <button name="action_open_valuation_reversal_wizard"
+                        string="Reversal"
+                        type="object"
+                        groups="stock.group_stock_manager"
+                        invisible="state != 'done'"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="is_valuation_reversal" invisible="1"/>
+                <field name="show_standard_return" invisible="1"/>
+                <field name="valuation_reversal_applied" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_valuation_reversals"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-undo"
+                        invisible="valuation_reversal_count == 0">
+                    <field name="valuation_reversal_count" string="Reversals" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='extra']//group[@name='other_infos']" position="inside">
+                <field name="valuation_reversal_source_picking_id" invisible="not is_valuation_reversal"/>
+                <field name="valuation_reversal_applied" invisible="not is_valuation_reversal"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

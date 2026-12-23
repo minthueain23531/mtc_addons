@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_request_line_wizard_form" model="ir.ui.view">
+        <field name="name">payment.request.line.wizard.form</field>
+        <field name="model">payment.request.line.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="payment_request_line_id" invisible="1"/>
+                        <field name="amount" invisible="1"/>
+                        <field name="generated_amount" invisible="1"/>
+                        <field name="balance" invisible="refund"/>
+                        <field name="balance" invisible="not refund" string="Current Balance"/>
+                        <field name="refund_balance" invisible="not refund" readonly="1" force_save="1" string="Live Balance"/>
+                        <field name="journal_id" required="1"/>
+                        <field name="payment_term"/>
+                        <field name="date" required="1"/>
+                        <field name="amount_to_generate" />
+                        <field name="exchange_rate"/>
+                    </group>
+                    <footer>
+                        <button name="action_generate_payment" type="object" string="Generate" class="btn btn-info"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

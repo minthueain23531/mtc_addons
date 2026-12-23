@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_product_stock_tree_inherit_stock_account"
+            model="ir.ui.view">
+        <field name="name">product.product.stock.list.inherit.stock.account</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='display_name']" position="before">
+                <field name="warehouse_id" string="Warehouse"/>
+            </xpath>
+
+            <field name="display_name" position="replace">
+                <field name="default_code" string="Product Code"/>
+                <field name="name" string="Product Name"/>
+            </field>
+        </field>
+    </record>
+</odoo>

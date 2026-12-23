@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_picking_type_form_custom_sequence" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.custom.sequence</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sequence_code']" position="attributes">
+                <attribute name="readonly">is_use_custom_seq == True</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sequence_code']" position="after">
+                <field name="is_return_type" />
+                <field name="is_use_custom_seq" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock.action_picking_type_list" model="ir.actions.act_window">
+        <field name="domain">[('is_return_type', '=', False)]</field>
+    </record>
+
+</odoo>

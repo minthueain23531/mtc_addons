@@ -1,0 +1,61 @@
+.act_as_table {
+    display: table !important;
+    width: 100% !important;
+    background-color: white;
+    border-collapse: collapse;
+}
+.act_as_row {
+    display: table-row !important;
+    page-break-inside: avoid;
+}
+.act_as_cell {
+    display: table-cell !important;
+    page-break-inside: avoid;
+    border: 1px solid #dee2e6 !important;
+    padding: 4px 5px !important;
+    text-align: center;
+    vertical-align: middle !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+}
+.act_as_thead {
+    display: table-header-group !important;
+}
+.act_as_row.labels .act_as_cell {
+    background-color: #f0f0f0 !important;
+    font-weight: bold;
+    color: #000000;
+}
+.act_as_cell.left { text-align: left !important; }
+.act_as_cell.right { text-align: right !important; }
+.act_as_cell.center { text-align: center !important; }
+
+/* Main Content Wrapper */
+.o_customer_complain_reports_page {
+    width: 95% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.table_scroll_wrapper {
+    width: 100% !important;
+    overflow: auto !important;
+    margin-bottom: 15px;
+}
+
+@media print {
+    .table_scroll_wrapper {
+        overflow: visible !important;
+    }
+    .act_as_cell {
+        white-space: normal !important;
+        word-wrap: break-word !important;
+    }
+    ::-webkit-scrollbar {
+        display: none !important;
+    }
+}

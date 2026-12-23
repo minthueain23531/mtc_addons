@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_iso_document_list" model="ir.ui.view">
+        <field name="name">iso.document.list</field>
+        <field name="model">iso.document</field>
+        <field name="arch" type="xml">
+            <list>
+                <!--                <field name="model_id" />-->
+                <field name="report_id"/>
+                <field name="iso_number"/>
+                <field name="issue_date"/>
+                <field name="effective_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iso_document_form" model="ir.ui.view">
+        <field name="name">iso.document.form</field>
+        <field name="model">iso.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="model_id" invisible="True"/>
+                    <field name="report_id"/>
+                    <field name="iso_number"/>
+                    <field name="issue_date"/>
+                    <field name="effective_date"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iso_document" model="ir.actions.act_window">
+        <field name="name">ISO Documents</field>
+        <field name="res_model">iso.document</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_id" ref="view_iso_document_list"/>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_iso_root" name="ISO Number" sequence="25"
+              web_icon="document_iso_number,static/description/icon.png"/>
+    <menuitem id="menu_iso_document" parent="menu_iso_root" sequence="1" name="ISO Documents"
+              action="action_iso_document"/>
+</odoo>

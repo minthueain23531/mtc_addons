@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template id="template" xml:space="preserve">
+   <t t-name="payment_approval_matrix.ShowApproval">
+       <a t-on-click="showPopup" t-attf-class="fa fa-info-circle"/>
+   </t>
+   <t t-name="payment_approval_matrix.ShowApprovalPopOver">
+       <div>
+           <table class="table table-borderless table-sm">
+               <br/>
+               <tr>
+                   <td><h5>To Show Approval Information</h5></td>
+               </tr>
+           </table>
+       </div>
+   </t>
+</template>

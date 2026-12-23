@@ -1,0 +1,20 @@
+{
+    'name': 'V18 View Nodes',
+    'version': '1.0',
+    'category': 'Base',
+    'summary': """TO Supply View Nodes""",
+    'description': """""",
+    'author': 'Innovix Solutions',
+    'company': 'Innovix Solutions',
+    'maintainer': 'Innovix Solutions',
+    'website': 'https://www.innovix-solutions.com',
+    'depends': ['base', 'web'],
+    'license': 'AGPL-3',
+    'data': [
+        'security/ir.model.access.csv',
+    ],
+    'images': ['static/description/icon.png'],
+    'installable': True,
+    'auto_install': False,
+    "application": False,
+}

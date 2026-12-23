@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_request_view_tree_innovix_requisition" model="ir.ui.view">
+        <field name="name">purchase.request.view.tree</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_internal.purchase_request_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mi_ids']" position="after">
+                <field name="purchase_agreement_no" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

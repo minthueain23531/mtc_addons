@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="purchase_return_report_preview">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <title>Purchase Return Report</title>
+                <style>
+                    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+                    .report-container { background: #fff; padding: 20px; border: 1px solid #ddd; }
+                    .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+                    .report-title { font-size: 20px; font-weight: bold; }
+                    .xlsx-button { display: inline-block; padding: 8px 16px; border-radius: 4px; background: #714B67; color: #fff; text-decoration: none; font-weight: bold; }
+                    .xlsx-button:hover { color: #fff; text-decoration: none; }
+                    .report-info { margin-bottom: 15px; }
+                    .report-info table, .report-table { border-collapse: collapse; }
+                    .report-info td { padding: 5px 10px; border: 1px solid #ddd; }
+                    .label { font-weight: bold; background: #d3d3d3; }
+                    .table-wrapper { max-height: 70vh; max-width: 100%; overflow: auto; border: 1px solid #ccc; }
+                    .report-table { width: max-content; min-width: 100%; table-layout: fixed; }
+                    .report-table th { position: sticky; top: 0; z-index: 1; background: #d3d3d3; }
+                    .report-table th, .report-table td { padding: 6px 10px; border: 1px solid #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+                    .text-center { text-align: center; }
+                    .text-right { text-align: right; }
+                    @media print {
+                        body { margin: 0; background: #fff; }
+                        .report-container { border: 0; padding: 0; }
+                        .table-wrapper { max-height: none; overflow: visible; }
+                        .report-table { width: 100%; min-width: 0; table-layout: auto; }
+                        .report-table th { position: static; }
+                        .xlsx-button { display: none; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-title">Purchase Return Report</div>
+                        <a class="xlsx-button"
+                           t-att-href="'/purchase_return_report/download/excel?wizard_id=%s' % wizard.id">
+                            Print XLSX
+                        </a>
+                    </div>
+                    <div class="report-info">
+                        <table>
+                            <tr>
+                                <td class="label">From</td>
+                                <td><t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/></td>
+                                <td class="label">To</td>
+                                <td><t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/></td>
+                                <td class="label">Records</td>
+                                <td><t t-esc="report_count"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="report-table">
+                            <colgroup>
+                                <col style="width: 130px"/><col style="width: 190px"/>
+                                <col style="width: 160px"/><col style="width: 150px"/>
+                                <col style="width: 260px"/><col style="width: 210px"/>
+                                <col style="width: 130px"/><col style="width: 260px"/>
+                                <col style="width: 230px"/><col style="width: 140px"/>
+                                <col style="width: 130px"/><col style="width: 90px"/>
+                                <col style="width: 130px"/><col style="width: 180px"/>
+                                <col style="width: 130px"/><col style="width: 180px"/>
+                                <col style="width: 210px"/><col style="width: 180px"/>
+                                <col style="width: 120px"/>
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Purchase Return Date</th>
+                                    <th>Purchase Return No.</th>
+                                    <th>Old PO No.</th>
+                                    <th>Order Type</th>
+                                    <th>Reason for Return</th>
+                                    <th>Vendor</th>
+                                    <th>Product Code</th>
+                                    <th>Item Description</th>
+                                    <th>Specification</th>
+                                    <th>Goods Received Qty</th>
+                                    <th>Returned Qty</th>
+                                    <th>UOM</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Return Amount</th>
+                                    <th>Balance Qty</th>
+                                    <th>Goods Received No.</th>
+                                    <th>Goods Received Return No.</th>
+                                    <th>Credit Note No.</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_lines" t-as="line">
+                                    <tr>
+                                        <td class="text-center"><t t-esc="line.get('purchase_return_date') or ''"/></td>
+                                        <td><t t-esc="line.get('purchase_return_no') or ''"/></td>
+                                        <td><t t-esc="line.get('purchase_order_name') or ''"/></td>
+                                        <td><t t-esc="line.get('order_type') or ''"/></td>
+                                        <td><t t-esc="line.get('reason_for_return') or ''"/></td>
+                                        <td><t t-esc="line.get('vendor_name') or ''"/></td>
+                                        <td><t t-esc="line.get('product_code') or ''"/></td>
+                                        <td><t t-esc="line.get('product_name') or ''"/></td>
+                                        <td><t t-esc="line.get('specification') or ''"/></td>
+                                        <td class="text-right"><t t-esc="'{:,.2f}'.format(line.get('goods_received_qty') or 0)"/></td>
+                                        <td class="text-right"><t t-esc="'{:,.2f}'.format(line.get('returned_qty') or 0)"/></td>
+                                        <td class="text-center"><t t-esc="line.get('uom') or ''"/></td>
+                                        <td class="text-right"><t t-esc="'{:,.2f}'.format(line.get('unit_price') or 0)"/></td>
+                                        <td class="text-right"><t t-esc="'{:,.2f}'.format(line.get('total_amount') or 0)"/></td>
+                                        <td class="text-right"><t t-esc="'{:,.2f}'.format(line.get('balance_qty') or 0)"/></td>
+                                        <td><t t-esc="line.get('goods_receipt_name') or ''"/></td>
+                                        <td><t t-esc="line.get('goods_received_return_no') or ''"/></td>
+                                        <td><t t-esc="line.get('vendor_credit_note') or ''"/></td>
+                                        <td class="text-center"><t t-esc="line.get('status') or ''"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

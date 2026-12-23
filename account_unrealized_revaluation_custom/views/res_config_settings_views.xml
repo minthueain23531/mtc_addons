@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.unrealized.revaluation.custom</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="inside">
+                <setting id="custom_unrealized_revaluation_accounts"
+                         string="Unrealized currency revaluation custom entries"
+                         help="Accounts used for the custom valuation transfer, profit/loss transfer, and reversal entries.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="exchange_valuation_asset_account_id"
+                                   class="col-lg-5 o_light_label"/>
+                            <field name="exchange_valuation_asset_account_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="exchange_valuation_liability_account_id"
+                                   class="col-lg-5 o_light_label"/>
+                            <field name="exchange_valuation_liability_account_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="unrealized_exchange_loss_account_id"
+                                   class="col-lg-5 o_light_label"/>
+                            <field name="unrealized_exchange_loss_account_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="unrealized_exchange_gain_account_id"
+                                   class="col-lg-5 o_light_label"/>
+                            <field name="unrealized_exchange_gain_account_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

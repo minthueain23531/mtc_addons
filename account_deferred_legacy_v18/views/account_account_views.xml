@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_account_form_deferred_legacy" model="ir.ui.view">
+    <field name="name">account.account.form.deferred.legacy</field>
+    <field name="model">account.account</field>
+    <field name="inherit_id" ref="account.view_account_form"/>
+    <field name="arch" type="xml">
+      <!-- helper field available for modifiers -->
+      <xpath expr="//sheet" position="inside">
+        <field name="asset_type" invisible="1"/>
+      </xpath>
+
+      <!-- Show the *single* deferral model only when not a Purchase/Asset account -->
+      <xpath expr="//group[.//field[@name='asset_model_ids']]" position="inside">
+        <field name="asset_model" invisible="asset_type == 'purchase'"/>
+
+      </xpath>
+      <xpath expr="//field[@name='currency_id']" position="after">
+        <field name="asset_type"/>
+        <field name="asset_model" invisible="asset_type == 'purchase'"/>
+        <field name="can_create_asset" invisible="1"/>
+      </xpath>
+
+      <!-- Hide the default multiple 'asset_model_ids' when not a Purchase/Asset account -->
+      <xpath expr="//field[@name='asset_model_ids']" position="attributes">
+        <attribute name="invisible">asset_type != 'purchase'</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

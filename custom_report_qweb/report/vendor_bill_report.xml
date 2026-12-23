@@ -1,0 +1,197 @@
+<odoo>
+    <template id="report_vendor_bill">
+        <t t-call="web.html_container">
+            <t t-set="show_print_info" t-value="True"/>
+            <t t-foreach="docs" t-as="o">
+            <t t-call="custom_report_qweb.custom_external_layout_logo_address_name">
+
+                    <div class="page">
+
+
+                        <table style="width:100%; margin:0; padding:0; border:none; border-collapse:collapse; border-spacing:0; table-layout:fixed;">
+                            <colgroup>
+                                                    <col style="width:34px;"/>
+                                                    <col style="width:298px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:41px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:100px;"/>
+                                                </colgroup>
+                            <thead style="display: table-header-group;">
+                                <tr style="font-size:9; vertical-align:middle; height:35px;">
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        No
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        Description
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        Quantity
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        UOM
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        Unit Price
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        Taxes
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; font-weight: bold;">
+                                        Amount
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody style="border:none;">
+                                <t t-foreach="enumerate(o.invoice_line_ids[:-1], start=1)" t-as="line">
+                                    <t t-set="idx" t-value="line[0]"/>
+                                    <t t-set="line" t-value="line[1]"/>
+                                    <tr style="font-size:9;page-break-inside: avoid;">
+                                        <td style="border: 1px solid black;text-align: center;">
+                                            <t t-esc="idx"/>
+                                        </td>
+                                        <td style="border: 1px solid black;">
+                                            <t t-esc="line.product_id.name or ''"/>
+                                            <t t-if="line.ground_qty">
+                                                -
+                                                <t t-esc="line.ground_qty"/>
+                                            </t>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align: right;">
+                                            <span t-esc="('%.5f' % line.quantity) "/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align: center;">
+                                            <span
+                                                    t-field="line.product_uom_id.display_name"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align: right;">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align: center;">
+                                            <span t-field="line.tax_ids.name"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                            <t t-esc="'\u00A0'"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="o.invoice_line_ids">
+                                    <tr style="page-break-inside:avoid !important; break-inside:avoid !important; border:none;">
+                                        <td colspan="7" style="width:100%; padding:0; margin:0; border:0 !important; outline:none; box-shadow:none;">
+                                            <table style="width:100%; margin:0; padding:0; border:none; border-collapse:separate; border-spacing:0; table-layout:fixed;">
+                                                <colgroup>
+                                                    <col style="width:34px;"/>
+                                                    <col style="width:298px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:41px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:68px;"/>
+                                                    <col style="width:100px;"/>
+                                                </colgroup>
+                                                <tbody>
+                                                    <t t-set="idx" t-value="len(o.invoice_line_ids)"/>
+                                                    <t t-set="line" t-value="o.invoice_line_ids[-1]"/>
+                                                    <tr style="font-size:9;page-break-inside: avoid;">
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;text-align: center;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <t t-esc="idx"/>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <t t-esc="line.product_id.name or ''"/>
+                                                            <t t-if="line.ground_qty">
+                                                                -
+                                                                <t t-esc="line.ground_qty"/>
+                                                            </t>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;text-align: right;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <span t-esc="('%.5f' % line.quantity) "/>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;text-align: center;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <span
+                                                                    t-field="line.product_uom_id.display_name"/>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;border-right: none;text-align: right;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <span t-field="line.price_unit"/>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;text-align: center;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <span t-field="line.tax_ids.name"/>
+                                                        </td>
+                                                        <td style="border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;text-align: right;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                                            <t t-esc="'\u00A0'"/>
+                                                        </td>
+                                                    </tr>
+                                                     <tr style="font-size:9; vertical-align:middle; height:35px;">
+                                                        <td colspan="3"
+                                                            style="height:35px;border:0 none !important;outline:none;background:transparent;padding:2px 4px;"/>
+                                                        <td colspan="2" style="text-align:left;vertical-align:middle;
+                                                            padding:2px 4px;line-height:35px; border-left:1px solid black; border-bottom:1px solid black; border-top:none; border-right:none; font-weight: bold">
+                                                            Untaxed
+                                                            Amount
+                                                        </td>
+                                                        <td colspan="2" style="text-align:right;vertical-align:middle;
+                                                            padding:2px 4px;line-height:35px; border-left:1px solid black; border-right:1px solid black; border-bottom:1px solid black; border-top:none;">
+                                                            <span t-esc="'{:,.2f}'.format(o.amount_untaxed)"/>
+                                                            <t t-esc="'\u00A0'"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="font-size:9; vertical-align:middle; height:35px;">
+                                                        <td colspan="3"
+                                                            style="height:35px;border:0 none !important;outline:none;background:transparent;padding:2px 4px;"/>
+                                                        <td colspan="2" style="text-align:left;line-height:35px; vertical-align:middle;
+                                                            padding:2px 4px;border-left:1px solid black; border-bottom:1px solid black; border-top:none; border-right:none; font-weight: bold">
+                                                            Tax
+                                                        </td>
+                                                        <td colspan="2" style="text-align:right; vertical-align:middle;
+                                                            padding:2px 4px;border-left:1px solid black; border-right:1px solid black; border-bottom:1px solid black; border-top:none;">
+                                                            <span t-esc="'{:,.2f}'.format(o.amount_tax)"/>
+                                                            <t t-esc="'\u00A0'"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="font-size:9; vertical-align:middle; height:43px;">
+                                                        <td colspan="3" style="height:43px;white-space:nowrap;border:0 none !important;outline:none;background:transparent;padding:2px 4px;"/>
+                                                        <td colspan="2" style="height:43px;white-space:nowrap;text-align:left;vertical-align:middle;padding:2px 4px;line-height:35px;border-left:1px solid black;border-bottom:1px solid black;border-top:none;border-right:none;font-weight:bold;">
+                                                            Total
+                                                        </td>
+                                                        <td colspan="2" style="height:43px;white-space:nowrap;text-align:right;vertical-align:middle;padding:2px 4px;line-height:35px;border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;border-top:none;">
+                                                            <span t-esc="'{:,.2f}'.format(o.amount_total)"/>
+                                                            <t t-esc="'\u00A0'"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="font-size:9; vertical-align:middle; height:43px;">
+                                                        <td colspan="3" style="height:43px;white-space:nowrap;border:0 none !important;outline:none;background:transparent;padding:2px 4px;"/>
+                                                        <td colspan="2" style="height:43px;white-space:nowrap;text-align:left;vertical-align:middle;padding:2px 4px;line-height:35px;border-left:1px solid black;border-bottom:1px solid black;border-top:none;border-right:none;font-weight:bold;">
+                                                            Amount
+                                                        </td>
+                                                        <td colspan="2" style="height:43px;white-space:nowrap;text-align:right;vertical-align:middle;padding:2px 4px;line-height:35px;border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;border-top:none;">
+                                                            <span t-esc="'{:,.2f}'.format(o.amount_residual)"/>
+                                                            <t t-esc="'\u00A0'"/>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <br/>
+                        <p style="font-size: 9">Remark:
+                            <span t-esc="o.narration or ''"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

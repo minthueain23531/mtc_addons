@@ -1,0 +1,54 @@
+<odoo>
+
+    <record id="realized_account_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">realized.account.transfer.wizard.form</field>
+        <field name="model">realized.account.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="journal_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <label for="source_account_id" string="Account" />
+                        <div class="d-flex">
+                            <field name="source_account_id"/>
+                            <label for="dest_account_id" string="=>" />
+                            <field name="dest_account_id" readonly="1" force_save="1"/>
+                        </div>
+                    </group>
+                    <group>
+                        <div invisible="info_text == ''" class="alert alert-info mb-0" role="alert" style="text-align: center;" >
+                            <field name="info_text" force_save="1"/>
+                        </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button type="object" string="Apply" name="action_transfer" class="btn btn-primary" data-hotkey="q" confirm="Are you sure to apply ?"/>
+                    <button special="cancel" string="Discard" class="btn btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="realized_account_transfer_action" model="ir.actions.act_window">
+        <field name="name">Realized Gain | Loss Transfer</field>
+        <field name="res_model">realized.account.transfer</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="realized_account_transfer_menu"
+        action="realized_account_transfer_action"
+        parent="account.menu_finance_entries"
+        groups="account.group_account_invoice"
+        sequence="1000"
+    />
+</odoo>

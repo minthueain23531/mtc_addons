@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+      <record model="ir.ui.view" id="product_template_only_form_view_inherit_custom_calculate_price">
+          <field name="name">product.template.inherit.custom.calculate.price</field>
+          <field name="model">product.template</field>
+          <field name="inherit_id" ref="product.product_template_only_form_view"/>
+          <field name="arch" type="xml">
+              <xpath  expr="//field[@name='categ_id']" position="after">
+                  <field name="formula_type"/>
+                  <field name="qty_default_uom_id" invisible="1"/>
+                  <field name="total_tan_qty" invisible="formula_type not in ['type_1', 'type_2']"/>
+              </xpath>
+<!--              <xpath expr="//page[@name='add_uom_page']" position="attributes">-->
+<!--                  <attribute name="invisible">formula_type != 'ton_to_nos'</attribute>-->
+<!--              </xpath>-->
+              <xpath  expr="//field[@name='thick']" position="replace">
+                  <div class="o_row o_td_label" invisible="formula_type != 'type_1'">
+                      <label for="thick" string="Thick" />
+                  </div>
+                  <div class="o_row" invisible="formula_type != 'type_1'" >
+                    <field name="thick"/>
+                    <label for="thick_uom_id" string="-" />
+                    <field name="thick_uom_id" />
+                  </div>
+              </xpath>
+              <xpath  expr="//field[@name='width']" position="replace">
+                  <div class="o_row o_td_label" invisible="formula_type != 'type_1'">
+                      <label for="width" string="Width" />
+                  </div>
+                  <div class="o_row" invisible="formula_type != 'type_1'">
+                    <field name="width" />
+                    <label for="width_uom_id" string="-" />
+                    <field name="width_uom_id" />
+                  </div>
+              </xpath>
+              <xpath  expr="//field[@name='length']" position="replace">
+                  <div class="o_row o_td_label" invisible="formula_type not in ['type_1', 'type_2']">
+                      <label for="length" string="Length" />
+                  </div>
+                  <div class="o_row" invisible="formula_type not in ['type_1', 'type_2']">
+                    <field name="length" />
+                    <label for="length_uom_id" string="-" />
+                    <field name="length_uom_id" />
+                  </div>
+              </xpath>
+              <xpath  expr="//field[@name='density']" position="replace">
+                  <div class="o_row o_td_label" invisible="formula_type not in ['type_1', 'type_2']">
+                      <label for="density" string="Density" />
+                  </div>
+                  <div class="o_row" invisible="formula_type not in ['type_1', 'type_2']">
+                    <field name="density" />
+                    <label for="density_uom_id" string="-" />
+                    <field name="density_uom_id" />
+                  </div>
+              </xpath>
+          </field>
+      </record>
+      <record model="ir.ui.view" id="product_template_tree_view_inherit_custom_calculate_price">
+          <field name="name">product_template_tree_view.inherit.custom.calculate.price</field>
+          <field name="model">product.template</field>
+          <field name="inherit_id" ref="product.product_template_tree_view"/>
+          <field name="arch" type="xml">
+              <xpath  expr="//field[@name='uom_id']" position="after">
+                  <field name="formula_type"/>
+                  <field name="total_tan_qty" invisible="formula_type not in ['type_1', 'type_2']"/>
+              </xpath>
+          </field>
+      </record>
+
+<!--    <record model="ir.ui.view" id="product_template_only_form_view_inherit_allow_uom_control_inherit_custom_calculate_price">-->
+<!--          <field name="name">allow.uom.control.inherit.custom.calculate.price</field>-->
+<!--          <field name="model">product.template</field>-->
+<!--          <field name="inherit_id" ref="allow_uom_control.product_template_only_form_view_inherit_allow_uom_control"/>-->
+<!--          <field name="arch" type="xml">-->
+<!--              <xpath  expr="//button[@name='action_add_uom']" position="attributes">-->
+<!--                  <attribute name="invisible">formula_type != 'ton_to_nos'</attribute>-->
+<!--              </xpath>-->
+<!--              <xpath  expr="//field[@name='allow_uom_ids']" position="attributes">-->
+<!--                  <attribute name="domain">[('formula_type', '=', formula_type)]</attribute>-->
+<!--              </xpath>-->
+<!--          </field>-->
+<!--    </record>-->
+
+</odoo>

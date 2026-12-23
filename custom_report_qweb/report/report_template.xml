@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--    Account Lwin Minn Thant-->
+    <record id="report_invoice_with_tax_action" model="ir.actions.report">
+        <field name="name">Sale Invoice With Tax Report Qweb</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_invoice_with_tax</field>
+        <field name="report_file">custom_report_qweb.report_sale_invoice_with_tax</field>
+        <field name="print_report_name">
+            'Invoice Report With Tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address_invoice"/>
+    </record>
+
+    <record id="report_invoice_without_tax_action" model="ir.actions.report">
+        <field name="name">Sale Invoice Without Tax Report Qweb</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_invoice_without_tax</field>
+        <field name="report_file">custom_report_qweb.report_sale_invoice_without_tax</field>
+        <field name="print_report_name">
+            'Invoice Report Without Tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_invoice"/>
+    </record>
+
+    <record id="report_bill_action" model="ir.actions.report">
+        <field name="name">Vendor Bill Qweb</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_vendor_bill</field>
+        <field name="report_file">custom_report_qweb.report_vendor_bill</field>
+        <field name="print_report_name">
+            'Vendor Bill - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_address"/>
+    </record>
+
+    <record id="report_credit_note_with_tax_action" model="ir.actions.report">
+        <field name="name">Credit Note With Tax Report Qweb</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_credit_note_with_tax</field>
+        <field name="report_file">custom_report_qweb.report_credit_note_with_tax</field>
+        <field name="print_report_name">
+            'Credit Note With Tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address_invoice"/>
+    </record>
+
+    <record id="report_credit_note_without_tax_action" model="ir.actions.report">
+        <field name="name">Credit Note Without Tax Report Qweb</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_credit_note_without_tax</field>
+        <field name="report_file">custom_report_qweb.report_credit_note_without_tax</field>
+        <field name="print_report_name">
+            'Credit Note Without Tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_invoice"/>
+    </record>
+
+    <record id="report_debit_note_with_tax_action" model="ir.actions.report">
+        <field name="name">Debit Note With Tax Report</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_debit_note_with_tax</field>
+        <field name="report_file">custom_report_qweb.report_debit_note_with_tax</field>
+        <field name="print_report_name">
+            '%s_%s_Debit Note With Tax' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.debit_note_with_tax"/>
+    </record>
+
+    <record id="report_debit_note_without_tax_action" model="ir.actions.report">
+        <field name="name">Debit Note Without Tax Report</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_debit_note_without_tax</field>
+        <field name="report_file">custom_report_qweb.report_debit_note_without_tax</field>
+        <field name="print_report_name">
+            '%s_%s_Debit Note Without Tax' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.debit_note_without_tax"/>
+    </record>
+
+    <record id="report_debit_voucher_action" model="ir.actions.report">
+        <field name="name">Debit Voucher</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_debit_voucher</field>
+        <field name="report_file">custom_report_qweb.report_debit_voucher</field>
+        <field name="print_report_name">
+            'Debit Voucher - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.debit_credit_voucher"/>
+    </record>
+
+    <record id="report_credit_voucher_action" model="ir.actions.report">
+        <field name="name">Credit Voucher</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_credit_voucher</field>
+        <field name="report_file">custom_report_qweb.report_credit_voucher</field>
+        <field name="print_report_name">
+            'Credit Voucher - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.debit_credit_voucher"/>
+    </record>
+
+    <record id="report_vendor_refund_action" model="ir.actions.report">
+        <field name="name">VENDOR REFUND</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_vendor_refund</field>
+        <field name="report_file">custom_report_qweb.report_vendor_refund</field>
+        <field name="print_report_name">
+            'VENDOR REFUND - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.debit_credit_voucher"/>
+    </record>
+
+    <!--    <record id="report_psc_action" model="ir.actions.report">-->
+    <!--        <field name="name">Purchase Supplier Comparison Qweb</field>-->
+    <!--        <field name="model">purchase.supplier.comparison</field>-->
+    <!--        <field name="report_type">qweb-pdf</field>-->
+    <!--        <field name="report_name">custom_report_qweb.report_purchase_supplier_comparison</field>-->
+    <!--        <field name="report_file">custom_report_qweb.report_purchase_supplier_comparison</field>-->
+    <!--        <field name="print_report_name">'Purchase Supplier Comparison - %s' % (object.name)</field>-->
+    <!--        <field name="binding_model_id" ref="innovix_purchase_supplier_comparison.model_purchase_supplier_comparison"/>-->
+    <!--        <field name="binding_type">report</field>-->
+    <!--        <field name="paperformat_id" ref="custom_report_qweb.only_logo"/>-->
+    <!--    </record>-->
+
+    <!--    Inventory Ppsone-->
+    <record id="document_shipping_document_action" model="ir.actions.report">
+        <field name="name">Shipping Document Qweb</field>
+        <field name="model">shipping.document</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.shipping_document_static</field>
+        <field name="report_file">custom_report_qweb.shipping_document_static</field>
+        <field name="print_report_name">'Shipping document - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="documentation_internal.model_shipping_document"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo"/>
+    </record>
+
+    <record id="inventory_shipping_with_tax_action" model="ir.actions.report">
+        <field name="name">Shipping Note With Tax Qweb</field>
+        <field name="model">packing.lists</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.shipping_tax_template_static</field>
+        <field name="report_file">custom_report_qweb.shipping_tax_template_static</field>
+        <field name="print_report_name">
+            'Shipping tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="stock_packing_lists.model_packing_lists"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address_shipping"/>
+    </record>
+
+    <record id="inventory_shipping_report_action" model="ir.actions.report">
+        <field name="name">Shipping Note Without Tax Qweb</field>
+        <field name="model">packing.lists</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.shipping_notax_template_static</field>
+        <field name="report_file">custom_report_qweb.shipping_notax_template_static</field>
+        <field name="print_report_name">
+            'Shipping without tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="stock_packing_lists.model_packing_lists"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_shipping"/>
+    </record>
+
+    <!--    Inventory/Sale Amh-->
+    <record id="action_order_tempo_report" model="ir.actions.report">
+        <field name="name">Order Tempo With Tax QWeb</field>
+        <field name="model">order.tempo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_shipping_order</field>
+        <field name="report_file">custom_report_qweb.report_shipping_order</field>
+        <field name="print_report_name">
+            'Order tempo with tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="shipping_order_temporary.model_order_tempo"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address_order_tempo"/>
+    </record>
+
+    <record id="action_order_tempo_without_tax_report" model="ir.actions.report">
+        <field name="name">Order Tempo Without Tax QWeb</field>
+        <field name="model">order.tempo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_shipping_order_without_tax</field>
+        <field name="report_file">custom_report_qweb.report_shipping_order_without_tax</field>
+        <field name="print_report_name">
+            'Order tempo without tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="shipping_order_temporary.model_order_tempo"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_order_tempo"/>
+    </record>
+
+    <record id="action_sale_return_report" model="ir.actions.report">
+        <field name="name">Sale Return Order QWeb</field>
+        <field name="model">stock.sale.return</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_return</field>
+        <field name="report_file">custom_report_qweb.report_sale_return</field>
+        <field name="print_report_name">
+            'Sale Return - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="stock_return_enhancement.model_stock_sale_return"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.sale_return_sale_demand"/>
+    </record>
+
+    <!--    Material/Purchase Thura Aung-->
+    <record id="material_requisition_qweb" model="ir.actions.report">
+        <field name="name">Material Requisition Qweb</field>
+        <field name="model">material.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_material_requisition_template</field>
+        <field name="report_file">custom_report_qweb.report_material_requisition_template</field>
+        <field name="print_report_name">
+            '%s_%s_Material Requisition' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="innovix_material_requisition.model_material_requisition"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo_mr"/>
+    </record>
+
+
+    <record id="material_inquiry_qweb" model="ir.actions.report">
+        <field name="name">Material inquiry Qweb</field>
+        <field name="model">material.inquiry</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_material_inquiry_template</field>
+        <field name="report_file">custom_report_qweb.report_material_inquiry_template</field>
+        <field name="binding_model_id" ref="innovix_material_requisition.model_material_inquiry"/>
+        <field name="print_report_name">
+            '%s_%s_Inquiry' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo_pr"/>
+    </record>
+
+    <record id="purchase_request_qweb" model="ir.actions.report">
+        <field name="name">Purchase Request Qweb</field>
+        <field name="model">purchase.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_purchase_report_template</field>
+        <field name="report_file">custom_report_qweb.report_purchase_report_template</field>
+        <field name="binding_model_id" ref="purchase_internal.model_purchase_request"/>
+        <field name="print_report_name">
+            '%s_%s_Purchase Requisition' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+
+        </field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo_pr"/>
+    </record>
+
+    <!--    Purchase/Manufacture Naung Naung-->
+    <record id="partner_report_action" model="ir.actions.report">
+        <field name="name">Purchase Order(QWEB)</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_purchase_order_document</field>
+        <field name="report_file">custom_report_qweb.report_purchase_order_document</field>
+        <field name="print_report_name">
+            '%s_%s_Purchase Order' % (object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.purchase_order"/>
+    </record>
+
+    <record id="purchase_report_action" model="ir.actions.report">
+        <field name="name">Purchase Quotation(QWEB)</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_purchase_quotation_document</field>
+        <field name="report_file">custom_report_qweb.report_purchase_quotation_document</field>
+        <field name="print_report_name">
+            '%s_%s_Quotation' % ( object._get_print_time_str() or '', (object.quotation_name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo"/>
+    </record>
+
+    <record id="job_order_report_action" model="ir.actions.report">
+        <field name="name">Job Order(QWEB)</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_job_order_document</field>
+        <field name="report_file">custom_report_qweb.report_job_order_document</field>
+        <field name="print_report_name">'Job Order - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+        <!--        <field name="paperformat_id" ref="custom_report_qweb.paperformat_custom_print"/>-->
+    </record>
+
+    <!--    Sale/Purchase HWK-->
+    <record id="action_sale_confirmation_report" model="ir.actions.report">
+        <field name="name">Sale Order With Tax(Qweb)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_confirmation_report_details</field>
+        <field name="report_file">custom_report_qweb.report_sale_confirmation_report_details</field>
+        <field name="print_report_name">
+            'Sale Order With Tax - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address"/>
+    </record>
+
+    <record id="action_delivery_order_report" model="ir.actions.report">
+        <field name="name">Delivery Order Report(Qweb)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_delivery_order_report_details</field>
+        <field name="report_file">custom_report_qweb.report_delivery_order_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Delivery Order-A' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_address_delivery"/>
+    </record>
+
+    <record id="action_delivery_order_non_tax_report" model="ir.actions.report">
+        <field name="name">Delivery Order Non Tax Report(Qweb)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_delivery_order_non_tax_report_details</field>
+        <field name="report_file">custom_report_qweb.report_delivery_order_non_tax_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Delivery Order-B' % (object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_delivery"/>
+    </record>
+
+    <record id="action_good_receipt_report" model="ir.actions.report">
+        <field name="name">Good Receipt Report(Qweb)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_good_receipt_report_details</field>
+        <field name="report_file">custom_report_qweb.report_good_receipt_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Goods Received Voucher' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_address_receipt"/>
+    </record>
+
+    <record id="action_do_return_report" model="ir.actions.report">
+        <field name="name">Sales Return Voucher</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_delivery_order_return_details</field>
+        <field name="report_file">custom_report_qweb.report_delivery_order_return_details</field>
+        <field name="print_report_name">
+            '%s_%s_Sale Return Voucher' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_address_do_return"/>
+    </record>
+    <record id="action_purchase_return_report" model="ir.actions.report">
+        <field name="name">Purchase Return Voucher</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_purchase_return_voucher_details</field>
+        <field name="report_file">custom_report_qweb.report_purchase_return_voucher_details</field>
+        <field name="print_report_name">
+            '%s_%s_Purchase Return Voucher' % ( object._get_print_time_str() or '', object.name or '' )
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_address_do_return2"/>
+    </record>
+
+    <record id="action_internal_transfer_report" model="ir.actions.report">
+        <field name="name">Internal Transfer Report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_internal_transfer_report</field>
+        <field name="report_file">custom_report_qweb.report_internal_transfer_report</field>
+        <field name="print_report_name">
+            '%s_%s_Internal Transfer' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_stock_out"/>
+    </record>
+
+    <record id="action_material_usage_report" model="ir.actions.report">
+        <field name="name">Material Usage Report</field>
+        <field name="model">material.usage</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_material_usage</field>
+        <field name="report_file">custom_report_qweb.report_material_usage</field>
+        <field name="print_report_name">
+            '%s_%s_Material Usage' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="innovix_material_usage.model_material_usage"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_name_stock_out_usage"/>
+    </record>
+
+    <record id="action_purchase_requisition_report" model="ir.actions.report">
+        <field name="name">Request for Quotation Report(Qweb)</field>
+        <field name="model">purchase.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_purchase_requisition_report_details</field>
+        <field name="report_file">custom_report_qweb.report_purchase_requisition_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Request for Quotation' % ( object._get_print_time_str() or '', (object.name or '').replace('/', ''))
+        </field>
+        <field name="binding_model_id" ref="purchase_requisition.model_purchase_requisition"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.only_logo_rfq"/>
+    </record>
+
+    <!--    Sale THSSM-->
+    <record id="action_sale_quotation_report" model="ir.actions.report">
+        <field name="name">Sale Quotation Without Tax Report Qweb</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_t_sale_quotation_report_details</field>
+        <field name="report_file">custom_report_qweb.report_t_sale_quotation_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Quotations' % ( object._get_print_time_str() or '', object.name or '' )
+        </field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header"/>
+    </record>
+
+    <record id="action_sale_order_without_tax_report" model="ir.actions.report">
+        <field name="name">Sale Order Without Tax Report Qweb</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_confirmation_without_tax_report_details</field>
+        <field name="report_file">custom_report_qweb.report_sale_confirmation_without_tax_report_details</field>
+        <field name="print_report_name">
+            'Sale Report - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.no_header_sale_order"/>
+    </record>
+
+    <record id="action_sale_quotation_with_report" model="ir.actions.report">
+        <field name="name">Sale Quotation With Tax Report Qweb</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_sale_quotation_report_details</field>
+        <field name="report_file">custom_report_qweb.report_sale_quotation_report_details</field>
+        <field name="print_report_name">
+            '%s_%s_Quotations' % ( object._get_print_time_str() or '', object.name or '' )
+        </field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="custom_report_qweb.logo_address_quotation"/>
+    </record>
+
+    <record id="action_sale_demand_qweb" model="ir.actions.report">
+        <field name="name">Sale Demand Report Qweb</field>
+        <field name="model">sale.demand</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_demand_form_details</field>
+        <field name="report_file">custom_report_qweb.report_demand_form_details</field>
+        <field name="print_report_name">
+            'Sale Demand - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="sale_internal.model_sale_demand"/>
+        <field name="paperformat_id" ref="custom_report_qweb.sale_return_sale_demand"/>
+    </record>
+
+    <record id="action_advance_payment_request_qweb" model="ir.actions.report">
+        <field name="name">Advance Payment Request</field>
+        <field name="model">payment.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_advance_payment_request_details</field>
+        <field name="report_file">custom_report_qweb.report_advance_payment_request_details</field>
+        <field name="print_report_name">
+            'Advance Payment Request - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="payment_request.model_payment_request"/>
+        <field name="paperformat_id" ref="custom_report_qweb.payment_request_a5"/>
+    </record>
+
+    <record id="action_payment_request_qweb" model="ir.actions.report">
+        <field name="name">Payment Request</field>
+        <field name="model">payment.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_report_qweb.report_payment_request_details</field>
+        <field name="report_file">custom_report_qweb.report_payment_request_details</field>
+        <field name="print_report_name">
+            'Payment Request - %s - %s' % (object.name, object._get_print_time_str())
+        </field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="payment_request.model_payment_request"/>
+        <field name="paperformat_id" ref="custom_report_qweb.payment_request_a5"/>
+    </record>
+
+</odoo>

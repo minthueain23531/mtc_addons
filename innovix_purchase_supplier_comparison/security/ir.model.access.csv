@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_supplier_comparison,purchase.supplier.comparison,model_purchase_supplier_comparison,,1,1,1,1
+access_purchase_supplier_comparison_line,purchase.supplier.comparison.line,model_purchase_supplier_comparison_line,,1,1,1,1
+access_comparison_product,comparison.product,model_comparison_product,,1,1,1,1
+access_selection_criteria,selection.criteria,model_selection_criteria,,1,1,1,1

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    product Print Product form view-->
+<!--    <record id="view_print_product_category_form" model="ir.ui.view">-->
+<!--        <field name="name">print.product.category</field>-->
+<!--        <field name="model">print.product.category</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+<!--                <sheet>-->
+<!--                    <sheet>-->
+
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="name"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+<!--&lt;!&ndash;    product group tree view&ndash;&gt;-->
+<!--    <record id="print_product_category_view_tree" model="ir.ui.view">-->
+<!--        <field name="name">print.product.category.tree</field>-->
+<!--        <field name="model">print.product.category</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <list string="Product Group">-->
+<!--                <field name="name"/>-->
+<!--            </list>-->
+<!--        </field>-->
+<!--    </record>-->
+<!--    <record id="action_print_product_category" model="ir.actions.act_window">-->
+<!--        <field name="name">Print Product Category</field>-->
+<!--        <field name="res_model">print.product.category</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+<!--    <menuitem id="menu_print_product_category_root" name="Print Product Category" sequence="1000" action="action_print_product_category"-->
+<!--              parent="stock.menu_stock_config_settings" />-->
+<!--    ///////////////////////////////////////-->
+
+    <menuitem id="menu_master_data_product_root" name="Product" sequence="1000"
+              parent="stock.menu_stock_config_settings" />
+<!--    product group form view-->
+    <record id="view_product_group_form" model="ir.ui.view">
+        <field name="name">product.group.form</field>
+        <field name="model">product.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    product group tree view-->
+    <record id="product_group_view_tree" model="ir.ui.view">
+        <field name="name">product.group.view.tree</field>
+        <field name="model">product.group</field>
+        <field name="arch" type="xml">
+            <list string="Product Group">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_group" model="ir.actions.act_window">
+        <field name="name">Product Group</field>
+        <field name="res_model">product.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    #product color form view-->
+    <record id="view_product_color_form" model="ir.ui.view">
+        <field name="name">product.color.form</field>
+        <field name="model">product.color</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product color tree view-->
+     <record id="view_product_color_tree" model="ir.ui.view">
+        <field name="name">product.color.tree</field>
+        <field name="model">product.color</field>
+        <field name="arch" type="xml">
+            <list string="Color">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_color" model="ir.actions.act_window">
+        <field name="name">Product Color</field>
+        <field name="res_model">product.color</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    #product grade form view-->
+    <record id="view_product_grade_form" model="ir.ui.view">
+        <field name="name">product.grade.form</field>
+        <field name="model">product.grade</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product grade tree view-->
+     <record id="view_product_grade_tree" model="ir.ui.view">
+        <field name="name">product.grade.tree</field>
+        <field name="model">product.grade</field>
+        <field name="arch" type="xml">
+            <list string="Grade">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_grade" model="ir.actions.act_window">
+        <field name="name">Product Grade</field>
+        <field name="res_model">product.grade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product size form view-->
+     <record id="view_product_size_form" model="ir.ui.view">
+        <field name="name">product.size.form</field>
+        <field name="model">product.size</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product size tree view-->
+     <record id="view_product_size_tree" model="ir.ui.view">
+        <field name="name">product.size.tree</field>
+        <field name="model">product.size</field>
+        <field name="arch" type="xml">
+            <list string="Size">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_size" model="ir.actions.act_window">
+        <field name="name">Product Size</field>
+        <field name="res_model">product.size</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product thick form view-->
+    <record id="view_product_thick_form" model="ir.ui.view">
+        <field name="name">product.thick.form</field>
+        <field name="model">product.thick</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product thick tree view-->
+     <record id="view_product_thick_tree" model="ir.ui.view">
+        <field name="name">product.thick.tree</field>
+        <field name="model">product.thick</field>
+        <field name="arch" type="xml">
+            <list string="Thick">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_thick" model="ir.actions.act_window">
+        <field name="name">Product Thick</field>
+        <field name="res_model">product.thick</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product width form view-->
+    <record id="view_product_width_form" model="ir.ui.view">
+        <field name="name">product.width.form</field>
+        <field name="model">product.width</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product width tree view-->
+     <record id="view_product_width_tree" model="ir.ui.view">
+        <field name="name">product.width.tree</field>
+        <field name="model">product.width</field>
+        <field name="arch" type="xml">
+            <list string="Width">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_width" model="ir.actions.act_window">
+        <field name="name">Product Width</field>
+        <field name="res_model">product.width</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product density form view-->
+    <record id="view_product_density_form" model="ir.ui.view">
+        <field name="name">product.density.form</field>
+        <field name="model">product.density</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product density tree view-->
+     <record id="view_product_density_tree" model="ir.ui.view">
+        <field name="name">product.density.tree</field>
+        <field name="model">product.density</field>
+        <field name="arch" type="xml">
+            <list string="Density">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_density" model="ir.actions.act_window">
+        <field name="name">Product Density</field>
+        <field name="res_model">product.density</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product class form view-->
+    <record id="view_product_class_form" model="ir.ui.view">
+        <field name="name">product.class.form</field>
+        <field name="model">product.class</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product class tree view-->
+     <record id="view_product_class_tree" model="ir.ui.view">
+        <field name="name">product.class.tree</field>
+        <field name="model">product.class</field>
+        <field name="arch" type="xml">
+            <list string="Product Class">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_class" model="ir.actions.act_window">
+        <field name="name">Product Class</field>
+        <field name="res_model">product.class</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    #product coating form view-->
+    <record id="view_product_coating_form" model="ir.ui.view">
+        <field name="name">product.coating.form</field>
+        <field name="model">product.coating</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product coating tree view-->
+     <record id="view_product_coating_tree" model="ir.ui.view">
+        <field name="name">product.coating.tree</field>
+        <field name="model">product.coating</field>
+        <field name="arch" type="xml">
+            <list string="Coating">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_coating" model="ir.actions.act_window">
+        <field name="name">Coating</field>
+        <field name="res_model">product.coating</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    #product brand form view-->
+    <record id="view_product_brand_form" model="ir.ui.view">
+        <field name="name">product.brand.form</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    #product brand tree view
+     <record id="view_product_brand_tree" model="ir.ui.view">
+        <field name="name">product.brand.tree</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <list string="Brand">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_brand" model="ir.actions.act_window">
+        <field name="name">Brand</field>
+        <field name="res_model">product.brand</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--    #product model form view-->
+    <record id="view_product_model_form" model="ir.ui.view">
+        <field name="name">product.model.form</field>
+        <field name="model">product.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--    #product model tree view-->
+     <record id="view_product_model_tree" model="ir.ui.view">
+        <field name="name">product.model.tree</field>
+        <field name="model">product.model</field>
+        <field name="arch" type="xml">
+            <list string="Model">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_product_model" model="ir.actions.act_window">
+        <field name="name">Model</field>
+        <field name="res_model">product.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+</odoo>

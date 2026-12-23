@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <record id="action_car_number" model="ir.actions.act_window">
+        <field name="name">Car Number</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">car.number</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_car_number"
+              name="Car Number"
+              parent="sale.menu_sale_config"
+              action="action_car_number"
+              sequence="15"/>
+</odoo>

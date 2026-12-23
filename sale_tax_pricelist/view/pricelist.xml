@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="product_pricelist_view_inherit_sale_tax_pricelist" model="ir.ui.view">
+            <field name="name">product.pricelist.form.inherit.sale.tax.pricelist</field>
+            <field name="model">product.pricelist</field>
+            <field name="inherit_id" ref="product.product_pricelist_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='country_group_ids']" position="after">
+                    <field name="tax_type" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

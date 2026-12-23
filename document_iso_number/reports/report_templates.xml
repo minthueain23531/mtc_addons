@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_external_layout_iso" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@class='o_footer_content d-flex border-top pt-2']" position="inside">
+
+            <!-- safer lookup -->
+            <t t-set="iso_doc"
+               t-value="request.env['iso.document'].sudo().search([('report_id.report_name', '=', report_name)], limit=1)"/>
+
+            <t t-if="iso_doc">
+                <div class="text-center w-100 mt-2" style="font-size:15px;">
+                    ISO Number: <span t-esc="iso_doc.iso_number"/>
+                </div>
+            </t>
+
+        </xpath>
+    </template>
+</odoo>

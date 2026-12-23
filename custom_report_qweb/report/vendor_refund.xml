@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_vendor_refund">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+
+                <main style="font-family: Arial, 'Pyidaungsu', sans-serif;">
+
+                    <!-- ================= HEADER ================= -->
+                    <div class="header" style="margin-bottom:10px;">
+                        <!-- Company & Title -->
+                        <div style="text-align:center; margin-bottom:15px;">
+                            <div style="font-size:14pt; font-weight:bold;">
+                                MOTTAMA TRADING CO.,LTD.
+                            </div>
+                            <div style="font-size:14pt; font-weight:bold;">
+                                VENDOR REFUND
+                            </div>
+                        </div>
+
+                        <!-- Vendor / Document Info Table -->
+                        <div class="article" style="margin-bottom:15px;">
+                            <table style="width:100%; border:0; border-collapse:separate; border-spacing:0;">
+                                <tr style="border:0; font-size:9;">
+                                    <td style="border:0; width:15%;">
+                                        <b>Vendor Code</b>
+                                    </td>
+                                    <td style="border:0; width:2%;">:</td>
+                                    <td style="border:0; width:45%;">
+                                        <t t-esc="o.partner_id.code"/>
+                                    </td>
+
+                                    <td style="border:0; width:15%;">
+                                        <b>Date</b>
+                                    </td>
+                                    <td style="border:0; width:2%;">:</td>
+                                    <td style="border:0; width:15%;">
+                                        <t t-esc="o.date.strftime('%d/%m/%Y')"/>
+                                    </td>
+                                </tr>
+                                <tr style="border:0; font-size:9;">
+                                    <td style="border:0;">
+                                        <b>Vendor Name</b>
+                                    </td>
+                                    <td style="border:0;">:</td>
+                                    <td style="border:0;">
+                                        <t t-esc="o.partner_id.name"/>
+                                    </td>
+
+                                    <td style="border:0;">
+                                        <b>Doc No.</b>
+                                    </td>
+                                    <td style="border:0;">:</td>
+                                    <td style="border:0;">
+                                        <t t-esc="o.voucher_code"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ================= BODY ================= -->
+                    <div class="article">
+                        <table style="width:100%; margin-top:5px; line-height:2.5; border:1px solid black;
+              border-collapse:collapse; font-size:9pt;">
+
+                            <thead>
+                                <!-- MAIN HEADER -->
+                                <tr style="height:40px;">
+                                    <th rowspan="2"
+                                        style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;width:11%">
+                                        CASH/BANK ACC NO
+                                    </th>
+                                    <th rowspan="2"
+                                        style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;">
+                                        CASH/BANK ACC NAME
+                                    </th>
+                                    <th rowspan="2"
+                                        style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;">
+                                        DESCRIPTION
+                                    </th>
+
+                                    <!-- Myanmar Kyat main column -->
+                                    <th colspan="3"
+                                        style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;">
+                                        <t t-if="o.journal_id.currency_id">
+                                            <t t-esc="o.journal_id.currency_id.full_name"/>
+                                            (<t t-esc="o.journal_id.currency_id.name"/>)
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="o.currency_id.full_name"/>
+                                            (<t t-esc="o.currency_id.name"/>)
+                                        </t>
+                                    </th>
+
+                                    <th rowspan="2"
+                                        style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;width:13%">
+                                        TOTAL (MMK)
+                                    </th>
+                                </tr>
+
+                                <!-- SUB HEADER -->
+                                <tr>
+                                    <th style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;width:13%">
+                                        CASH
+                                    </th>
+                                    <th style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;width:13%">
+                                        CHEQUE
+                                    </th>
+                                    <th style="border:1px solid black; text-align:center;vertical-align: middle; font-weight:bold;width:13%">
+                                        BANK
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <t t-set="amount" t-value="(o.amount or 0.0) * (o.exchange_rate or 1.0)"/>
+                                    <td style="border:1px solid black; text-align:center;vertical-align: middle;">
+                                        <t t-esc="o.journal_id.default_account_id.code"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:left;vertical-align: middle;padding:5px;">
+                                        <t t-esc="o.journal_id.default_account_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:left;vertical-align: middle;">
+                                        <t t-esc="o.memo"/>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'cash'">
+                                            <t t-set="cash_amount" t-value="o.amount * o.exchange_rate"/>
+                                            <t t-esc="'{:,.2f}'.format(cash_amount)"/>
+                                        </t>
+                                    </td>
+
+                                    <td style="border:1px solid black; text-align:right;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'cheque'">
+                                            <t t-esc="'{:,.2f}'.format(o.amount)"/>
+                                        </t>
+                                    </td>
+
+                                    <td style="border:1px solid black; text-align:right;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'bank'">
+                                            <t t-esc="'{:,.2f}'.format(o.amount)"/>
+                                        </t>
+                                    </td>
+
+                                    <td style="border:1px solid black; text-align:right;padding-right:5px;vertical-align: middle;">
+                                        <t t-esc="'{:,.2f}'.format(amount)"/>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid black; text-align:center;vertical-align: middle;"></td>
+                                    <td colspan="2"
+                                        style="border:1px solid black; text-align:center; font-weight:bold;">
+                                        TOTAL
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right; font-weight:bold;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'cash'">
+                                            <t t-esc="'{:,.2f}'.format(sum(cash_amount for doc in docs))"/>
+                                        </t>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right; font-weight:bold;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'cheque'">
+                                            <t t-esc="'{:,.2f}'.format(sum(doc.amount for doc in docs))"/>
+                                        </t>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right; font-weight:bold;padding-right:5px;vertical-align: middle;">
+                                        <t t-if="o.payment_term == 'bank'">
+                                            <t t-esc="'{:,.2f}'.format(sum(doc.amount for doc in docs))"/>
+                                        </t>
+                                    </td>
+                                    <td style="border:1px solid black; text-align:right; font-weight:bold;padding-right:5px;vertical-align: middle;">
+                                        <t t-esc="'{:,.2f}'.format(amount)"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <!-- ================= FOOTER ================= -->
+                    <div class="footer" style="margin-top:20px; font-size:9;">
+                        <div style="display:flex; flex-direction:column; justify-content:flex-end; min-height:0;">
+                            <div class="last-page">
+                                <table style="width:100%; text-align:center;">
+                                    <tr style="height:70px">
+                                        <td>Payee</td>
+                                        <td>Payer</td>
+                                        <td>Checker</td>
+                                    </tr>
+                                    <tr style="height:70px;">
+                                        <td>Signature/Date</td>
+                                        <td>Signature/Date</td>
+                                        <td>Signature/Date</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="width:100%; border-top:1px solid #000; margin-top:10px;"></div>
+
+                        <div style="width:100%; margin-top:5px; font-size:8; white-space:nowrap;">
+                            <!-- ISO info -->
+                            <div style="display:inline-block; width:90%; text-align:center; vertical-align:top;">
+                                <t t-set="iso_doc"
+                                   t-value="request.env['iso.document'].sudo().search([('report_id.report_name', '=', report_name)], limit=1)"/>
+                                <t t-if="iso_doc">
+                                    <span t-esc="iso_doc.iso_number"/>
+                                    <t t-if="iso_doc.issue_date">
+                                        Issue Date:
+                                        <span t-esc="iso_doc.issue_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+                                    <t t-if="iso_doc.effective_date">
+                                        Effective Date:
+                                        <span t-esc="iso_doc.effective_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </t>
+                            </div>
+
+                            <!-- Page number -->
+                            <!--                            <div style="display:inline-block; width:10%; text-align:right; vertical-align:top;">-->
+                            <!--                                Page-->
+                            <!--                                <span class="page"/>-->
+                            <!--                                of-->
+                            <!--                                <span class="topage"/>-->
+                            <!--                            </div>-->
+                        </div>
+                    </div>
+
+                </main>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="tmp_account_report_filter.MulticurrencyRevaluationAccountFilter"
+       t-inherit="account_reports.MulticurrencyRevaluationReportFilters"
+       t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="before">
+            <div id="filter_multicurrency_revaluation_accounts"
+                 class="account_report_filter o_multicurrency_account_filter">
+                <MultiRecordSelector
+                    t-props="getMultiRecordSelectorProps('account.account', 'account_ids')"
+                    domain="[['deprecated', '=', false], ['account_type', 'in', this.controller.options.account_filter_types]]"
+                    fieldString="'Accounts'"
+                    placeholder="'Accounts...'"
+                />
+            </div>
+        </xpath>
+    </t>
+</templates>

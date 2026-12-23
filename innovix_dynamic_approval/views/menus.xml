@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="innovix_dynamic_approval_root"
+              name="Innovix Dynamic Approval"
+              web_icon="innovix_dynamic_approval,static/description/icon.png">
+        <menuitem id="dynamic_approval_category"
+                  name="Dynamic Approvals"
+                  action="innovix_dynamic_approval.innnovix_dynamic_approval_action"
+                  sequence="0"/>
+        <menuitem id="configuration_category" name="Configuration" sequence="1">
+            <menuitem id="employee_category"
+                      name="Employees"
+                      action="hr.open_view_employee_list_my" sequence="0"/>
+            <menuitem id="dynamic_approval_state_category"
+                      name="Dynamic Approval State"
+                      action="innovix_dynamic_approval.innovix_dynamic_approval_state_action" sequence="1"/>
+        </menuitem>
+    </menuitem>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_order_form_inherit_stock_reserve" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.stock.reserve</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="stock_reserve_ids" widget="many2many_tags" domain="[('reserve_state', 'not in', ['draft', 'cancel'])]"
+                           readonly="state != 'draft'"/>
+                </xpath>
+
+<!--                <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="after">-->
+<!--                    <field name="reserve_lot_ids" widget="many2many_tags" required="show_reserve_lot" readonly="not show_reserve_lot" domain="[('product_id', '=', product_id),('location_id', '=', loc_id), ('product_qty', '>', 0)]"/>-->
+<!--                    <field name="show_reserve_lot" column_invisible="1"/>-->
+<!--                    <field name="loc_id" column_invisible="1"/>-->
+<!--                    <field name="onhand_qty_by_lot" optional="show"/>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+    </data>
+</odoo>

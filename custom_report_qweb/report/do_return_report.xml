@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_delivery_order_return_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="picking">
+                <t t-set="show_print_info" t-value="True"/>
+                <t t-call="custom_report_qweb.custom_external_layout_logo_address_do_return">
+                    <t t-set="doc" t-value="picking"/>
+                    <div class="page">
+                        <div class="text-center">
+                        </div>
+                        <t t-set="total_qty" t-value="picking.get_total_qty()"/>
+                        <t t-set="total_demand" t-value="picking.get_total_demand()"/>
+                        <t t-set="remark" t-value="picking._change_html_to_char()"/>
+
+                        <!--                        <div style="height:18px"></div>-->
+                        <table class="table table-sm"
+                               style="width:100%;border:1px solid black;  font-size: 10; border-collapse: collapse; table-layout: fixed;">
+                            <colgroup>
+                                <col style="width: 5%;"/>
+                                <col style="width: 13%;"/>
+                                <col style="width: 34%;"/>
+                                <col style="width: 6%;"/>
+                                <col style="width: 10%;"/>
+                                <col style="width: 6%;"/>
+                                <col style="width: 13%;"/>
+                                <col style="width: 13%;"/>
+                            </colgroup>
+                            <thead style="font-size:10;display: table-header-group;">
+                                <tr style="font-size:10;">
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        No.
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        SKU Code
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        Description
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        UOM
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        QTY
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        Base UOM
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;border-right:1px solid black;text-align:center;">
+                                        Base QTY
+                                    </th>
+                                    <th style="font-weight:bold;font-size: 10;text-align:center;">
+                                        QTY (Nos/Sheet)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size:10;">
+                                <!-- loop with range -->
+                                <t t-set="total_ground_qty" t-value="0"/>
+                                <t t-foreach="enumerate(picking.move_ids_without_package[:-1], start=1)" t-as="line">
+                                    <t t-set="idx" t-value="line[0]"/>
+                                    <t t-set="line" t-value="line[1]"/>
+                                    <t t-set="total_ground_qty"
+                                       t-value="total_ground_qty + float((line.ground_qty or '0').split()[0])"/>
+                                    <t t-set="snapshots"
+                                       t-value="env['stock.lot.qty.snapshot'].get_lot_snapshots('stock.move', line.id)"/>
+                                    <tr style="font-size: 10;page-break-inside: avoid;">
+                                        <!-- row number -->
+                                        <td style="text-align:center;border:1px solid black; ">
+                                            <t t-esc="idx"/>
+                                        </td>
+                                        <!-- record by index -->
+                                        <td style="font-size: 10; border:1px solid black; text-align:center;"
+                                            t-esc="line.product_id.default_code or ''"/>
+                                        <td style="border:1px solid #000;padding-left:6px;">
+                                            <t t-esc="line.product_id.name or ''"/>
+                                            <t t-if="snapshots">
+                                                <br/>
+                                                <t t-foreach="snapshots" t-as="snapshot">
+                                                    <t t-esc="snapshot.lot_id.name"/>
+                                                    -
+                                                    <t t-esc="'{:.3f} {}'.format(
+            snapshot.quantity,
+            snapshot.product_uom_id.name or ''
+        )"/>
+                                                    -
+                                                    <t t-esc="'{:.0f}M'.format(snapshot.total_meter or 0.0)"/>
+                                                    <br/>
+                                                </t>
+                                            </t>
+                                        </td>
+
+                                        <td style="font-size: 10; border:1px solid black; text-align:center;"
+                                            t-esc="line.product_uom.display_name or ''"/>
+                                        <td style="font-size: 10;border:1px solid black;  text-align:right;"
+                                            t-esc="('%.5f' % line.quantity)"/>
+                                        <td style="font-size: 10; border:1px solid black; text-align:center;"
+                                            t-esc="line.base_uom_name or ''"/>
+                                        <td style="font-size: 10;border:1px solid black;  text-align:right;"
+                                            t-esc="('%.5f' % line.base_qty)"/>
+                                        <td style="font-size: 10;border:1px solid black; text-align:right;padding-right:5px;">
+                                            <t t-esc="'%.5f' % float((line.ground_qty or '0').split()[0])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="picking.move_ids_without_package">
+                                    <tr style="page-break-inside:avoid !important; break-inside:avoid !important; border:none;">
+                                        <td colspan="8" style="width:100%; padding:0; margin:0; border:none;">
+                                            <table style="width:100%; margin:0; padding:0; border:none; border-collapse:collapse; border-spacing:0; table-layout:fixed;">
+                                                <colgroup>
+                                                    <col style="width: 4.9%;"/>
+                                                    <col style="width: 13%;"/>
+                                                    <col style="width: 34%;"/>
+                                                    <col style="width: 6%;"/>
+                                                    <col style="width: 10%;"/>
+                                                    <col style="width: 6%;"/>
+                                                    <col style="width: 13%;"/>
+                                                    <col style="width: 13%;"/>
+                                                </colgroup>
+                                                <tbody>
+                                                    <t t-set="idx" t-value="len(picking.move_ids_without_package)"/>
+                                                    <t t-set="line" t-value="picking.move_ids_without_package[-1]"/>
+                                                    <t t-set="total_ground_qty"
+                                                       t-value="total_ground_qty + float((line.ground_qty or '0').split()[0])"/>
+                                                    <t t-set="snapshots"
+                                                       t-value="env['stock.lot.qty.snapshot'].get_lot_snapshots('stock.move', line.id)"/>
+                                                    <tr style="font-size: 10;page-break-inside: avoid;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                        <td style="text-align:center;border-right:1px solid black; vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <t t-esc="idx"/>
+                                                        </td>
+                                                        <td style="font-size: 10;border-right:1px solid black;  text-align:center;vertical-align:middle;
+                                                            padding:2px 4px;"
+                                                            t-esc="line.product_id.default_code or ''"/>
+                                                        <td style="border:1px solid #000;padding-left:6px;">
+                                                            <t t-esc="line.product_id.name or ''"/>
+                                                            <t t-if="snapshots">
+                                                                <br/>
+                                                                <t t-foreach="snapshots" t-as="snapshot">
+                                                                    <t t-esc="snapshot.lot_id.name"/>-
+                                                                    <t
+                                                                            t-esc="'{:.3f}{}'.format(snapshot.quantity, snapshot.product_uom_id.name or '')"/>
+                                                                    -
+                                                                    <t t-esc="'{:.0f}M'.format(snapshot.total_meter or 0.0)"/>
+                                                                    <br/>
+                                                                </t>
+                                                            </t>
+                                                        </td>
+                                                        <td style="font-size: 10;border-right:1px solid black;  text-align:center;vertical-align:middle;
+                                                            padding:2px 4px;"
+                                                            t-esc="line.product_uom.display_name or ''"/>
+                                                        <td style="font-size: 10; border-right:1px solid black; text-align:right;vertical-align:middle;
+                                                            padding:2px 4px;"
+                                                            t-esc="('%.5f' % line.quantity)"/>
+                                                        <td style="text-align:center;border-right:1px solid black; vertical-align:middle;
+                                                            padding:2px 4px;"
+                                                            t-esc="line.base_uom_name or ''"/>
+                                                        <td style="text-align:right;border-right:1px solid black; vertical-align:middle;
+                                                            padding:2px 4px;"
+                                                            t-esc="('%.5f' % line.base_qty)"/>
+                                                        <td style="text-align:right;padding-right:5px;vertical-align:middle;
+                                                            padding:2px 4px;">
+                                                            <t t-esc="'%.5f' % float((line.ground_qty or '0').split()[0])"/>
+                                                        </td>
+                                                    </tr>
+                                                    <!-- Totals -->
+                                                    <tr style="font-size: 10;">
+                                                        <td colspan="3"
+                                                            style="font-size: 10; border-right:1px solid black;border-top:1px solid black;vertical-align:middle;
+                                                            padding:2px 4px;text-align:center;font-weight: bold">
+                                                            Total Qty
+                                                        </td>
+                                                        <td colspan="2" style="vertical-align:middle;border-right:1px solid black;border-top:1px solid black;
+                                                            padding:2px 4px;font-size: 10; text-align:right;">
+                                                            <t t-esc="'%.5f' % (total_qty or 0.00000)"/>
+                                                        </td>
+                                                        <td colspan="2" style="vertical-align:middle;border-right:1px solid black;border-top:1px solid black;
+                                                            padding:2px 4px;font-size: 10; text-align:right;">
+                                                            <t t-esc="'%.5f' % (total_demand or 0.00000)"/>
+                                                        </td>
+                                                        <td style="font-size: 10;vertical-align:middle;border-top:1px solid black;
+                                                            padding:2px 4px;text-align:right;padding-right:5px;">
+                                                            <t t-esc="'%.5f' % total_ground_qty"/>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Extra Info -->
+                        <table style="border-collapse: separate;font-size: 10; border-spacing: 0; border:none; width:100%;">
+                            <tbody>
+                                <tr style="font-size:10;">
+                                    <td style="font-weight:bold;padding:4px;">Remark :</td>
+                                </tr>
+                                <tr style="font-size:10;">
+                                    <td style="padding:4px;" t-esc="picking.note_html_to_text or ''"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        <br/>-->
+                        <!--                        &lt;!&ndash; Signatures &ndash;&gt;-->
+                        <!--                        <div style="font-size: 9;">-->
+                        <!--                            <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%;">-->
+                        <!--                                <tbody>-->
+                        <!--                                    <tr style="font-size:9;">-->
+                        <!--                                        <td style="text-align:center;width:30%;">-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;</td>-->
+                        <!--                                        <td style="text-align:center;width:30%;">-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;</td>-->
+                        <!--                                        <td style="text-align:center;width:30%;">-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;</td>-->
+                        <!--                                    </tr>-->
+                        <!--                                    <tr style="font-size:
+                        ;">-->
+                        <!--                                        <td style="text-align:center;font-weight:bold;">Approved By</td>-->
+                        <!--                                        <td style="text-align:center;font-weight:bold;">Checked By</td>-->
+                        <!--                                        <td style="text-align:center;font-weight:bold;">Created By</td>-->
+                        <!--                                    </tr>-->
+                        <!--                                </tbody>-->
+                        <!--                            </table>-->
+                        <!--                        </div>-->
+                        <!-- Footer Section -->
+                        <!--                        <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+                        <!--                        <t t-set="footer_value_1"-->
+                        <!--                           t-value="picking.scheduled_date.strftime('%d/%m/%Y') if picking.scheduled_date else ''"/>-->
+                        <!--                        <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+                        <!--                        <t t-set="footer_value_2"-->
+                        <!--                           t-value="picking.date_done.strftime('%d/%m/%Y') if picking.date_done else ''"/>-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

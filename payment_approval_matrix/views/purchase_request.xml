@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="purchase_request_view_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">purchase.request.inherit.approval.matrix</field>
+            <field name="model">purchase.request</field>
+            <field name="inherit_id" ref="purchase_internal.purchase_request_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_approve']" position="before">
+                    <field name="approval_status" invisible="0" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_purchase_request_form_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">purchase.request.inherit.approval.matrix</field>
+            <field name="model">purchase.request</field>
+            <field name="inherit_id" ref="purchase_internal.view_purchase_request_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="To Approve Persons">
+                        <field name="show_approval_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0" edit="0">
+                                <field name="user_ids" widget="many2many_tags" />
+                                <field name="level"/>
+                                <field name="done_approval_id"/>
+                                <field name="done_date"/>
+                            </list>
+                        </field>
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="account_reports_custom.MulticurrencyRevaluationAccountFilter"
+       t-inherit="account_reports.MulticurrencyRevaluationReportFilters"
+       t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="before">
+            <div id="filter_multicurrency_revaluation_accounts">
+                <Dropdown menuClass="'account_report_filter o_multicurrency_account_filter'">
+                    <button class="btn btn-secondary">
+                        <i class="fa fa-filter me-1"/>
+                        <span>Accounts</span>
+                        <span t-if="this.controller.options.account_ids.length"
+                              t-out="' (' + this.controller.options.account_ids.length + ')'"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="o_multicurrency_account_selector">
+                            <MultiRecordSelector
+                                t-props="getMultiRecordSelectorProps('account.account', 'account_ids')"
+                                domain="[['deprecated', '=', false], ['account_type', 'in', this.controller.options.account_filter_types]]"
+                                fieldString="'Accounts'"
+                                placeholder="'Search accounts...'"
+                            />
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherited_stock_internal" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="order_type_id" readonly="state in ['cancel', 'posted']"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']" position="before">
+                <field name="remark" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='narration']" position="replace">
+                <field name="narration_text" placeholder="Terms and Conditions" nolabel="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="account_view_move_form_inherited_stock_internal" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.stock.internal</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="stock_landed_costs.account_view_move_form_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_create_landed_costs']" position="after">
+                <field name="is_landed_cost_validated" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='button_create_landed_costs']" position="attributes">
+                <attribute name="invisible">not show_button_create_landed_costs or is_landed_cost_validated</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

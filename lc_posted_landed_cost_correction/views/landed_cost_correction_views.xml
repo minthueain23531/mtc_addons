@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_lc_posted_correction_list" model="ir.ui.view">
+        <field name="name">lc.posted.correction.list</field>
+        <field name="model">lc.posted.correction</field>
+        <field name="arch" type="xml">
+            <list string="Landed Cost Corrections" decoration-info="state == 'draft'" decoration-success="state == 'done'" create="0" delete="0">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="landed_cost_id"/>
+                <field name="total_correction_value" widget="monetary"/>
+                <field name="absolute_correction_value" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'prepared'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lc_posted_correction_form" model="ir.ui.view">
+        <field name="name">lc.posted.correction.form</field>
+        <field name="model">lc.posted.correction</field>
+        <field name="arch" type="xml">
+            <form string="Landed Cost Correction" create="0" delete="0">
+                <header>
+                    <button name="action_submit" string="Submit" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_validate" string="Validate" type="object" class="oe_highlight" invisible="state != 'prepared'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,prepared,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_journal_entry" type="object" class="oe_stat_button" icon="fa-book" invisible="not account_move_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Journal Entry</span></div>
+                        </button>
+                        <button name="action_view_stock_valuation_layers" type="object" class="oe_stat_button" icon="fa-dollar" invisible="not stock_valuation_layer_ids">
+                            <div class="o_stat_info"><span class="o_stat_text">Valuation</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state == 'done'"/>
+                            <field name="landed_cost_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="journal_id" readonly="state == 'done'" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="account_move_id" readonly="1" invisible="not account_move_id"/>
+                            <field name="total_correction_value" readonly="1" widget="monetary"/>
+                            <field name="absolute_correction_value" readonly="1" widget="monetary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Correction Lines" name="lines">
+                            <field name="line_ids" readonly="state == 'done'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="picking_id" readonly="1" optional="show"/>
+                                    <field name="move_id" readonly="1" optional="hide"/>
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="lot_id" readonly="1" optional="show"/>
+                                    <field name="location_id" readonly="1" optional="hide"/>
+                                    <field name="grn_qty" readonly="1"/>
+                                    <field name="default_remaining_qty" readonly="1"/>
+                                    <field name="closing_qty" readonly="1"/>
+                                    <field name="difference_qty" readonly="1"/>
+                                    <field name="unit_landed_cost" readonly="1" widget="monetary"/>
+                                    <field name="correction_value" readonly="1" widget="monetary"/>
+                                    <field name="stock_valuation_account_id" options="{'no_create': True}"/>
+                                    <field name="cogs_account_id" options="{'no_create': True}"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" readonly="state == 'done'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_posted_correction_search" model="ir.ui.view">
+        <field name="name">lc.posted.correction.search</field>
+        <field name="model">lc.posted.correction</field>
+        <field name="arch" type="xml">
+            <search string="Landed Cost Corrections">
+                <field name="name"/>
+                <field name="landed_cost_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Prepared" name="prepared" domain="[('state', '=', 'prepared')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lc_posted_correction" model="ir.actions.act_window">
+        <field name="name">LC &amp; COGS Adjustment</field>
+        <field name="res_model">lc.posted.correction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a landed cost correction</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_lc_posted_correction" name="LC &amp; COGS Adjustment" parent="stock.menu_stock_adjustments" action="action_lc_posted_correction" sequence="10000" groups="stock.group_stock_manager,lc_posted_landed_cost_correction.group_lc_posted_correction_notify"/>
+</odoo>

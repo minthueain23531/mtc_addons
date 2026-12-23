@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="general_ledger_entry_number" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">Entry No.</field>
+        <field name="expression_label">custom_entry_number</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="general_ledger_po_number" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">PO / SO No.</field>
+        <field name="expression_label">custom_order_number</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">93</field>
+    </record>
+    <record id="general_ledger_grn_number" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">GRN / DO No.</field>
+        <field name="expression_label">custom_picking_number</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">94</field>
+    </record>
+    <record id="general_ledger_product_code" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">Product Code</field>
+        <field name="expression_label">custom_product_code</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">91</field>
+    </record>
+    <record id="general_ledger_product_description" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">Product Description</field>
+        <field name="expression_label">custom_product_description</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">92</field>
+    </record>
+</odoo>

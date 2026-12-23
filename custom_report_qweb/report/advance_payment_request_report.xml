@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_advance_payment_request_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <main style="font-family: Arial, 'Pyidaungsu', sans-serif;">
+                    <!-- ================= HEADER ================= -->
+                    <div class="header" style="margin-bottom:10px;">
+                        <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%; ">
+                            <tr>
+                                <td style="width:30%; vertical-align:middle; padding-right:10px;">
+                                    <img t-att-src="'/web/image/res.company/%s/logo' % doc.company_id.id"
+                                         style="width: 1.8in; height: 0.60in;"
+                                         alt="Company Logo"/>
+                                </td>
+                                <td style="width:70%; vertical-align:middle; text-align:left; font-size:14pt; line-height:1;">
+                                    <div style="font-weight:bold;">MOTTAMA TRADING COMPANY LIMITED</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="article" style="padding-top:12px;">
+                        <div style="font-weight:bold; font-size:14pt; text-align:center;text-decoration:underline;">
+                            Advance Payment Request
+                        </div>
+                        <div>
+                            <table style="border-collapse:collapse; width:100%; font-size:9pt;">
+
+                                <colgroup>
+                                    <col style="width:68%;"/>
+                                    <col style="width:32%;"/>
+                                </colgroup>
+
+                                <!-- Payment Date -->
+                                <tr>
+                                    <td style="line-height:1.2;vertical-align:middle;">
+                                        PR No :
+                                        <t t-esc="doc.name"/>
+                                    </td>
+                                    <td style="line-height:1.2; padding:3px 5px; vertical-align:middle;">
+                                        Payment Date :
+                                        <t t-if="doc.schedule_date"
+                                           t-esc="context_timestamp(doc.schedule_date).strftime('%d/%m/%Y')"/>
+                                    </td>
+                                </tr>
+
+                                <!-- Project Name + Budget -->
+                                <tr>
+                                    <td style="border:1px solid #000; line-height:1.2; padding:3px 5px; vertical-align:middle;">
+                                        Project Name :
+                                        <t t-esc="doc.project_name"/>
+                                    </td>
+
+                                    <td style="border:1px solid #000; line-height:1.2; padding:3px 5px; vertical-align:middle;">
+
+                                        <!-- Budget -->
+                                        <span style="display:inline-flex; align-items:center; gap:6px; margin-right:12px;">
+                                            <svg width="10" height="10" viewBox="0 0 16 16"
+                                                 style="vertical-align:middle;">
+                                                <rect x="1" y="1" width="14" height="14"
+                                                      fill="none" stroke="black" stroke-width="1.5"/>
+                                                <t t-if="doc.budget_type == 'budget'">
+                                                    <path d="M12.97 4.97l-4.99 5.99-3.16-3.15"
+                                                          fill="none" stroke="black" stroke-width="1.5"/>
+                                                </t>
+                                            </svg>
+                                            Budget
+                                        </span>
+
+                                        <!-- Non Budget -->
+                                        <span style="display:inline-flex; align-items:center; gap:6px;">
+                                            <svg width="10" height="10" viewBox="0 0 16 16"
+                                                 style="vertical-align:middle;">
+                                                <rect x="1" y="1" width="14" height="14"
+                                                      fill="none" stroke="black" stroke-width="1.5"/>
+                                                <t t-if="doc.budget_type != 'budget'">
+                                                    <path d="M12.97 4.97l-4.99 5.99-3.16-3.15"
+                                                          fill="none" stroke="black" stroke-width="1.5"/>
+                                                </t>
+                                            </svg>
+                                            Non Budget
+                                        </span>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Supplier / Department -->
+                                <tr>
+                                    <td style="border:1px solid #000; line-height:1.2; padding:3px 5px; vertical-align:middle;">
+                                        Supplier :
+                                        <t t-esc="doc.partner_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid #000; line-height:1.2; padding:3px 5px; vertical-align:middle;">
+                                        Request Dept :
+                                        <t t-esc="doc.department_id.name"/>
+                                    </td>
+                                </tr>
+
+                                <!-- Payment Term / Deadline -->
+                                <tr>
+                                    <td colspan="2"
+                                        style="padding:0; border-left:1px solid #000; border-right:1px solid #000;">
+                                        <table style="border-collapse:collapse; width:100%; font-size:9pt;">
+                                            <colgroup>
+                                                <col style="width:52%;"/>
+                                                <col style="width:48%;"/>
+                                            </colgroup>
+                                            <tr>
+                                                <td style="line-height:1.2; padding:3px 5px; vertical-align:middle; border-right:1px solid #000;">
+                                                    Payment Term :
+                                                    <span t-esc="dict(docs._fields['payment_type'].selection).get(docs.payment_type)"/>
+                                                </td>
+                                                <td style="line-height:1.2; padding:3px 5px; vertical-align:middle;">
+                                                    Payment Deadline :
+                                                    <t t-if="doc.dead_date"
+                                                       t-esc="doc.dead_date.strftime('%d/%m/%Y')"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="border:1px solid #000;border-left:0;border-bottom:0; border-right:0; vertical-align: middle; padding:3px 5px;line-height:1.2;">
+                                                    <span>Type:</span>
+                                                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+                                                             viewBox="0 0 16 16"> <!-- box -->
+                                                            <rect x="1" y="1" width="14" height="14" fill="none"
+                                                                  stroke="black"
+                                                                  stroke-width="1.5"/> <!-- check only if budget -->
+                                                            <t t-if="doc.advance_type == 'travelling'">
+                                                                <path d="M12.97 4.97a.75.75 0 0 1 1.07 1.05l-4.99 5.99a.75.75 0 0 1-1.08.02L3.824 7.884a.75.75 0 1 1 1.06-1.06l3.094 3.093 3.973-4.425z"
+                                                                      fill="black"/>
+                                                            </t>
+                                                        </svg>
+                                                        <span>Travelling</span>
+                                                    </span>
+                                                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+                                                             viewBox="0 0 16 16"> <!-- box -->
+                                                            <rect x="1" y="1" width="14" height="14" fill="none"
+                                                                  stroke="black"
+                                                                  stroke-width="1.5"/> <!-- check only if budget -->
+                                                            <t t-if="doc.advance_type == 'event'">
+                                                                <path d="M12.97 4.97a.75.75 0 0 1 1.07 1.05l-4.99 5.99a.75.75 0 0 1-1.08.02L3.824 7.884a.75.75 0 1 1 1.06-1.06l3.094 3.093 3.973-4.425z"
+                                                                      fill="black"/>
+                                                            </t>
+                                                        </svg>
+                                                        <span>Event</span>
+                                                    </span>
+                                                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px; ">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+                                                             viewBox="0 0 16 16"> <!-- box -->
+                                                            <rect x="1" y="1" width="14" height="14" fill="none"
+                                                                  stroke="black"
+                                                                  stroke-width="1.5"/> <!-- check only if advance_type is other_type -->
+                                                            <t t-if="doc.advance_type == 'other_specify'">
+                                                                <path d="M12.97 4.97a.75.75 0 0 1 1.07 1.05l-4.99 5.99a.75.75 0 0 1-1.08.02L3.824 7.884a.75.75 0 1 1 1.06-1.06l3.094 3.093 3.973-4.425z"
+                                                                      fill="black"/>
+                                                            </t>
+                                                        </svg>
+                                                        <span>Other Specify</span>
+                                                    </span>
+                                                    <t t-if="doc.advance_type == 'other_specify'">(<span
+                                                            t-field="doc.other_type"/>)
+                                                    </t>
+                                                </td>
+                                                <td style="border:1px solid #000;border-bottom:0; border-right:0; vertical-align: middle; padding:3px 5px;line-height:1.2;">
+                                                    <span>Urgency</span>
+                                                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+                                                             viewBox="0 0 16 16"> <!-- box -->
+                                                            <rect x="1" y="1" width="14" height="14" fill="none"
+                                                                  stroke="black"
+                                                                  stroke-width="1.5"/> <!-- check only if budget -->
+                                                            <t t-if="doc.urgency == 'immediate'">
+                                                                <path d="M12.97 4.97a.75.75 0 0 1 1.07 1.05l-4.99 5.99a.75.75 0 0 1-1.08.02L3.824 7.884a.75.75 0 1 1 1.06-1.06l3.094 3.093 3.973-4.425z"
+                                                                      fill="black"/>
+                                                            </t>
+                                                        </svg>
+                                                        <span>Immediate Care</span>
+                                                    </span>
+                                                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+                                                             viewBox="0 0 16 16"> <!-- box -->
+                                                            <rect x="1" y="1" width="14" height="14" fill="none"
+                                                                  stroke="black"
+                                                                  stroke-width="1.5"/> <!-- check only if budget -->
+                                                            <t t-if="doc.urgency == 'normal'">
+                                                                <path d="M12.97 4.97a.75.75 0 0 1 1.07 1.05l-4.99 5.99a.75.75 0 0 1-1.08.02L3.824 7.884a.75.75 0 1 1 1.06-1.06l3.094 3.093 3.973-4.425z"
+                                                                      fill="black"/>
+                                                            </t>
+                                                        </svg>
+                                                        <span>Normal Care</span>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- Detail Lines -->
+                                <tr>
+                                    <td colspan="2" style="padding:0; border:1px solid #000;">
+                                        <table style="border-collapse:collapse; width:100%; font-size:9pt;">
+                                            <colgroup>
+                                                <col style="width:5%;"/>
+                                                <col style="width:47%;"/>
+                                                <col style="width:16%;"/>
+                                                <col style="width:16%;"/>
+                                                <col style="width:16%;"/>
+                                            </colgroup>
+
+                                            <!-- Header -->
+                                            <tr>
+                                                <td style="font-weight:bold; text-align:center; line-height:1.4; padding:4px; border:1px solid #000;border-left:0;border-top:0;">
+                                                    No.
+                                                </td>
+                                                <td style="font-weight:bold; text-align:center; line-height:1.4; padding:4px; border:1px solid #000;border-top:0;">
+                                                    Reason / Description
+                                                </td>
+                                                <td style="font-weight:bold; text-align:center; line-height:1.4; padding:4px; border:1px solid #000;border-top:0;">
+                                                    Cost Center (Department Code)
+                                                </td>
+                                                <td style="font-weight:bold; text-align:center; line-height:1.4; padding:4px; border:1px solid #000;border-top:0;">
+                                                    Amount
+                                                </td>
+                                                <td style="font-weight:bold; text-align:center; line-height:1.4; padding:4px; border:1px solid #000;border-top:0;border-right:0;">
+                                                    Currency
+                                                </td>
+                                            </tr>
+
+                                            <!-- Lines -->
+                                            <t t-foreach="enumerate(doc.request_line, start=1)" t-as="line">
+                                                <tr>
+                                                    <td style="text-align:center; line-height:1.2; padding:3px; border:1px solid #000;border-left:0">
+                                                        <t t-esc="line[0]"/>
+                                                    </td>
+                                                    <td style="line-height:1.2; padding:3px; border:1px solid #000;">
+                                                        <t t-esc="line[1].name"/>
+                                                    </td>
+                                                    <td style="text-align:center; line-height:1.2; padding:3px; border:1px solid #000;">
+                                                        <t t-esc="line[1].department_code"/>
+                                                    </td>
+                                                    <td style="text-align:right; line-height:1.2; padding:3px; border:1px solid #000;">
+                                                        <t t-esc="'{:,.2f}'.format(line[1].amount)"/>
+                                                    </td>
+                                                    <td style="text-align:center; line-height:1.2; padding:3px; border:1px solid #000;">
+                                                        <t t-esc="line[1].currency_id.name"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+
+                                            <!-- Total -->
+                                            <tr>
+                                                <td colspan="3"
+                                                    style="text-align:center; font-weight:bold; line-height:1.2; padding:4px;border:1px solid #000;border-left:0;border-bottom:0;">
+                                                    Total
+                                                </td>
+                                                <td style="line-height:1.2; padding:4px;border:1px solid #000;border-bottom:0;text-align:right;">
+                                                    <t t-esc="'{:,.2f}'.format(sum(doc.request_line.mapped('amount')))"/>
+                                                </td>
+                                                <td style="line-height:1.2; padding:4px;border:1px solid #000;border-bottom:0;"></td>
+                                            </tr>
+
+                                        </table>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div style="font-size:9pt;margin-top:10px;margin-bottom:5px">Cash/ Cheque received by:</div>
+                        <table style="border-collapse: collapse; width:100%; font-size:9pt; line-height:1.2;">
+
+                            <tr>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%">
+                                    Requested By
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%">
+                                    Reviewed By
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%">
+                                    HOD Approved By
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%">
+                                    Approved By
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%;">
+                                    Accounting
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%;">
+                                    Finance / CFO
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;width:14%;">
+                                    CEO / Chairman
+                                </td>
+                            </tr>
+
+                            <t t-set="submit_user" t-value="doc.get_action_user('Draft', 'Requested')"/>
+                            <t t-set="review_user" t-value="doc.get_action_user('Requested', 'Reviewed')"/>
+                            <t t-set="hod_user" t-value="doc.get_action_user('Reviewed', 'HOD Approved')"/>
+                            <t t-set="final" t-value="doc.get_action_user('Approved', 'Final Approved')"/>
+                            <t t-set="approvals" t-value="doc.get_approved_users_by_level()"/>
+                            <tr style="height:80px; line-height:1;">
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="submit_user['user_id']">
+                                        <img t-attf-src="/web/image/res.users/#{submit_user['user_id']}/sign_signature"
+                                             style="width:100px; height:auto;"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="review_user['user_id']">
+                                        <img t-attf-src="/web/image/res.users/#{review_user['user_id']}/sign_signature"
+                                             style="width:100px; height:auto;"/>
+                                    </t>
+
+                                </td>
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="hod_user['user_id']">
+                                        <img t-attf-src="/web/image/res.users/#{hod_user['user_id']}/sign_signature"
+                                             style="width:100px; height:auto;"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="'level_1' in approvals and approvals['level_1']['id']">
+                                        <img t-attf-src="/web/image/payment.approval/#{approvals['level_1']['id']}/signature"
+                                             style="width: 100px; height: auto;"/>
+                                    </t>
+                                </td>
+
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="'level_2' in approvals and approvals['level_2']['id']">
+                                        <img t-attf-src="/web/image/payment.approval/#{approvals['level_2']['id']}/signature"
+                                             style="width: 100px; height: auto;"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                    <t t-if="final['user_id']">
+                                        <img t-attf-src="/web/image/res.users/#{final['user_id']}/sign_signature"
+                                             style="width:100px; height:auto;"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000; vertical-align: middle; padding:3px 5px;">
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="submit_user['date']">
+                                        <span t-esc="submit_user['date'].strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="review_user['date']">
+                                        <span t-esc="review_user['date'].strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="hod_user['date']">
+                                        <span t-esc="hod_user['date'].strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="'level_1' in approvals and approvals['level_1']['date']">
+                                        <span t-esc="approvals['level_1']['date']"/>
+                                    </t>
+
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="'level_2' in approvals and approvals['level_2']['date']">
+                                        <span t-esc="approvals['level_2']['date']"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    <span>Date:</span>
+                                    <t t-if="final['date']">
+                                        <span t-esc="final['date'].strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </td>
+                                <td style="border:1px solid #000;line-height:1.2; vertical-align: middle; padding:3px 5px;">
+                                    Date:
+                                </td>
+                            </tr>
+
+                        </table>
+                        <div style="width:100%; margin-top:5px; font-size:8pt; white-space:nowrap;">
+                            <!-- ISO info -->
+                            <div style="display:inline-block; width:90%; text-align:center; vertical-align:top;">
+                                <t t-set="iso_doc"
+                                   t-value="request.env['iso.document'].sudo().search([('report_id.report_name', '=', report_name)], limit=1)"/>
+                                <t t-if="iso_doc">
+                                    <span t-esc="iso_doc.iso_number"/>
+                                    <t t-if="iso_doc.issue_date">
+                                        Issue Date:
+                                        <span t-esc="iso_doc.issue_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+                                    <t t-if="iso_doc.effective_date">
+                                        Effective Date:
+                                        <span t-esc="iso_doc.effective_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </t>
+                            </div>
+
+                            <!-- Page number -->
+                            <div style="display:inline-block; width:10%; text-align:right; vertical-align:top;">
+                                Page
+                                <span class="page"/>
+                                of
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>

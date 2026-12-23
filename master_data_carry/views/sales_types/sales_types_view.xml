@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Types Tree View -->
+    <record id="view_sales_types_tree" model="ir.ui.view">
+        <field name="name">sales.types.list</field>
+        <field name="model">sales.types</field>
+        <field name="arch" type="xml">
+            <list string="Sales Types">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sales Types Form View -->
+    <record id="view_sales_types_form" model="ir.ui.view">
+        <field name="name">sales.types.form</field>
+        <field name="model">sales.types</field>
+        <field name="arch" type="xml">
+            <form string="Sales Type">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g., FOC, Service, Sub-Con, Export, Raw"/>
+                        </h1>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sales Types Search View -->
+    <record id="view_sales_types_search" model="ir.ui.view">
+        <field name="name">sales.types.search</field>
+        <field name="model">sales.types</field>
+        <field name="arch" type="xml">
+            <search string="Sales Types">
+                <field name="name" string="Sales Type" filter_domain="[('name', 'ilike', self)]"/>
+                <separator/>
+                <filter string="Name" name="group_by_name" context="{'group_by': 'name'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Sales Types Kanban View (Optional) -->
+<!--    <record id="view_sales_types_kanban" model="ir.ui.view">-->
+<!--        <field name="name">sales.types.kanban</field>-->
+<!--        <field name="model">sales.types</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <kanban class="o_kanban_mobile">-->
+<!--                <field name="name"/>-->
+<!--                <templates>-->
+<!--                    <t t-name="kanban-box">-->
+<!--                        <div class="oe_kanban_global_click">-->
+<!--                            <div class="o_kanban_record_top">-->
+<!--                                <div class="o_kanban_record_headings">-->
+<!--                                    <strong class="o_kanban_record_title">-->
+<!--                                        <field name="name"/>-->
+<!--                                    </strong>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </t>-->
+<!--                </templates>-->
+<!--            </kanban>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!-- Sales Types Action -->
+    <record id="action_sales_types" model="ir.actions.act_window">
+        <field name="name">Sales Types</field>
+        <field name="res_model">sales.types</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="view_sales_types_tree"/>
+    </record>
+
+    <!-- Menu Item under Sales > Orders > Sales Types -->
+    <menuitem id="menu_sales_types"
+              name="Sales Types"
+              parent="sale.menu_sale_config"
+              action="action_sales_types"
+              sequence="30"/>
+</odoo>

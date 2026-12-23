@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.unrealized.revaluation.links</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <field name="reversed_entry_id" position="after">
+                <field name="unrealized_revaluation_source_move_id"
+                       invisible="not unrealized_revaluation_source_move_id"/>
+                <field name="unrealized_revaluation_entry_type"
+                       invisible="not unrealized_revaluation_entry_type"/>
+                <field name="unrealized_revaluation_custom_move_ids"
+                       widget="many2many_tags"
+                       invisible="not is_unrealized_revaluation_source"/>
+                <field name="is_unrealized_revaluation_source" invisible="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

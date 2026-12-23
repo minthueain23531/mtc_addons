@@ -1,0 +1,22 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Job Order Report',
+    'version': '18.0.1.0.0',
+    'summary': 'Job Order Report provides the PDF Reports Of The Products That Will Expires Within The Entered Date',
+    'description': 'Job Order Report provides the PDF Reports Of The Products That Will Expires Within The Entered Date',
+    'author': 'Innovix',
+    'maintainer': 'Innovix Solutions',
+    'company': 'Innovix Solutions',
+    'website': 'https://www.innovixsolutions.com',
+    'depends': ['mrp','base','web'],
+    'category': 'MRP',
+    'demo': [],
+    'data': ['views/job_order_views.xml',
+             'security/ir.model.access.csv',
+             'report/job_order_report.xml',
+             'report/job_order_template.xml'],
+    'installable': True,
+    'images': [''],
+    'qweb': [],
+    'license': 'AGPL-3',
+}

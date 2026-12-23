@@ -1,0 +1,23 @@
+{
+    "name": "Deferred Revenue & Expense Management",
+    "version": "18.0.1.0.0",
+    "summary": "Generating Deferred Revenue and Expense in Odoo 18 same with workflow of Odoo 15",
+    "category": "Accounting",
+    "author": "Three Dot Solutions",
+    "website": "www.threedotsolutions.com",
+    "depends": ["account", "account_asset"],
+    'price': '70',
+    'currency': 'EUR',
+    "data": [
+        "views/account_account_views.xml",
+        "views/account_deferred_expense.xml",
+        "views/account_deferred_revenue.xml",
+        "views/account_asset.xml",
+        "views/account_move.xml",
+        "data/menuitems.xml",
+    ],
+    "license": "LGPL-3",
+    "installable": True,
+    "application": False,
+    'images': ['static/description/banner.png'],
+}

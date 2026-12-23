@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="v18e_account_reports_custom.ExchangeRateSource"
+       t-inherit="account_reports.MulticurrencyRevaluationReportFilterExchangeRate"
+       t-inherit-mode="extension">
+        <xpath expr="//label/t[@t-out='currencyRate.currency_name']" position="after">
+            <small t-if="currencyRate.rate_source"
+                   class="o_revaluation_rate_source text-muted ms-2">
+                <t t-if="currencyRate.rate_source === 'manual'">
+                    Rate Source: Manual
+                </t>
+                <t t-else="">
+                    Rate Date: <t t-out="currencyRate.rate_date_display"/>
+                </t>
+            </small>
+        </xpath>
+    </t>
+</templates>

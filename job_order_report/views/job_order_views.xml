@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="job_order_wizard_report" model="ir.ui.view">
+        <field name="name">job.order.form</field>
+        <field name="model">job.order</field>
+        <field name="arch" type="xml">
+            <form string="Job Order Report">
+                <group>
+                    <group>
+                        <field name="company_id" options="{ 'no_create': True, 'no_create_edit': True ,'no_open': True }"/>
+                        <label for="date_from" string="Job Order Date"/>
+                        <div class="o_row">
+                            <field name="date_from" nolabel="1"/>
+                            <field name="date_to" nolabel="1"/>
+                        </div>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_report" type="object"
+                            string="View" class="oe_highlight"/>
+                    <button string="Cancel" class="btn btn-default"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job_order_wizard" model="ir.actions.act_window">
+        <field name="name">Job Order Wizard</field>
+        <field name="res_model">job.order</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_job_order"
+              name="JOB ORDER LOG SHEET"
+              parent="mrp.menu_mrp_reporting"
+              action="action_job_order_wizard"/>
+</odoo>

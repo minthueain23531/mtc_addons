@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form View for Plan Sale and Actual Production Report -->
+        <record id="view_plan_sale_actual_production_report_wizard" model="ir.ui.view">
+            <field name="name">plan.sale.actual.production.report.form</field>
+            <field name="model">plan.sale.actual.production.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <!-- From Date and To Date Fields with Labels -->
+<!--                            <label for="from_date" string="From Date" />-->
+<!--                            <div class="o_row">-->
+<!--                                <field name="from_date" nolabel="1"/>-->
+<!--                                <label for="to_date" string="To Date" />-->
+<!--                                <field name="to_date" nolabel="1"/>-->
+<!--                            </div>-->
+                            <group>
+                                <field name="year_from_id" />
+                                <field name="year_to_id" />
+                            </group>
+                            <group>
+                                <field name="month_from" />
+                                <field name="month_to" />
+                            </group>
+                        </group>
+                    </group>
+                    <group>
+                        <!-- Product Selection with Tags Widget -->
+                        <field name="product_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" />
+                    </group>
+                    <!-- Footer with Buttons -->
+                    <footer>
+                        <button name="print_report" string="Generate Report" type="object" class="btn-primary"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to Open the Wizard Form -->
+        <record id="action_plan_sale_actual_production_report" model="ir.actions.act_window">
+            <field name="name">Plan Sale and Actual Production Report</field>
+            <field name="res_model">plan.sale.actual.production.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menu Item to Access the Report Wizard -->
+        <menuitem
+            action="action_plan_sale_actual_production_report"
+            id="menu_plan_sale_actual_production_report"
+            parent="mrp.menu_mrp_reporting"
+        />
+    </data>
+</odoo>

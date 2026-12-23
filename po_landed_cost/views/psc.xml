@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="pruchase_supplier_comparison_view_form_inherit_landed_cost">
+        <field name="name">purchase.supplier.comparison.inherit.landed.cost</field>
+        <field name="model">purchase.supplier.comparison</field>
+        <field name="inherit_id" ref="innovix_purchase_supplier_comparison.pruchase_supplier_comparison_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="purchase_supplier_comparison" string="Purchase Supplier Comparison"
+                      readonly="state != 'draft'">
+                    <field name="purchase_requisition_ids" readonly="1" widget="many2many" mode="list,form"
+                           context="{'form_view_ref': 'innovix_purchase_supplier_comparison.view_purchase_requisition_form_many2many'}">
+                        <list create="false" edit="false" delete="false">
+                            <field name="name" string="Agreement No."/>
+                            <field name="vendor_id"/>
+                            <field name="subtotal_total_unit_price"/>
+                            <field name="total_landed_cost"/>
+                            <field name="subtotal_with_landed_cost"/>
+                            <field name="purchase_request_ids" readonly="1" widget="many2many_tags"/>
+                            <button name="action_pick_up_wizard" class="btn btn-primary" type="object"
+                                    string="Pick Up"
+                                    invisible="parent.state != 'open'"
+                                    context="{'comparison_id': parent.id}"
+                            />
+                        </list>
+                    </field>
+                </page>
+                <page string="Landed Cost">
+                    <field name="landed_cost_line" widget="one2many_list" colspan="5" nolabel="1" mode="list" readonly="state == 'picked'">
+                        <list editable="bottom">
+                            <field name="product_id" />
+                            <field name="name" />
+                            <field name="account_id" />
+                            <field name="psc_id" column_invisible="1"/>
+                            <field name="split_method"/>
+                            <field name="price_unit" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

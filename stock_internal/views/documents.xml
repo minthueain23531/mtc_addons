@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="document_view_search_inherited_stock_internal" model="ir.ui.view">
+            <field name="name">documents.document.inherited.stock.internal</field>
+            <field name="model">documents.document</field>
+            <field name="inherit_id" ref="documents.document_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group" position="inside">
+                    <filter string="Folder" name="filter_folder_id" domain="[]" context="{'group_by': 'folder_id'}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

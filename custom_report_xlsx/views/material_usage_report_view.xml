@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="material_usage_report_preview">
+        <html>
+            <head>
+                <meta charset="UTF-8"/>
+                <title>Material Usage Report</title>
+
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                        background: #f8f9fa;
+                    }
+
+                    .report-container {
+                        background: white;
+                        padding: 20px;
+                        border: 1px solid #ddd;
+                    }
+
+                    .report-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                        font-size: 20px;
+                        font-weight: bold;
+                    }
+
+                    .report-info {
+                        margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                        border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                        padding: 5px 10px;
+                        border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                        font-weight: bold;
+                        background: #d3d3d3;
+                    }
+
+                    .xlsx-button {
+                        display: inline-block;
+                        padding: 8px 16px;
+                        background: #714B67;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 4px;
+                        font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                        color: white;
+                    }
+
+                    .table-wrapper {
+                        max-height: 70vh;
+                        max-width: 100%;
+                        overflow-x: auto;
+                        overflow-y: auto;
+                        border: 1px solid #ccc;
+                    }
+
+                    .report-table {
+                        border-collapse: collapse;
+                        min-width: 1800px;
+                        width: max-content;
+                    }
+
+                    .report-table th {
+                        position: sticky;
+                        top: 0;
+                        z-index: 2;
+                        background: #d3d3d3;
+                        border: 1px solid #000;
+                        padding: 7px;
+                        text-align: center;
+                        white-space: nowrap;
+                        font-size: 13px;
+                    }
+
+                    .report-table td {
+                        border: 1px solid #000;
+                        padding: 6px;
+                        white-space: nowrap;
+                        font-size: 13px;
+                    }
+
+                    .text-center {
+                        text-align: center;
+                    }
+
+                    .text-right {
+                        text-align: right;
+                    }
+
+                    .remark-cell {
+                        min-width: 200px;
+                        max-width: 400px;
+                        text-align: left;
+                    }
+                </style>
+            </head>
+
+            <body>
+                <div class="report-container">
+
+                    <!-- Report title and XLSX download -->
+                    <div class="report-header">
+                        <div class="report-title">
+                            Material Usage Report
+                        </div>
+
+                        <div>
+                            <a t-att-href="'/material_usage_report/download/excel?wizard_id=%s' % wizard.id"
+                               class="xlsx-button">
+                                Print XLSX
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Report filters -->
+                    <div class="report-info">
+                        <table>
+                            <tr>
+                                <td class="label">From</td>
+                                <td>
+                                    <t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/>
+                                </td>
+
+                                <td class="label">To</td>
+                                <td>
+                                    <t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/>
+                                </td>
+
+                                <td class="label">Records</td>
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Report data -->
+                    <div class="table-wrapper">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Group</th>
+                                    <th>Group Name</th>
+                                    <th>Description</th>
+                                    <th>Type</th>
+                                    <th>Actual Date</th>
+                                    <th>Plant</th>
+                                    <th>Plant Description</th>
+                                    <th>MR</th>
+                                    <th>PR</th>
+                                    <th>MU No</th>
+                                    <th>Material Doc. Item</th>
+                                    <th>Material</th>
+                                    <th>Material Description</th>
+                                    <th>Inventory Qty</th>
+                                    <th>Inventory UOM</th>
+                                    <th>Base Qty</th>
+                                    <th>Base UOM</th>
+                                    <th>Remark</th>
+                                    <th>Created By</th>
+                                    <th>Approved By</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-if="records">
+                                    <t t-foreach="records" t-as="line">
+                                        <tr>
+                                            <td>
+                                                <span t-esc="line.get('group') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('group_name') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('description') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('type') or ''"/>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <span t-esc="line.get('actual_date') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('plant') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('plant_desc') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('MR') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('pr') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('mu_no') or ''"/>
+                                            </td>
+
+                                            <td class="text-right">
+                                                <span t-esc="line.get('material_doc_item') if line.get('material_doc_item') is not none else ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('material') or ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('material_description') or ''"/>
+                                            </td>
+
+                                            <td class="text-right">
+                                                <span t-esc="line.get('inventory_qty') if line.get('inventory_qty') is not none else ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('inventory_uom') or ''"/>
+                                            </td>
+
+                                            <td class="text-right">
+                                                <span t-esc="'{:,.5f}'.format(float(line.get('base_qty') or 0)) if line.get('base_qty') not in (None, '') else ''"/>
+                                            </td>
+
+                                            <td>
+                                                <span t-esc="line.get('base_uom') or ''"/>
+                                            </td>
+
+                                            <td class="remark-cell">
+                                                <span t-esc="line.get('remark') or ''"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="line.get('created_by') or ''"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="line.get('approved_2_by') or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+
+                                <t t-else="">
+                                    <tr>
+                                        <td colspan="18" class="text-center">
+                                            No data found.
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

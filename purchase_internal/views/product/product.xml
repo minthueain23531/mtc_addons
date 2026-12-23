@@ -1,0 +1,13 @@
+<odoo>
+    <record model="ir.ui.view" id="product_category_view_inherit">
+        <field name="name">product_category_view_inherit</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_code']" position="after">
+                <field name="order_type" class="oe_inline" required="True" invisible="category_level == 'level_1'"/>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="account_report_internal.OrderTypeFilters" t-inherit="account_reports.AccountReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_partner']" position="before">
+            <t t-if="'order_type_ids' in controller.options">
+                <div id="filter_order_type" class="filter_order_type">
+                    <t t-call="account_report_internal.AccountReportFilterOrderType"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

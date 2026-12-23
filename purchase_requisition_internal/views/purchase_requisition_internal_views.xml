@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_purchase_requisition_form_for_vendor_approval" model="ir.ui.view">
+            <field name="name">purchase.requisition.form.for.vendor.approval</field>
+            <field name="model">purchase.requisition</field>
+            <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+            <field name="arch" type="xml">
+
+                <div name="button_box" position="inside">
+                    <button name="action_open_request_customer" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                            invisible="request_customer_count == 0 or state not in ['sent','draft','cancel']
+                           or approve_partner == True">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="request_customer_count"/>
+                            </span>
+                            <span class="o_stat_text">Vendor Request</span>
+                        </div>
+                    </button>
+                </div>
+                <header position="inside">
+                    <button name="action_request_customer_approval" string="Request Vendor" type="object"
+                            class="btn btn-primary"
+                            invisible="1"/>
+                </header>
+                <xpath expr="//button[@name='action_cancel']" position="replace">
+                    <button name="action_cancel_wizard" invisible="state not in ('draft', 'confirmed')" string="Cancel"
+                            type="object"/>
+                </xpath>
+                <xpath expr="//button[@name='action_done']" position="replace">
+                    <button name="action_manual_close_wizard"
+                            invisible="state != 'confirmed' or requisition_type == 'blanket_order'" string="Close"
+                            type="object" class="btn-primary"/>
+                </xpath>
+
+                <xpath expr="//sheet/group/group/field[@name='currency_id']" position="after">
+                    <field name="trade_term_id" required="True" readonly="picked == True"/>
+                    <field name="payment_term_id" readonly="picked == True"/>
+                    <field name="mill" required="True" readonly="picked == True"/>
+                    <field name="country_id" required="True" readonly="picked == True"/>
+                    <field name="reason" readonly="True"/>
+                </xpath>
+                <xpath expr="//sheet/group/group/field[@name='currency_id']" position="attributes">
+                    <attribute name="required">True</attribute>
+                    <attribute name="readonly">picked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='vendor_id']" position="attributes">
+                    <attribute name="domain">[('state', 'in', ['approved']),
+                                              ('supplier_rank', '>', 0)]</attribute>
+                </xpath>
+                <xpath expr="//page[@name='products']" position="after">
+                    <page string="Additional Info" name="additional">
+                        <group>
+                            <group>
+                                <field name="documents_need"/>
+                                <field name="cost_saving" invisible="1"/>
+                                <field name="saving" invisible="1"/>
+                                <field name="purpose"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_purchase_requisition_landed_cost_inherit" model="ir.ui.view">
+            <field name="name">view.purchase.requisition.landed.cost.inherit</field>
+            <field name="model">purchase.requisition</field>
+            <field name="inherit_id" ref="po_landed_cost.view_purchase_requisition_form_inherit_landed_cost"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@class='oe_subtotal_footer']/field[1]" position="before">
+                     <field name="total_qty_by_base" readonly="1"/>
+                    <field name="total_qty_by_uom" readonly="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

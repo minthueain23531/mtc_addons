@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_stock_landed_cost_form_inherit">
+        <field name="name">stock.landed.cost.inherit</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_ids']" position="after">
+                <field name="filter_picking_ids" widget="many2many_tags" invisible="1"/>
+                <field name="direct_po_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='picking_ids']" position="attributes">
+                <attribute name="domain">[('company_id', '=', company_id), ('move_ids.stock_valuation_layer_ids', '!=',
+                    False), ('id', 'in', filter_picking_ids)]
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='cost_lines']/list/field[@name='product_id']" position="after">
+                <field name="match_id" column_invisible="1"/>
+                <field name="po_landed_cost_id" optional="hide" groups="base.group_system"/>
+            </xpath>
+            <xpath expr="//field[@name='valuation_adjustment_lines']/list/field[@name='quantity']" position="after">
+                <field name="material_former_cost" readonly="True" force_save="1"/>
+                <field name="initial_landed_cost" readonly="True" force_save="1"/>
+                <field name="show_additional_landed_cost" readonly="True" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='valuation_adjustment_lines']/list/field[@name='additional_landed_cost']"
+                   position="attributes">
+                <attribute name="string">Difference Value</attribute>
+            </xpath>
+            <xpath expr="//field[@name='valuation_adjustment_lines']/list/field[@name='final_cost']"
+                   position="attributes">
+                <attribute name="string">Material New Value</attribute>
+            </xpath>
+            <xpath expr="//field[@name='valuation_adjustment_lines']/list/field[@name='former_cost']"
+                   position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_stock_landed_cost_tree_form_inherit1">
+        <field name="name">stock.landed.cost.inherit</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="partner_id"/>
+                <field name="vendor_bill_id"/>
+                <field name="direct_po_id" string="PO Number"/>
+                <field name="picking_ids" widget="many2many_tags"/>
+                <field name="bill_amount"/>
+                <field name="move_currency_id" column_invisible="1"/>
+                <field name="plan_cost"/>
+                <field name="different_cost"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

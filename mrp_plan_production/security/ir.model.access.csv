@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_plan_production,plan_production,model_plan_production,base.group_user,1,1,1,1
+access_plan_production_year,plan_production_year,model_plan_production_year,base.group_user,1,1,1,1
+access_plan_sale_actual_production_report,plan_sale_actual_production_report,model_plan_sale_actual_production_report,base.group_user,1,1,1,0

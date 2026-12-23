@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.actions.act_window" id="account_asset.action_account_asset_form">
+        <field name="domain">[('state', '!=', 'model'), ('parent_id', '=', False), ('asset_type', '=', 'purchase')]</field>
+    </record>
+</odoo>

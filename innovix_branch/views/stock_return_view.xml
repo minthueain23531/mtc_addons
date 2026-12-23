@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_return_form_inherited_innovix_branch" model="ir.ui.view">
+            <field name="name">stock.return.form.inherit.branch</field>
+            <field name="model">stock.return</field>
+            <field name="inherit_id" ref="stock_return_enhancement.view_stock_return_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='po_id']" position="after">
+                    <field name="branch_id" readonly="True"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

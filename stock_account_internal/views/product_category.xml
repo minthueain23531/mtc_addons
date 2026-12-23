@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_category_form_view_inherited_stock_account" model="ir.ui.view">
+            <field name="name">product.category.form.inherited.stock.account</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <group name="first" position="after">
+                    <group string="Extra Income Configuration">
+                        <field name="account_config_line" widget="one2many_list" colspan="5"
+                                   nolabel="1" mode="list">
+                                <list editable="bottom">
+                                    <field name="partner_type_id"/>
+                                    <field name="account_id"/>
+                                </list>
+                        </field>
+                    </group>
+                </group>
+            </field>
+        </record>
+    </data>
+</odoo>

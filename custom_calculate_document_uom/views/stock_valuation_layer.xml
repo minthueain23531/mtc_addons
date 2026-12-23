@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stock_valuation_layer_tree_inherit_custom_calculate_document_uom" model="ir.ui.view">
+            <field name="name">stock.valuation.layer.inherit.custom.calculate.document.uom</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='quantity']" position="before">
+                    <field name="inventory_uom" optional="show"/>
+                    <field name="inventory_qty" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lc_posted_correction,lc.posted.correction,model_lc_posted_correction,stock.group_stock_manager,1,1,1,1
+access_lc_posted_correction_line,lc.posted.correction.line,model_lc_posted_correction_line,stock.group_stock_manager,1,1,1,1
+access_lc_posted_correction_notify,lc.posted.correction.notify,model_lc_posted_correction,group_lc_posted_correction_notify,1,0,0,0
+access_lc_posted_correction_line_notify,lc.posted.correction.line.notify,model_lc_posted_correction_line,group_lc_posted_correction_notify,1,0,0,0

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quality_alert_view_form_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">quality.alert.form.inherit.innovix.qc</field>
+        <field name="model">quality.alert</field>
+        <field name="inherit_id" ref="quality_control.quality_alert_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_id']" position="attributes">
+                <attribute name="domain">context.get('default_picking_id') and [('id', '=', context.get('default_picking_id'))] or (picking_id and [('id', '=', picking_id)] or [('company_id', '=', company_id), ('picking_type_id.code', '=', 'incoming')])</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position="before">
+                <field name="picking_product_tmpl_ids" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position="attributes">
+                <attribute name="domain">picking_id and [('id', 'in', picking_product_tmpl_ids)] or []</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

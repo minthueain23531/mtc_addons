@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <template id="mr_request_compare_report_preview">
+
+        <html>
+
+            <head>
+
+                <meta charset="utf-8"/>
+
+                <title>
+                    MR Request Compare Report
+                </title>
+
+                <style>
+
+                    /* ================================================= */
+                    /* Page                                             */
+                    /* ================================================= */
+
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                        background: #f8f9fa;
+                    }
+
+
+                    /* ================================================= */
+                    /* Main Report Container                            */
+                    /* ================================================= */
+
+                    .report-container {
+                        background: white;
+                        padding: 20px;
+                        border: 1px solid #ddd;
+                    }
+
+
+                    /* ================================================= */
+                    /* Header                                           */
+                    /* ================================================= */
+
+                    .report-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                        font-size: 20px;
+                        font-weight: bold;
+                    }
+
+
+                    /* ================================================= */
+                    /* Report Information                               */
+                    /* ================================================= */
+
+                    .report-info {
+                        margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                        border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                        padding: 5px 10px;
+                        border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                        font-weight: bold;
+                        background: #d3d3d3;
+                    }
+
+
+                    /* ================================================= */
+                    /* XLSX Button                                      */
+                    /* ================================================= */
+
+                    .xlsx-button {
+                        display: inline-block;
+                        padding: 8px 16px;
+                        background: #714B67;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 4px;
+                        font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                        color: white;
+                        text-decoration: none;
+                    }
+
+
+                    /* ================================================= */
+                    /* Scrollable Table                                 */
+                    /* ================================================= */
+
+                    .table-wrapper {
+                        max-height: 70vh;
+                        max-width: 100%;
+                        overflow-x: auto;
+                        overflow-y: auto;
+                        border: 1px solid #ccc;
+                    }
+
+
+                    /* ================================================= */
+                    /* Report Table                                     */
+                    /* ================================================= */
+
+                    .report-table {
+                        border-collapse: collapse;
+                        min-width: 4000px;
+                        width: max-content;
+                        table-layout: fixed;
+                    }
+
+
+                    /* ================================================= */
+                    /* Table Header                                     */
+                    /* ================================================= */
+
+                    .report-table th {
+                        position: sticky;
+                        top: 0;
+                        z-index: 10;
+
+                        background: #d3d3d3;
+
+                        border: 1px solid #000;
+
+                        padding: 7px 10px;
+
+                        text-align: center;
+
+                        white-space: nowrap;
+
+                        font-size: 13px;
+                        font-weight: bold;
+
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+
+                    /* ================================================= */
+                    /* Table Body                                       */
+                    /* ================================================= */
+
+                    .report-table td {
+                        border: 1px solid #000;
+
+                        padding: 6px 10px;
+
+                        white-space: nowrap;
+
+                        font-size: 13px;
+
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+
+                    /* ================================================= */
+                    /* Alignment                                         */
+                    /* ================================================= */
+
+                    .text-center {
+                        text-align: center;
+                    }
+
+                    .text-right {
+                        text-align: right;
+                    }
+
+                    .text-left {
+                        text-align: left;
+                    }
+
+
+                    /* ================================================= */
+                    /* Grand Total                                      */
+                    /* ================================================= */
+
+                    .grand-total {
+                        font-weight: bold;
+                        background: #eeeeee;
+                    }
+
+
+                    /* ================================================= */
+                    /* Column Widths                                    */
+                    /* ================================================= */
+
+                    .col_mr_no {
+                        width: 100px;
+                    }
+                    .col_material_code {
+                        width: 100px;
+                    }
+                    .col_material_name {
+                        width: 100px;
+                    }
+                    .col_order_type {
+                        width: 100px;
+                    }
+                    .col_request_person {
+                        width: 100px;
+                    }
+                    .col_department {
+                        width: 100px;
+                    }
+                    .col_create_person {
+                        width: 100px;
+                    }
+                    .col_request_qty {
+                        width: 100px;
+                    }
+                    .col_onhand_qty {
+                        width: 100px;
+                    }
+                    .col_reserve_qty {
+                        width: 100px;
+                    }
+                    .col_done_qty {
+                        width: 100px;
+                    }
+                    .col_require_date {
+                        width: 100px;
+                    }
+                    .col_doc_date {
+                        width: 100px;
+                    }
+                    .col_transfer_status {
+                        width: 100px;
+                    }
+                    .col_approval_status {
+                        width: 100px;
+                    }
+
+
+                </style>
+
+            </head>
+
+
+            <body>
+
+                <div class="report-container">
+
+                    <!-- ================================================= -->
+                    <!-- Header                                           -->
+                    <!-- ================================================= -->
+
+                    <div class="report-header">
+
+                        <div class="report-title">
+                            MR Request Compare Report
+                        </div>
+
+                        <div>
+
+                            <a
+                                t-att-href="'/mr_request_compare_report/download/excel?id=%s&amp;model=%s&amp;report_name=%s' % (
+                                    wizard.id,
+                                    wizard._name,
+                                    'MR Request Compare Report'
+                                )"
+                                class="xlsx-button"
+                            >
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Report Filter Information                       -->
+                    <!-- ================================================= -->
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Scrollable Report Table                         -->
+                    <!-- ================================================= -->
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <!-- ========================================= -->
+                            <!-- Column Widths                            -->
+                            <!-- ========================================= -->
+
+                            <colgroup>
+
+                                <col class="col_mr_no"/>
+                                <col class="col_material_code"/>
+                                <col class="col_material_name"/>
+                                <col class="col_order_type"/>
+                                <col class="col_request_person"/>
+                                <col class="col_department"/>
+                                <col class="col_create_person"/>
+                                <col class="col_request_qty"/>
+                                <col class="col_onhand_qty"/>
+                                <col class="col_reserve_qty"/>
+                                <col class="col_done_qty"/>
+                                <col class="col_require_date"/>
+                                <col class="col_doc_date"/>
+                                <col class="col_transfer_status"/>
+                                <col class="col_approval_status"/>
+
+                            </colgroup>
+
+
+                            <!-- ========================================= -->
+                            <!-- Table Header                              -->
+                            <!-- ========================================= -->
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>MR No.</th>
+                                    <th>Material Code</th>
+                                    <th>Material Name</th>
+                                    <th>Order Type</th>
+                                    <th>Request person</th>
+                                    <th>Department</th>
+                                    <th>Created Person</th>
+                                    <th>Request Qty</th>
+                                    <th>On Hand Qty</th>
+                                    <th>Reserve Qty</th>
+                                    <th>Done Qty</th>
+                                    <th>Required Date</th>
+                                    <th>Document Date</th>
+                                    <th>Transfer Status</th>
+                                    <th>Approval Status</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <!-- ========================================= -->
+                            <!-- Table Body                                -->
+                            <!-- ========================================= -->
+
+                            <tbody>
+
+                                <t
+                                    t-foreach="report_lines"
+                                    t-as="line"
+                                >
+
+                                    <tr>
+
+                                        <td>
+                                            <t t-esc="line.get('mr_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('material_code') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('product_name') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('order_type') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('employee_name') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('department_name') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('created_person') or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('request_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('on_hand_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('reserve_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('done_qty') or 0)"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('required_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('document_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('picking_status') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('approval_status') or ''"/>
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </body>
+
+        </html>
+
+    </template>
+
+</odoo>

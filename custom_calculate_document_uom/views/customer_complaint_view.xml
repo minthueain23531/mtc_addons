@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_customer_complaint_form_inherit_custom_calculate_price">
+        <field name="name">customer.complaint.inherit.custom.calculate.price</field>
+        <field name="model">customer.complaint</field>
+        <field name="inherit_id" ref="crm_customer_complaint_resolution.view_customer_complaint_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="duplicate">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="after">
+                <field name="base_uom_name" readonly="1"/>
+                <field name="base_qty" readonly="1"/>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>

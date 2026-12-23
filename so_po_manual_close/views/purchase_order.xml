@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="purchase_order_form_inherit_so_po_manual_close" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.so.po.manual.close</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_button_box" name="button_box" position="before">
+                <widget name="web_ribbon" title="Closed" bg_color="text-bg-success"
+                        invisible="not is_closed"/>
+            </div>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom']" position="after">
+                <field name="is_closed" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_code']" position="before">
+                <button name="action_close" type="object" string="CLOSE" class="btn-danger" confirm="You Sure to Close?" column_invisible="parent.state != 'done'" invisible="is_closed"/>
+                <button name="action_close_to_open" type="object" string="REOPEN" class="btn-info" confirm="You Sure to ReOpen?" column_invisible="parent.state != 'done'" invisible="not is_closed"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="decoration-muted">is_closed</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='button_confirm']" position="after">
+                <button name="action_close" type="object" string="CLOSE" class="btn-danger" confirm="You Sure to Close?" invisible="state != 'done' or is_closed"/>
+                <button name="action_close_to_open" type="object" string="REOPEN" class="btn-info" confirm="You Sure to ReOpen?" invisible="state != 'done' or not is_closed"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_create_packing_lists']" position="attributes">
+                <attribute name="string">Generate Packing Lists</attribute>
+                <attribute name="invisible">state not in ('purchase','done') or is_finish_packing_lists or has_subcontract or is_closed</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

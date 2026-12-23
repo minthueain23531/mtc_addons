@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_team_view_form_add_employee_inherit" model="ir.ui.view">
+        <field name="name">crm.team.view.form.inherit</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/page[1]" position="after">
+                <page string="Employee Members" name="members_employees">
+                    <field name="employee_member_ids" mode="kanban" class="w-100">
+                        <kanban>
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="work_email"/>
+                            <field name="image_128"/>
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div class="oe_kanban_card oe_kanban_global_click">
+                                        <div class="o_kanban_card_content d-flex">
+                                            <div>
+                                                <img t-att-src="kanban_image('hr.employee', 'image_128', record.id.raw_value)"
+                                                    class="o_kanban_image o_image_64_cover" alt="Avatar"/>
+                                            </div>
+                                            <div class="oe_kanban_details d-flex flex-column ms-3">
+                                                <strong class="o_kanban_record_title oe_partner_heading">
+                                                    <field name="name"/>
+                                                </strong>
+                                                <div class="d-flex align-items-baseline text-break">
+                                                    <i class="fa fa-envelope me-1" role="img" aria-label="Work Email" title="Work Email"/>
+                                                    <field name="work_email"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+<!--                <field name="sales_channel_ids" widget="many2many_tags"/>-->
+                <field name="pricelist_id"/>
+                <field name="code"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

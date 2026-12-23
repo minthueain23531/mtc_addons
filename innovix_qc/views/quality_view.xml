@@ -1,0 +1,75 @@
+<odoo>
+    <data>
+        <record id="quality_alert_team_dashboard_view_kanban_inherit" model="ir.ui.view">
+            <field name="name">quality.alert.team.view.kanban.inherit</field>
+            <field name="model">quality.alert.team</field>
+            <field name="inherit_id" ref="quality_control.quality_alert_team_dashboard_view_kanban"/>
+            <field name="arch" type="xml">
+
+                <!-- Hide the original <a class="col-6"> -->
+<!--                <xpath expr="//t[@t-name='card']//a[@class='col-6']" position="attributes">-->
+<!--                    <attribute name="t-attf-class">col-6 d-none</attribute>-->
+<!--                </xpath>-->
+
+                <!-- Add custom rows after the second div -->
+                <xpath expr="//t[@t-name='card']//div[2]" position="after">
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="col-1"/>
+                        <div class="col-5">
+                            <p class="text-dark">INBOUND</p>
+                            <div>
+                                <a name="quality_check_action_team_inbound" type="object" class="col-6">
+                                    <field name="inbound_check_count"/>
+                                    Checks In Progress
+                                </a>
+                            </div>
+                            <div>
+                                <a name="remain_process_inbound_list" type="object" class="col-6">
+                                    <field name="inbound_pending"/>
+                                    Process In Progress
+                                </a>
+                            </div>
+                        </div>
+<!--                        <div class="col-1"/>-->
+                        <div class="col-5">
+                            <p class="text-dark">OUTBOUND</p>
+                            <div>
+                                <a name="quality_check_action_team_outbound" type="object" class="col-6">
+                                    <field name="outbound_check_count"/>
+                                    Checks In Progress
+                                </a>
+                            </div>
+                            <div>
+                                <a name="remain_process_outbound_list" type="object" class="col-6">
+                                    <field name="outbound_pending"/>
+                                    Process In Progress
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-1"/>
+                    </div>
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="col-1"/>
+<!--                        style="background-color: #00FF7F;border-radius: 15px;border: 1px solid;"-->
+                        <div class="col-5" >
+                            <p class="text-dark">MANUAL</p>
+                            <div>
+                                <a name="quality_check_action_team_manual" type="object" class="col-6">
+                                    <field name="manual_check_count"/>
+                                    Checks In Progress
+                                </a>
+                            </div>
+<!--                            <div>-->
+<!--                                <a name="process_quality_list" type="object" class="col-6">-->
+<!--                                    <field name="check_count"/>-->
+<!--                                    Process In Progress-->
+<!--                                </a>-->
+<!--                            </div>-->
+                        </div>
+                    </div>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

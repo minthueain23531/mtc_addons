@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_stock_sale_return_form" model="ir.ui.view">
+        <field name="name">stock.sale.return.form</field>
+        <field name="model">stock.sale.return</field>
+        <field name="arch" type="xml">
+            <form string="Sale Return Form">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submitted'"
+                            class="btn-success"/>
+                    <button name="action_return_so" type="object" string="Make Return" invisible="state != 'approved'"
+                            class="btn-secondary"/>
+                    <button name="action_create_credit_note" type="object" string="Return Invoices"
+                            invisible="credit_note_count > 0 or state != 'returned'" class="btn-secondary"/>
+                    <button name="action_view_return_pickings" string="View Returns Delivery"
+                            invisible="state != 'returned'"
+                            class="oe_highlight" type="object"/>
+                    <button name="action_view_credit_notes" string="View Return Invoices" type="object"
+                            class="oe_highlight" invisible="credit_note_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,returned"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="so_id" readonly="1" force_save="1"/>
+                        <field name="picking_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                        <field name="reason" readonly="state in ('submitted','approved','returned')"/>
+                        <field name="remark"/>
+                        <field name="sap_no_ref" readonly="state != 'draft'"/>
+                        <field name="company_id" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Return Lines">
+                            <field name="return_line_ids" readonly="state == 'approved'">
+                                <list editable="bottom" create="false">
+                                    <field name="picking_id" readonly="1" force_save="1"/>
+                                    <field name="product_code" readonly="1" force_save="1"/>
+                                    <field name="product_id" readonly="1" force_save="1" string="Product Name" context="{'display_default_code': False}"/>
+                                    <field name="description" readonly="1" force_save="1"/>
+                                    <field name="quantity" readonly="1" force_save="1"/>
+                                    <field name="product_uom_category_id"/>
+                                    <field name="uom_id" readonly="1" force_save="1"/>
+                                    <field name="return_qty"/>
+                                    <field name="base_uom" readonly="1" column_invisible="1" />
+                                    <field name="cost" force_save="1"/>
+                                    <field name="effective_date" readonly="1" force_save="1"/>
+                                    <field name="ref_stock_move_id" column_invisible="1" />
+                                    <field name="balance" optional="hide"/>
+                                    <field name="remark"/>
+                                    <field name="lot_id" readonly="1" column_invisible="1"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="picking_id" readonly="1"/>
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="description" readonly="1"/>
+                                        <field name="quantity" readonly="1"/>
+                                        <field name="return_qty"/>
+                                        <field name="base_uom" readonly="1"/>
+                                        <field name="uom_id" readonly="1"/>
+                                        <field name="cost" force_save="1"/>
+                                        <field name="effective_date" readonly="1"/>
+                                        <field name="remark"/>
+
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_stock_sale_return_tree" model="ir.ui.view">
+        <field name="name">stock.sale.return.tree</field>
+        <field name="model">stock.sale.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="so_id"/>
+                <field name="sap_no_ref"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'returned'"/>
+                <field name="company_id" optional="show" readonly="1"/>
+            </list>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="purchase_packing_list_wizard" model="ir.ui.view">
+        <field name="name">purchase.packing.list.wizard</field>
+        <field name="model">purchase.packing.list.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Bill">
+                <group>
+                    <field name="packing_lists_ids" widget="many2many_tags"
+                           domain="[('purchase_order_id', '=', purchase_order_id),('move_id','=', None),('state','in',['done'])]"/>
+                    <field name="purchase_order_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_create_bill" string="Create Bill" type="object"
+                            class="oe_highlight"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_purchase_packing_list_wizard" model="ir.actions.act_window">
+        <field name="name">Purchase Bill</field>
+        <field name="res_model">purchase.packing.list.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

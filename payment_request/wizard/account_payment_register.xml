@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_account_payment_register_form_inherit_payment_request" model="ir.ui.view">
+            <field name="name">account.payment.register.inherit.payment.request</field>
+            <field name="model">account.payment.register</field>
+            <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='communication']" position="after">
+                    <field name="payment_request_ids" widget="many2many_tags" invisible="not show_payment_request or payment_type != 'outbound'" required="payment_type == 'outbound' and show_payment_request"/>
+                    <field name="filter_payment_request_ids" widget="many2many_tags" invisible="1" />
+                    <field name="show_payment_request" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

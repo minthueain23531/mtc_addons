@@ -1,0 +1,20 @@
+{
+    "name": "Purchase Stock Price Revaluation",
+    "summary": "Split vendor bill price differences between closing stock and COGS",
+    "version": "18.0.4.4.0",
+    "category": "Accounting/Accounting",
+    "author": "Innovix Solutions",
+    "license": "LGPL-3",
+    "depends": ["purchase_stock", "stock_packing_list_bill"],
+    "data": [
+        "security/purchase_stock_revaluation_security.xml",
+        "security/ir.model.access.csv",
+        "data/purchase_stock_revaluation_sequence.xml",
+        "views/product_category_views.xml",
+        "views/account_move_views.xml",
+        "views/purchase_stock_revaluation_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

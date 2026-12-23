@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form -->
+        <record id="approval_matrix_form" model="ir.ui.view">
+            <field name="name">approval.level.matrix.form</field>
+            <field name="model">approval.level.matrix</field>
+            <field name="arch" type="xml">
+                <form string="name">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="type"/>
+                                <field name="ir_model_id"/>
+                                <field name="model_domain"/>
+                            </group>
+                            <group>
+                                <field name="remark"/>
+                                <field name="active" widget="boolean_toggle"/>
+                                <field name="company_id"/>
+                            </group>
+
+                        </group>
+                        <field name="line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                            <list editable="bottom">
+                                <field name="user_ids" widget="many2many_tags" />
+                                <field name="min_amt" column_invisible="parent.type != 'amount'"/>
+                                <field name="max_amt" column_invisible="parent.type != 'amount'"/>
+                                <field name="level"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <chatter/>
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree -->
+        <record id="approval_matrix_view_tree" model="ir.ui.view">
+            <field name="name">approval.level.matrix.tree</field>
+            <field name="model">approval.level.matrix</field>
+            <field name="arch" type="xml">
+                <list string="name">
+                    <field name="type"/>
+                    <field name="ir_model_id"/>
+                    <field name="model_domain"/>
+                    <field name="remark"/>
+                    <field name="ir_field_id"/>
+                    <field name="company_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Filter -->
+        <record id="approval_matrix_filter" model="ir.ui.view">
+            <field name="name">approval.level.matrix.filter</field>
+            <field name="model">approval.level.matrix</field>
+            <field name="arch" type="xml">
+               <search string="name">
+                    <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="approval_matrix_action" model="ir.actions.act_window">
+            <field name="name">Payment Approval</field>
+            <field name="res_model">approval.level.matrix</field>
+            <field name="view_mode">list,form</field>
+<!--            <field name="view_id" ref="approval_matrix_view_tree"/>-->
+        </record>
+
+
+        <!-- Form -->
+        <record id="payment_approval_matrix_form" model="ir.ui.view">
+            <field name="name">payment.approval.matrix.form</field>
+            <field name="model">payment.approval.matrix</field>
+            <field name="arch" type="xml">
+                <form string="name">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="user_ids" widget="many2many_tags" />
+                                <label for="min_amt" string="Min." column_invisible="parent.type != 'amount'" />
+                                <div class="d-flex" column_invisible="parent.type != 'amount'">
+                                    <field name="min_amt"/>
+                                    <label for="max_amt" string="Max." />
+                                    <field name="max_amt"/>
+                                    <label for="currency_id" string="-" />
+                                    <field name="currency_id" readonly="1" force_save="1"/>
+                                </div>
+                                <field name="remark"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="level"/>
+                                <field name="company_id"/>
+                            </group>
+                            
+                        </group>
+                    </sheet>
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                    </div>-->
+                </form>
+            </field>
+        </record>    
+        
+        <!-- Tree -->
+        <record id="payment_approval_matrix_view_tree" model="ir.ui.view">
+            <field name="name">payment.approval.matrix.tree</field>
+            <field name="model">payment.approval.matrix</field>
+            <field name="arch" type="xml">
+                <list string="name">
+                    <field name="user_ids" widget="many2many_tags" />
+                    <field name="min_amt" />
+                    <field name="max_amt" />
+                    <field name="currency_id"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Filter -->
+        <record id="payment_approval_matrix_filter" model="ir.ui.view">
+            <field name="name">payment.approval.matrix.filter</field>
+            <field name="model">payment.approval.matrix</field>
+            <field name="arch" type="xml">
+               <search string="name">
+<!--                    <field name="user_id" string="Approver" />-->
+                    <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                     <group expand="0" string="Group By">
+                        <filter string="Approver" name="group_user_id"  domain="[]" context="{'group_by': 'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action -->
+        <record id="approval_matrix_action" model="ir.actions.act_window">
+            <field name="name">Approval Matrix</field>
+            <field name="res_model">approval.level.matrix</field>
+            <field name="view_mode">list,form</field>
+<!--            <field name="view_id" ref="approval_matrix_action"/>-->
+        </record>
+
+        <menuitem id="menu_payment_approval_matrix"
+                name = "Approval Matrix"
+                sequence="100"
+                parent = 'account.menu_finance_entries'
+                action="approval_matrix_action"/>
+
+        
+    </data>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_quotation_tree_with_onboarding_inherit" model="ir.ui.view">
+            <field name="name">sale.order.inherit.approval.matrix</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status" invisible="0" width="150"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_sale_order_list_view_inherit" model="ir.ui.view">
+            <field name="name">sale.order.list.view.inherit.approval.matrix</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_state']" position="before">
+                    <field name="approval_status" invisible="0" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_order_form_inherit" model="ir.ui.view">
+            <field name="name">sale.order.inherit.approval.matrix</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="To Approve Persons">
+                        <field name="show_approval_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0" edit="0">
+                                <field name="user_ids" widget="many2many_tags" />
+                                <field name="level"/>
+                                <field name="done_approval_id"/>
+                                <field name="done_date"/>
+                            </list>
+                        </field>
+                    </page>
+
+                </xpath>
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="is_confirm" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='branch_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='team_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                 <xpath expr="//page[@name='other_information']/group/group/field[@name='team_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='validity_date']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='pricelist_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_type']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_confirm_date']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='backup_data_ref']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='sale_order_template_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='employee_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='sales_types_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='industry_ids']" position="attributes">
+                    <attribute name="readonly">
+                        approval_status != 'Draft' or is_confirm
+                    </attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

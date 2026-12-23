@@ -1,0 +1,39 @@
+<odoo>
+    <!-- Supplier Type Form View -->
+    <record id="view_supplier_type_form" model="ir.ui.view">
+        <field name="name">supplier.type.form</field>
+        <field name="model">supplier.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Supplier Type Tree View -->
+    <record id="supplier_type_view_tree" model="ir.ui.view">
+        <field name="name">supplier.type.view.tree</field>
+        <field name="model">supplier.type</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Type">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Supplier Type Action -->
+    <record id="action_supplier_type" model="ir.actions.act_window">
+        <field name="name">Supplier Type</field>
+        <field name="res_model">supplier.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_supplier_type" name="Supplier Type"
+              action="action_supplier_type" sequence="1"
+              parent="purchase.menu_purchase_general_settings" />
+
+</odoo>

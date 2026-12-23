@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_aged_receivable_report_inherit" model="ir.ui.view">
+        <field name="name">account.aged.receivable.report.inherit</field>
+        <field name="model">account.report</field>
+        <field name="inherit_id" ref="account_reports.view_account_report_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='filter_partner']" position="after">
+                <field name="filter_order_type"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="aged_payable_report_inherit" model="ir.ui.view">
+        <field name="name">account.aged.payable.report.inherit</field>
+        <field name="model">account.report</field>
+        <field name="inherit_id" ref="account_reports.view_account_report_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='filter_partner']" position="after">
+                <field name="filter_order_type"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

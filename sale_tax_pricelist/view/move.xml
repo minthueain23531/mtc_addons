@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_move_form_inherit_sale_tax_pricelist" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.sale.tax.pricelist</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_vendor_bill_id']" position="after">
+                    <field name="tax_type" string="Voucher Type" invisible="move_type not in ['out_invoice', 'out_refund', 'out_receipt']" readonly="1" force_save="1" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

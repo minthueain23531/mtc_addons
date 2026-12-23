@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="stock_card_report.StockCardReportBackend">
+        <div class="o_action o_stock_card_reports_page h-100 overflow-auto p-3 bg-white">
+            <div class="o_content" t-on-click="onContentClick">
+                <t t-if="state.isLoading">
+                    <div class="text-center py-5">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+                    </div>
+                </t>
+                <div t-else="" class="o_stock_card_html_container" t-ref="reportContainer"/>
+            </div>
+        </div>
+    </t>
+</templates>

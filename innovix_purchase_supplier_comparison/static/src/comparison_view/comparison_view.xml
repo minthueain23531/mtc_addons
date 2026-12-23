@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="innovix_purchase_supplier_comparison.ComparisonView">
+        <Layout className="'o_view_sample_data'" display="{ controlPanel: {}, }">
+            <div class="card m-2 p-2">
+                <Header/>
+                <div class="row">
+                    <div class="col-md-4">
+                        <button class="btn btn-custom" t-on-click="() => this.executePdfAction()"
+                                style="margin-left: 15px;">
+                            <i class="fa fa-download me-2"/>
+                            <span>Download (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+                <t t-call="innovix_purchase_supplier_comparison.Line">
+                    <t t-set="label" t-value="'Date.日期'"/>
+                    <t t-set="value" t-value="state.record.date or '-'"/>
+                </t>
+                <!--                <t t-call="innovix_purchase_supplier_comparison.Line">-->
+                <!--                    <t t-set="label" t-value="'Inquiry No. 詢價編號'"/>-->
+                <!--                    <t t-set="value" t-value="state.record.date or '-'"/>-->
+                <!--                </t>-->
+                <t t-call="innovix_purchase_supplier_comparison.Line">
+                    <t t-set="label" t-value="'No. 編號'"/>
+                    <t t-set="value" t-value="state.record.name or '-'"/>
+                </t>
+
+                <div class="d-flex flex-column" style="max-height: 55vh; overflow: auto;">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <t t-foreach="state.colTableData" t-as="col_table" t-key="col_table.id">
+                                <tr>
+                                    <th scope="row" colspan="9" class="fw-bolder"><t t-out="col_table.label"/></th>
+                                    <t t-foreach="state.record.purchase_requisition_ids" t-as="purchase_requisition"
+                                       t-key="purchase_requisition.id">
+                                        <t t-if="state.record.picked_purchase_requisition_id" t-set="highlight"
+                                           t-value="state.record.picked_purchase_requisition_id.id===purchase_requisition.id?'rgba(128, 128, 128, 0.1)':'white'"/>
+                                        <th t-attf-style="background-color: #{highlight}; color: black;text-align: center;" colspan="2">
+                                                 <t t-if="col_table.field === 'vendor_id.display_name'">
+                                                        <t t-out="purchase_requisition.vendor_id.display_name"/>
+                                                 </t>
+                                            <t t-elif="col_table.field === 'currency_id.display_name'">
+                                                    <t t-out="purchase_requisition.currency_id.display_name"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.country_id.name'">
+                                                <t t-out="purchase_requisition.country_id.name"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.trade_term_id.name'">
+                                                <t t-out="purchase_requisition.trade_term_id.name"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.vendor_id.property_payment_term_id.name'">
+                                                <t t-out="purchase_requisition.payment_term_id.display_name"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'vendor_id.supplier_mill_name'">
+                                                <t t-out="purchase_requisition.mill or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.shipment'">
+                                                <t t-out="purchase_requisition.shipment or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table['field'] == 'tax_non_tax'">
+                                                <t t-set="tax_map" t-value="{'tax': 'Tax', 'none': 'None'}"/>
+                                                <t t-out="tax_map[purchase_requisition['tax_type']]"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.invoice_method.name'">
+                                                <t t-out="purchase_requisition.invoice_method.name or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.price_validity'">
+                                                <t t-out="purchase_requisition.price_validity_text or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'purchase_requisition.reason'">
+                                                <t t-out="purchase_requisition.description or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'date_end'">
+                                                <t t-out="purchase_requisition.quotation_date or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === 'total_landed_cost'">
+                                                <t t-out="formatCurrency(purchase_requisition.total_landed_cost) or '-'"/>
+                                            </t>
+                                            <t t-elif="col_table.field === '-'">
+                                                -
+                                            </t>
+                                            <t t-else="">
+                                                <t t-out="purchase_requisition[col_table.field]"/>
+                                            </t>
+                                            </th>
+                                        </t>
+                                </tr>
+                            </t>
+                            <tr>
+                                <t t-foreach="state.rowTableData" t-as="row_table" t-key="row_table.id">
+                                    <th scope="col" class="fw-bolder">
+                                        <t t-out="row_table.label"/>
+                                    </th>
+                                </t>
+                                <t t-set="last_pa_line" t-value=""/>
+                                <t t-foreach="state.record.purchase_requisition_ids" t-as="purchase_requisition"
+                                   t-key="purchase_requisition.id">
+                                    <t t-set="highlight" t-if="state.record.picked_purchase_requisition_id"
+                                       t-value="state.record.picked_purchase_requisition_id.id===purchase_requisition.id?'rgba(128, 128, 128, 0.1)':'white'"/>
+                                    <t t-set="last_pa_line" t-value="purchase_requisition"/>
+                                    <th t-attf-style="background-color: #{highlight}; color: black;" scope="row">Unit Price 單價</th>
+<!--                                    <th t-attf-style="background-color: #{highlight}; color: black;" class="fw-bolder"-->
+<!--                                        scope="row">Discount 折扣</th>-->
+                                    <th t-attf-style="background-color: #{highlight}; color: black;" class="fw-bolder"
+                                        scope="row">Amount 金額</th>
+                                </t>
+                            </tr>
+                            <t t-set="row_index" t-value="1"/>
+                            <t t-foreach="state.record.comparison_product_line" t-as="cmp"
+                               t-key="cmp.id">
+                                <tr>
+                                    <t t-foreach="state.rowTableData" t-as="row_table" t-key="row_table.id">
+<!--                                         <th scope="col" t-att-style="row_table.field in ('qty', 'theoretical_qty')?'text-align: right;': ''" class="fw-bolder">-->
+                                        <th scope="col"
+                                                t-att-style="['qty', 'theoretical_qty', 'unit_price'].includes(row_table.field) ? 'text-align: right;' : ''"
+                                                class="fw-bolder">
+                                            <t t-if="row_table.field === '-'">
+                                                -
+                                            </t>
+                                             <t t-elif="row_table.field === 'row_no'">
+                                                <t t-out="row_index"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'product_id.display_name'">
+                                                <t t-out="cmp.product_id.display_name"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'requisition_id.name'">
+                                                 <t t-out="cmp.pr_id.display_name"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'requisition_id.date'">
+                                                 <t t-out="cmp.pr_id.date"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'requisition_id.required_date'">
+                                                 <t t-out="cmp.pr_id.schedule_date or '-'"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'theoretical_qty'">
+                                                 <t t-out="(cmp.theoretical_quantity || 0).toFixed(5)"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'picking_type_id.display_name'">
+                                                 <t t-out="last_pa_line.picking_type_id.warehouse_id.name"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'unit.display_name'">
+                                                <t t-out="cmp.product_uom_id.display_name"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'qty'">
+                                                <t t-out="(+cmp.product_qty || 0).toFixed(5)"/>
+                                             </t>
+                                             <t t-elif="row_table.field === 'unit_price'">
+                                                <t t-out="formatCurrency(cmp.price_unit)"/>
+                                             </t>
+                                             <t t-else="">
+                                                 <t t-esc="row_table.field"/>
+                                             </t>
+                                         </th>
+                                    </t>
+                                    <t t-set="row_index" t-value="row_index+1"/>
+                                    <t t-foreach="state.record.purchase_requisition_ids" t-as="pa"
+                                       t-key="pa.id">
+                                        <t t-set="else_count" t-value="0"/>
+                                        <t t-foreach="cmp.pa_line_ids" t-as="pa_line"
+                                           t-key="pa_line.id">
+
+
+                                            <t t-if="pa_line.requisition_id == pa.id">
+                                                <t t-set="highlight" t-if="state.record.picked_purchase_requisition_id"
+                                                   t-value="state.record.picked_purchase_requisition_id.id===cmp.pr_id.id?'rgba(128, 128, 128, 0.1)':'white'"/>
+                                                <td t-attf-style="background-color: #{highlight}; color: black;text-align: right;"
+                                                    t-out="formatCurrency(pa_line.subtotal_with_tax/cmp.product_qty)"/>
+
+<!--                                                <td t-attf-style="background-color: #{highlight}; color: black;"-->
+<!--                                                    t-out="'-'"/>-->
+<!--                                                <td t-attf-style="background-color: #{highlight}; color: black;text-align: right;"-->
+<!--                                                    t-out="formatCurrency(pa_line.price_unit*cmp.product_qty)"/>-->
+                                                <td t-attf-style="background-color: #{highlight}; color: black;text-align: right;"
+                                                    t-out="formatCurrency(pa_line.subtotal_with_tax || 0)"/>
+
+
+                                            </t>
+                                            <t t-else="">
+                                                <t t-set="else_count" t-value="else_count+1"/>
+                                                <t t-if="else_count == (cmp.pa_line_ids ? cmp.pa_line_ids.length : 0)">
+                                                    <td  t-attf-style="background-color: #{highlight}; color: black;text-align: right;"
+                                                        t-out="formatCurrency(0.0)"/>
+<!--                                                    <td t-attf-style="background-color: #{highlight}; color: black;"-->
+<!--                                                        t-out="'-'"/>-->
+                                                    <td t-attf-style="background-color: #{highlight}; color: black;text-align: right;"
+                                                        t-out="formatCurrency(0.0)"/>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr style="text-align: center;background-color: rgba(128, 128, 128, 0.1);">
+                                <td scope="row" colspan="6" class="fw-bolder">Total Qty/Amount</td>
+                                <td scope="row" class="fw-bolder" style="text-align: right;"><t t-if="state.record.total_lines" t-esc="(state.record.total_lines.product_qty || 0).toFixed(5)"/></td>
+                                <td scope="row" class="fw-bolder" style="text-align: right;"><t t-if="state.record.total_lines" t-esc="(state.record.total_lines.theoretical_quantity || 0).toFixed(5)"/></td>
+                                <td scope="row" class="fw-bolder" style="text-align: right;"><t t-if="state.record.total_lines" t-esc="formatCurrency(state.record.total_lines.price_unit)"/></td>
+                                <t t-set="qty" t-value="1"/>
+                                <t t-if="state.record.total_lines">
+                                    <t t-foreach="state.record.total_lines.lines" t-as="item" t-key="item.id">
+                                        <td scope="row" style="text-align: right;" class="fw-bolder" t-out="formatCurrency(item.price_unit)" />
+                                        <td scope="row" style="text-align: right;" class="fw-bolder" t-out="formatCurrency(item.amount)" />
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <t t-foreach="state.record.pa_array" t-as="item" t-key="item">
+                                        <td scope="row" class="fw-bolder"/>
+                                    </t>
+                                </t>
+
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Trade Terms 買易條件:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.trade_term_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Country Origin 產地:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.country_id.display_name"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Documents Need 文件需求:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.documents_need"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Select Vendor 遇定供應商:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.vendor_id.display_name"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Reason 原因:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2"><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.reason"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Cost Savings 節約成本:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-esc="state.record.cost_saving or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Savings %節約%:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-esc="state.record.saving or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th scope="row" colspan="9" class="fw-bolder">Purpose 用途:</th>
+                                <td scope="row" t-att-colspan="Math.max(1, (state.record.purchase_requisition_ids || []).length) * 2" ><t t-if="state.record.picked_purchase_requisition_id" t-esc="state.record.picked_purchase_requisition_id.purpose"/></td>
+                            </tr>
+                            <tr style="background-color: rgba(128, 128, 128, 0.1);">
+                                <td t-att-colspan="9" style="text-align: center;">Selection Criteria 選擇標準:</td>
+                                <t t-set="selection_count" t-value="1"/>
+                                <t t-foreach="state.record.purchase_requisition_ids" t-as="pa"
+                                   t-key="pa.id">
+                                    <td t-att-colspan="2" style="text-align: center;"><t t-esc="selection_count"/></td>
+                                    <t t-set="selection_count" t-value="selection_count + 1"/>
+                                </t>
+                            </tr>
+                            <t t-foreach="state.selectionTableData" t-as="col_table" t-key="col_table.id">
+                                <t t-set="tr_highlight"
+                                                   t-value="col_table.id===0?'rgba(128, 128, 128, 0.1)':'white'"/>
+                                <t t-set="tr_align_center"
+                                                   t-value="col_table.id===0?'center':'left'"/>
+                                <tr t-attf-style="background-color: #{tr_highlight};">
+                                    <th scope="row" colspan="9" class="fw-bolder" t-attf-style="text-align: #{tr_align_center};"><t t-out="col_table.label"/></th>
+                                    <t t-foreach="state.record.purchase_requisition_ids" t-as="purchase_requisition"
+                                       t-key="purchase_requisition.id">
+                                        <t t-foreach="state.record.selection_line" t-as="line"
+                                           t-key="line.id">
+                                            <t t-if="purchase_requisition.id == line.pa_id.id">
+                                                <th t-attf-style="background-color: #{tr_highlight}; color: black;text-align: center;" colspan="2">
+                                                     <t t-if="col_table.field === 'line.price'">
+                                                         <t t-out="line.price"/>
+                                                     </t>
+                                                    <t t-elif="col_table.field === 'line.quantity'">
+                                                        <t t-out="line.quantity"/>
+                                                    </t>
+                                                    <t t-elif="col_table.field === 'line.service'">
+                                                        <t t-out="line.service"/>
+                                                    </t>
+                                                    <t t-elif="col_table.field === 'line.on_time_delivery'">
+                                                        <t t-out="line.on_time_delivery"/>
+                                                    </t>
+                                                    <t t-elif="col_table.field === 'line.activities'">
+                                                        <t t-out="line.activities"/>
+                                                    </t>
+                                                    <t t-elif="col_table.field === 'line.other'">
+                                                        <t t-out="line.other"/>
+                                                    </t>
+                                                    <t t-elif="col_table.field === 'line.total'">
+                                                        <t t-out="line.total"/>
+                                                    </t>
+                                                </th>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <span style="font-weight: bold;">5 = Outstanding, 4 = Excellent, 3 = Good, 3 = Normal, 1 = Poor</span>
+
+
+                    <div class="d-flex justify-content-evenly">
+                        <div class="container p-2">
+                            <h5>Prepared By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.prepared_employee_id.display_name"/>
+                            </h4>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_1_remark">
+                            <h5>Approved I By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_1_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_1_remark" t-esc="state.record.approve_1_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_1_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_1_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_2_remark">
+                            <h5>Approved II By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_2_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_2_remark" t-esc="state.record.approve_2_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_2_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_2_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_3_remark">
+                            <h5>Approved III By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_3_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_3_remark" t-esc="state.record.approve_3_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_3_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_3_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_4_remark">
+                            <h5>Approved IV By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_4_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_4_remark" t-esc="state.record.approve_4_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_4_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_4_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_5_remark">
+                            <h5>Approved V By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_5_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_5_remark" t-esc="state.record.approve_5_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_5_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_5_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_6_remark">
+                            <h5>Approved VI By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_6_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_6_remark" t-esc="state.record.approve_6_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_6_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_6_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                        <div class="container p-2" t-if="state.record.approve_7_remark">
+                            <h5>Approved VII By</h5>
+                            <h4 class="mx-5">
+                                <t t-esc="state.record.approve_7_id.display_name"/>
+                            </h4>
+                            <hr/>
+<!--                            <p><t t-if="state.record.approve_7_remark" t-esc="state.record.approve_7_remark"/>-->
+<!--                                <t-->
+<!--                                        t-else="">-</t></p>-->
+<!--                            <hr/>-->
+                            <img t-if="state.record.approve_7_remark"
+                                 class="image w-50"
+                                 t-attf-src="/web/image/purchase.supplier.comparison/#{state.record.id}/approve_7_signature?unique=1741229488000"/>
+                            <t t-else="-"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    </t>
+</templates>

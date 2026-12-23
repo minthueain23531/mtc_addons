@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_requisition_form_inherit_custom_calculate_document_uom">
+        <field name="name">purchase.requisition.inherit.custom.calculate.document.uom</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/list/field[@name='price_unit']" position="before">
+                <field name="base_uom_name" readonly="1"/>
+                <field name="base_qty" readonly="1"/>
+                <field name="ground_qty" readonly="1"/>
+                <field name="previous_uom_id" readonly="1"/>
+                <field name="is_foc" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

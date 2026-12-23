@@ -1,0 +1,43 @@
+<odoo>
+<!--    Solution Form View-->
+    <record id="view_complaint_solution_form" model="ir.ui.view">
+        <field name="name">complaint.solution.form</field>
+        <field name="model">complaint.solution</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Solution Tree View -->
+    <record id="complaint_solution_view_tree" model="ir.ui.view">
+        <field name="name">complaint.solution.view.tree</field>
+        <field name="model">complaint.solution</field>
+        <field name="arch" type="xml">
+            <list string="Solution">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Solution Action -->
+    <record id="action_complaint_solution" model="ir.actions.act_window">
+        <field name="name">Solution</field>
+        <field name="res_model">complaint.solution</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_complaint_solution"
+              name="Solution"
+              action="action_complaint_solution"
+              sequence="3"
+              parent="menu_customer_complaint" />
+
+</odoo>

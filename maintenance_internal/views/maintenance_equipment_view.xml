@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_maintenance_equipment_form_inherit" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="brand_id"/>
+                <field name="model_id"/>
+                <field name="measurement_type"/>
+                <field name="calibration_verification_date"/>
+                <field name="calibration_verification_frequency"/>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <record id="view_maintenance_equipment_tree_inherit" model="ir.ui.view">-->
+<!--        <field name="name">maintenance.equipment.tree.inherit</field>-->
+<!--        <field name="model">maintenance.equipment</field>-->
+<!--        <field name="inherit_id" ref="maintenance.hr_equipment_tree_view"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='category_id']" position="after">-->
+<!--                <field name="brand_id"/>-->
+<!--                <field name="model_id"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

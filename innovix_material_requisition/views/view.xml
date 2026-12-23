@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_request_form_inherit">
+        <field name="name">view_purchase_request_form_inherit</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_internal.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='remark']" position="after">
+                <field name="location_dest_id" invisible="1"/>
+                <field name="order_type" readonly="state != 'draft'"/>
+                <!--                <field name="mr_type" readonly="state != 'draft'"/>-->
+                <field name="mr_ids" widget="many2many_tags"
+                       domain="[('register_to_pr', '=', True), ('order_type', '=', order_type)]"
+                       readonly="state != 'draft'"/>
+                <field name="mi_ref" readonly="1" force_save="1"/>
+                <!--                <field name="mi_ids" widget="many2many_tags"-->
+                <!--                       domain="[('order_type_id', '=', order_type), ('state', '=', 'confirmed')]"-->
+                <!--                       readonly="state != 'draft'" invisible="mr_type == 'mr'"/>-->
+                <field name="request_type_ids" widget="many2many_tags"/>
+                <field name="backup_data_ref" readonly="state != 'draft'"/>/>
+
+            </xpath>
+            <xpath expr="//field[@name='request_line_ids']/list/field[@name='remark']" position="after">
+                <field name="date" readonly="1"/>
+                <field name="mr_id" readonly="1"/>
+                <!--                <field name="mi_id" readonly="1"/>-->
+                <field name="location_dest_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='request_line_ids']" position="after">
+                <group class="oe_subtotal_footer">
+                    <field name="total_qty_by_base" readlonly="1"/>
+                    <field name="total_qty_by_uom" readlonly="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Remark">
+                    <field name="mr_line_ids" widget="one2many_list" colspan="5" nolabel="1"
+                           mode="list"
+                           readonly="True">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="product_uom"/>
+                            <field name="product_uom_qty"/>
+                            <field name="remark"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_request_view_tree_innovix_requisition" model="ir.ui.view">
+        <field name="name">purchase.request.view.tree</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_internal.purchase_request_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_origin']" position="after">
+                <field name="mr_ids" widget="many2many_tags"/>
+                <field name="mi_ids" widget="many2many_tags"/>
+                <field name="request_type_ids" widget="many2many_tags"/>
+                <field name="location_dest_id"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="width">120</attribute>
+            </xpath>
+
+        </field>
+    </record>
+    <!--to link mo and mr-->
+    <record model="ir.ui.view" id="view_mrp_production_form_inherit">
+        <field name="name">view_mrp_production_form_inherit</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="mr_ids" widget="many2many_tags"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="action_multiple_generate_pr" model="ir.actions.server">
+        <field name="name">Generate PR</field>
+        <field name="model_id" ref="innovix_material_requisition.model_material_requisition"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_multiple_generate_pr()
+        </field>
+        <!-- Add to Action Dropdown -->
+        <field name="binding_model_id" ref="innovix_material_requisition.model_material_requisition"/>
+        <field name="binding_type">action</field>
+    </record>
+</odoo>

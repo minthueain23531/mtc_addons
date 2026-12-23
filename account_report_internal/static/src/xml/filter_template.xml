@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="account_report_internal.AccountReportFilterOrderType">
+        <Dropdown
+                menuClass="'account_report_filter order'"
+        >
+            <button class="btn btn-secondary">
+                <i class="fa fa-folder-open me-1"/>Order Types
+            </button>
+
+            <t t-set-slot="content">
+                <div class="dropdown-item gap-2 align-items-center">
+                    <label>Order Types</label>
+                    <MultiRecordSelector t-props="getMultiRecordSelectorProps('order.type', 'order_type_ids')"
+                    />
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

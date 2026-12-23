@@ -1,0 +1,61 @@
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">view_order_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="replace">
+                <header>
+                    <!-- Show only if show_approval is True -->
+                    <button name="action_innovix_dynamic_approval" type="object"
+                            string="Approve" class="btn btn-primary"
+                            invisible="not show_approval or hide_approval or not id"/>
+
+                    <!-- Show all other buttons only if show_approval is False -->
+                    <button name="payment_action_capture" type="object" data-hotkey="shift+g"
+                            string="Capture Transaction" class="oe_highlight"
+                            invisible="show_approval or not authorized_transaction_ids"/>
+                    <button name="payment_action_void" type="object"
+                            string="Void Transaction" data-hotkey="shift+v"
+                            confirm="Are you sure you want to void the authorized transaction? This action can't be undone."
+                            invisible="show_approval or not authorized_transaction_ids"/>
+                    <button id="create_invoice" name="%(sale.action_view_sale_advance_payment_inv)d"
+                            string="Create Invoice"
+                            type="action" class="btn-primary" data-hotkey="q"
+                            invisible="show_approval or invoice_status != 'to invoice'"/>
+                    <button id="create_invoice_percentage" name="%(sale.action_view_sale_advance_payment_inv)d"
+                            string="Create Invoice"
+                            type="action" context="{'default_advance_payment_method': 'percentage'}"
+                            data-hotkey="q"
+                            invisible="show_approval or invoice_status != 'no' or state != 'sale'"/>
+                    <button name="action_quotation_send" id="send_by_email_primary"
+                            string="Send by Email" type="object"
+                            data-hotkey="g" class="btn-primary"
+                            context="{'validate_analytic': True, 'check_document_layout': True}"
+                            invisible="show_approval or state != 'draft'"/>
+                    <button name="action_confirm" id="action_confirm" data-hotkey="q"
+                            string="Confirm" class="btn-primary" type="object"
+                            context="{'validate_analytic': True}"
+                            invisible="show_approval or state != 'sent'"/>
+                    <button name="action_confirm" data-hotkey="q"
+                            string="Confirm" type="object"
+                            context="{'validate_analytic': True}"
+                            invisible="show_approval or state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            data-hotkey="x"
+                            invisible="show_approval or state not in ['draft', 'sent', 'sale'] or not id or locked"/>
+                    <button name="action_draft" type="object" string="Set to Quotation"
+                            data-hotkey="w"
+                            invisible="show_approval or state != 'cancel'"/>
+                </header>
+            </header>
+
+<!--            <field name="partner_id" position="after">-->
+<!--                <field name="current_state_id"/>-->
+<!--                <field name="dynamic_approval_state_ids"/>-->
+<!--                <field name="show_approval"/>-->
+<!--                <field name="hide_approval"/>-->
+<!--            </field>-->
+        </field>
+    </record>
+</odoo>

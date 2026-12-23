@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_material_requisition_form_inherit_stock_reserve" model="ir.ui.view">
+            <field name="name">material.requisition.form.inherit.approval.matrix</field>
+            <field name="model">material.requisition</field>
+            <field name="inherit_id" ref="innovix_material_requisition.view_material_requisition_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='employee_id']" position="after">
+                    <field name="stock_reserve_ids" widget="many2many_tags" domain="[('reserve_state', 'not in', ['draft', 'cancel'])]" readonly="state in ['final_approve','reject', 'submit']"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

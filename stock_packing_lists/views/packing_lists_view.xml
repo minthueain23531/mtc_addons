@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Packing Lists List View -->
+        <record id="packing_lists_receipt_list_view" model="ir.ui.view">
+            <field name="name">packing.lists.receipt.list</field>
+            <field name="model">packing.lists</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="PL Number"/>
+                    <field name="partner_id" string="Vendor"/>
+                    <field name="date"/>
+                    <field name="backup_data_ref"/>
+                    <field name="purchase_order_id"/>
+                    <field name="state" statusbar_visible="draft,done,cancel" widget="badge"
+                           decoration-info="state == 'draft'" decoration-success="state == 'done'"
+                           decoration-danger="state == 'cancel'"/>
+                    <field name="picking_state"/>
+                    <field name="company_id" optional="show" readonly="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="packing_lists_delivery_list_view" model="ir.ui.view">
+            <field name="name">packing.lists.delivery.list</field>
+            <field name="model">packing.lists</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="SN Number"/>
+                    <field name="partner_id" string="Customer"/>
+                    <field name="date"/>
+                    <field name="backup_data_ref"/>
+                    <field name="sale_order_id"/>
+                    <field name="state" statusbar_visible="draft,done,cancel" widget="badge"
+                           decoration-info="state == 'draft'" decoration-success="state == 'done'"
+                           decoration-danger="state == 'cancel'"/>
+                    <field name="picking_state"/>
+                    <field name="company_id" optional="show" readonly="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_packing_lists_line_lot_wizard" model="ir.ui.view">
+            <field name="name">packing.lists.line.lot.wizard</field>
+            <field name="model">packing.lists.line</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="product_id" readonly="1" force_save="1"/>
+                            <field name="packing_qty" readonly="1" force_save="1"/>
+                            <field name="uom_id" readonly="1" force_save="1" string="Doc UOM"/>
+                            <field name="picking_state"/>
+                        </group>
+                    </group>
+                    <!--                     context="{'default_quantity': packing_qty}"-->
+                    <field name="lot_line" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                           readonly="state in ['cancel', 'done']">
+                        <list editable="bottom">
+                            <field name="location_id" column_invisible="1"/>
+                            <field name="lot" column_invisible="context.get('type') != 'receipt'"
+                                   invisible="show_lot == False" required="context.get('type') == 'receipt'"/>
+                            <field name="quant_id" column_invisible="context.get('type') != 'delivery'"
+                                   invisible="show_lot == False" required="context.get('type') == 'delivery'"/>
+                            <field name="product_id"/>
+                            <field name="uom_id"/>
+                            <field name="quantity" readonly="context.get('type') != 'receipt'" force_save="1"/>
+                            <field name="total_meter"/>
+                            <field name="meter_pr_mt"/>
+                            <field name="total_ft"/>
+                            <field name="ft_per_mt"/>
+                            <field name="actual_done_qty" readonly="1"/>
+                            <field name="show_lot" column_invisible="1"/>
+                            <field name="reserve_lot_ids" widget="many2many_tags" column_invisible="1"/>
+                            <field name="available_lot_ids" widget="many2many_tags" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <footer>
+                        <button name="action_set_lot" type="object" string="Set Lot" class="oe_highlight"
+                                invisible="state in ['cancel', 'done']"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Packing Lists Form View -->
+        <record id="packing_lists_form_view" model="ir.ui.view">
+            <field name="name">packing.lists.form</field>
+            <field name="model">packing.lists</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                                invisible="state not in ('draft')"/>
+                        <!--                        <button name="action_approve" string="Approve" type="object" class="oe_highlight"-->
+                        <!--                                invisible="state not in ('confirm')"/>-->
+                        <button name="action_generate_confirm" string="Generate Deliveries" type="object"
+                                class="oe_highlight" confirm="Are you sure you want to generate Delivery?"
+                                invisible="state in ('cancel','draft', 'confirm') or delivery_count != 0 or type == 'receipt'"/>
+                        <button name="action_generate_confirm" string="Generate Receipts" type="object"
+                                class="oe_highlight" confirm="Are you sure you want to generate Receipt?"
+                                invisible="state in ('cancel','draft', 'confirm') or picking_count != 0 or type == 'delivery'"/>
+                        <button name="action_create_remaining_document" string="Create Packing List" type="object"
+                                confirm="Are you sure to create New Packing?"
+                                class="oe_highlight"
+                                help="To generate a new packing list for the returned picking quantity."
+                                invisible="type != 'receipt' or picking_count == 0 or not can_create_remaining_document"/>
+                        <button name="action_create_remaining_document" string="Create Shipping Note" type="object"
+                                confirm="Are you sure to create New Shipping?"
+                                class="oe_highlight"
+                                help="To generate a new Shipping Note for the returned picking quantity."
+                                invisible="type != 'delivery' or delivery_count == 0 or not can_create_remaining_document"/>
+                        <!--                        invisible="state in ('cancel','draft') or receipt_state == 'full' or type == 'delivery'"-->
+                        <field name="is_shipping_cancel" invisible="1"/>
+                        <button name="action_cancel" string="Cancel" type="object"
+                                invisible="not purchase_order_id or delivery_count != 0 or picking_count != 0"/>
+                        <button name="action_shipping_note_cancel" string="Cancel" type="object"
+                                invisible="not sale_order_id or not is_shipping_cancel or state == 'cancel'"/>
+
+                        <button name="action_draft" string="Reset to Draft" type="object"
+                                invisible="delivery_count != 0 or picking_count != 0 or state != 'done'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                        <field name="can_create_remaining_document" invisible="1"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_picking" type="object" class="oe_stat_button" icon="fa-truck"
+                                    invisible="picking_count == 0">
+                                <field name="picking_count" widget="statinfo" string="Receipts"/>
+                            </button>
+                            <button name="action_view_picking" type="object" class="oe_stat_button" icon="fa-truck"
+                                    invisible="delivery_count == 0">
+                                <field name="delivery_count" widget="statinfo" string="Deliveries"/>
+                            </button>
+                            <!--                            <button name="action_view_shipping_tempo" type="object" class="oe_stat_button" icon="fa-truck"-->
+                            <!--                                    invisible="shipping_temp_count == 0">-->
+                            <!--                                <field name="shipping_temp_count" widget="statinfo" string="Shipping Tempo"/>-->
+                            <!--                            </button>-->
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="receipt_state"/>
+                                <field name="partner_id" required="1"
+                                       context="{'res_partner_search_mode': 'customer'}"/>
+                                <field name="delivery_address" invisible="type != 'delivery'" readonly="True"/>
+                                <field name="vendor_address" invisible="type == 'delivery'"
+                                       readonly="state != 'draft'"/>
+                                <!--                                <field name="sale_order_id" domain="[('partner_id','=',partner_id)]"/>-->
+                                <field name="sale_order_id" invisible="type == 'receipt'"/>
+                                <field name="purchase_order_id" invisible="type == 'delivery'"/>
+                                <field name="purchase_sequence_type_id" readonly="True" invisible="type == 'delivery'"/>
+                                <field name="date" required="1" readonly="state != 'draft'"/>
+                                <field name="schedule_date" required="True" readonly="state != 'draft'"/>
+                                <field name="contact_id" invisible="type == 'receipt'"/>
+                                <field name="type" readonly="1" invisible="1"/>
+                                <field name="use_transportation_charges" invisible="1"/>
+                                <field name="sales_types_id" invisible="type != 'delivery'" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="confirmed_date" invisible="type != 'delivery'" readonly="1"
+                                       force_save="1"/>
+                                <field name="picking_type_id" readonly="state != 'draft'"
+                                       domain="[('code', '=', 'incoming' if type=='receipt' else 'outgoing')]"/>
+                                <field name="warehouse_id" required="1"/>
+                                <field name="location_id" invisible="type == 'receipt'" readonly="state != 'draft'"
+                                       force_save="1"/>
+                                <field name="location_dest_id" invisible="type == 'delivery'" required="state == 'done'"
+                                       readonly="state in ['done', 'cancel']"/>
+                                <field name="company_id" readonly="1"/>
+                                <!--                                <field name="car_no" readonly="1" invisible="type == 'receipt'"/>-->
+                                <field name="stock_reserve_ids" readonly="1" invisible="type == 'receipt'"
+                                       widget="many2many_tags"/>
+                                <field name="order_type" readonly="1"/>
+                                <field name="request_type" readonly="1"/>
+                                <field name="team_id" invisible="type != 'delivery'" readonly="1"/>
+                                <field name="industry_ids" widget="many2many_tags" invisible="type != 'delivery'"
+                                       readonly="1"/>
+                                <field name="backup_data_ref" readonly="state != 'draft'"/>
+                                <field name="skip_backorder" groups="purchase.group_purchase_user"
+                                       readonly="state in ['done', 'cancel']" invisible="1"/>
+                                <field name="to_skip_remaining_balance" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Items">
+                                <field name="packing_lists_line_ids" mode="list,form">
+                                    <list editable="bottom" decoration-muted="parent.state == 'done'" create="0"
+                                          delete="0"
+                                    >
+                                        <field name="save_qty" column_invisible="1"/>
+                                        <field name="save_uom_id" column_invisible="1"/>
+                                        <field name="product_code" readonly="1"/>
+                                        <field name="product_id"
+                                               required="1"
+                                               readonly="1"
+                                               force_save="1"
+                                               context="{'display_default_code': False}"
+                                               string="Product Name"
+                                               width="300"
+                                               widget="packing_product_description"/>
+                                        <field name="name" column_invisible="1"/>
+                                        <field name="packing_list_state" column_invisible="1"/>
+                                        <!--                                        <field name="product_name" readonly="1"/>-->
+                                        <!--                                        <field name="sec_uom" readonly="parent.state != 'draft'"/>-->
+                                        <field name="purchase_order_qty" column_invisible="parent.type == 'delivery'"
+                                               readonly="1"/>
+                                        <field name="sale_order_qty" column_invisible="parent.type == 'receipt'"
+                                               readonly="1"/>
+                                        <field name="generate_qty" readonly="1" column_invisible="1"/>
+                                        <field name="generated_qty" readonly="1" force_save="1"/>
+                                        <field name="actual_done_qty" readonly="1" force_save="1" optional="hide"/>
+                                        <field name="packing_qty" string="Packed Qty"
+                                               column_invisible="parent.type != 'receipt'" required="1"
+                                               readonly="1" force_save="1"/>
+                                        <field name="packing_qty" string="Shipping Qty"
+                                               column_invisible="parent.type != 'delivery'" required="1"
+                                               readonly="parent.state == 'done' or not_allow_packing_qty"/>
+                                        <field name="not_allow_packing_qty" column_invisible="1"/>
+                                        <field name="is_inventory_uom" column_invisible="1"/>
+                                        <field name="uom_id" required="1"
+                                               readonly="parent.type == 'receipt' or parent.state == 'done' or not_allow_packing_qty"
+                                               force_save="1"/>
+                                        <!--                                        readonly="parent.state == 'done' or is_inventory_uom == True"-->
+                                        <field name="original_uom" column_invisible="1"/>
+                                        <field name="original_qty" column_invisible="1"/>
+                                        <field name="show_lot" column_invisible="1"/>
+                                        <field name="lot" column_invisible="1"/>
+                                        <!--                                        <field name="reserve_lot_ids" widget="many2many_tags" readonly="1" force_save="1" optional="hide"/>-->
+                                        <!--                                        <field name="onhand_qty_by_lot" optional="hide"/>-->
+                                        <field name="lot_ids" column_invisible="1" widget="many2many_tags"/>
+                                        <!--                                        column_invisible="parent.type == 'receipt'"-->
+                                        <field name="so_balance" string="Shipping Remaining Qty" readonly="1"
+                                               column_invisible="parent.type != 'delivery'"/>
+                                        <field name="po_balance" string="Packing Remaining Qty" readonly="1"
+                                               column_invisible="parent.type != 'receipt'"/>
+                                        <field name="product_description"/>
+                                        <field name="car_no"/>
+                                        <field name="color"/>
+                                        <field name="size"/>
+                                        <field name="net_weight" optional="hide"/>
+                                        <field name="gross_weight" optional="hide"/>
+                                        <field name="length" optional="hide"/>
+                                        <field name="m_ton" optional="hide"/>
+                                        <field name="kgs_m" optional="hide"/>
+                                        <field name="remark" optional="hide" readonly="state == 'done'"/>
+                                        <field name="ori_base_qty" column_invisible="1"/>
+                                        <button type="object" invisible="not show_lot" name="action_call_lot"
+                                                title="Lots" icon="fa-list"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="product_id"/>
+                                                <field name="uom_id"/>
+                                                <field name="purchase_order_qty"
+                                                       column_invisible="parent.type == 'delivery'"/>
+                                                <field name="sale_order_qty"
+                                                       column_invisible="parent.type == 'receipt'"/>
+                                                <field name="generate_qty"/>
+                                                <field name="so_balance" string="Shipping Remaining Qty"
+                                                       invisible="parent.type == 'receipt'"/>
+                                                <field name="po_balance" string="Packing Remaining Qty"
+                                                       invisible="parent.type == 'delivery'"/>
+                                            </group>
+                                            <group>
+                                                <field name="product_description"/>
+                                                <field name="color"/>
+                                                <field name="size"/>
+                                                <field name="net_weight"/>
+                                                <field name="gross_weight"/>
+                                                <field name="length"/>
+                                                <field name="m_ton"/>
+                                                <field name="kgs_m"/>
+                                                <field name="remark"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <!--                            <page string="Term &amp; Condition" invisible="type != 'delivery'">-->
+                            <!--                                <group>-->
+                            <!--                                    <group>-->
+                            <!--                                        <field name="payment_term_id" readonly="state != 'draft'"/>-->
+                            <!--                                        <field name="payment_method" />-->
+                            <!--                                        <field name="price_term" readonly="state != 'draft'"/>-->
+                            <!--                                        <field name="term_locations"/>-->
+                            <!--                                        <field name="weighing" readonly="state != 'draft'"/>-->
+                            <!--&lt;!&ndash;                                        <field name="term_delivery" readonly="state != 'draft'"/>&ndash;&gt;-->
+                            <!--                                        <field name="validity_date" readonly="state != 'draft'"/>-->
+                            <!--                                    </group>-->
+                            <!--                                </group>-->
+                            <!--                            </page>-->
+                            <page string="Other Info" invisible="type != 'delivery'">
+                                <group>
+                                    <group>
+                                        <field name="loading_at" readonly="state == 'done'"/>
+                                        <field name="unloading_at" readonly="state == 'done'"/>
+                                        <field name="delivery_date" readonly="state == 'done'" string="Delivery Date"/>
+                                        <field name="tc_info" readonly="state == 'done'"/>
+                                        <field name="other_service" readonly="state == 'done'"/>
+                                        <field name="contact_info" readonly="state == 'done'"/>
+                                        <field name="truck_info" readonly="state == 'done'"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="packing_lists_search_view" model="ir.ui.view">
+            <field name="name">packing.lists.search</field>
+            <field name="model">packing.lists</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Packing List"/>
+                    <field name="partner_id" string="Customer"/>
+                    <field name="sale_order_id"/>
+                    <field name="purchase_order_id"/>
+                    <field name="date"/>
+                    <filter string="Today" name="today" domain="[('date', '=', context_today())]"/>
+                    <separator/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                    <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="State" name="group_by_state" context="{'group_by':'state'}"/>
+                        <filter string="Date" name="group_by_date" context="{'group_by':'date:day'}"/>
+                        <filter string="Customer" name="group_by_partner" context="{'group_by':'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Wizard for Generate Deliveries -->
+        <record id="packing_lists_form_view_wizard" model="ir.ui.view">
+            <field name="name">packing.lists.form.view.wizard</field>
+            <field name="model">packing.lists</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="schedule_date"/>
+                                <field name="company_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Delivery Lines" name="Delivery Lines">
+                                <field name="packing_lists_line_ids">
+                                    <list editable="bottom" create="0" delete="0">
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="remark"/>
+                                        <field name="uom_id" readonly="1"/>
+                                        <!--                                        <field name="sec_uom" readonly="1"/>-->
+                                        <field name="purchase_order_qty" column_invisible="parent.type == 'delivery'"
+                                               readonly="1"/>
+                                        <field name="sale_order_qty" column_invisible="parent.type == 'receipt'"
+                                               readonly="1"/>
+                                        <field name="packing_qty" string="Packed Qty"
+                                               column_invisible="parent.type != 'receipt'" readonly="1"/>
+                                        <field name="packing_qty" string="Shipping Qty"
+                                               column_invisible="parent.type != 'delivery'" readonly="1"/>
+                                        <field name="generate_qty"/>
+                                        <field name="receipted_qty" readonly="1"
+                                               column_invisible="parent.type == 'delivery'"/>
+                                        <field name="actual_done_qty" readonly="1"/>
+                                        <field name="delivered_qty" readonly="1"
+                                               column_invisible="parent.type == 'receipt'"/>
+                                        <field name="show_lot" column_invisible="1"/>
+                                        <field name="lot" column_invisible="parent.type != 'receipt'"
+                                               invisible="show_lot == False"/>
+                                        <field name="lot_ids" column_invisible="parent.type != 'delivery'"
+                                               invisible="show_lot == False" widget="many2many_tags"/>
+                                        <field name="so_balance" column_invisible="parent.type == 'receipt'"/>
+                                        <field name="po_balance" column_invisible="parent.type == 'delivery'"/>
+                                        <field name="picking_state" readonly="1"/>
+                                        <field name="product_description" readonly="1"/>
+                                        <field name="color" readonly="1"/>
+                                        <field name="size" readonly="1"/>
+                                        <field name="net_weight" readonly="1"/>
+                                        <field name="gross_weight" readonly="1"/>
+                                        <field name="length" readonly="1"/>
+                                        <field name="m_ton" readonly="1"/>
+                                        <field name="kgs_m" readonly="1"/>
+                                        <field name="remark" readonly="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_generate_confirm" string="Generate Receipts"
+                                type="object" class="oe_highlight" invisible="type == 'delivery'"/>
+                        <button name="action_generate_confirm" string="Generate Deliveries"
+                                type="object" class="oe_highlight" invisible="type == 'receipt'"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action and Menu -->
+        <record model="ir.actions.act_window" id="action_packing_lists">
+            <field name="name">Packing Lists</field>
+            <field name="res_model">packing.lists</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_ids" eval="[
+        (5, 0, 0),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('packing_lists_receipt_list_view')}),
+        (0, 0, {'view_mode': 'form'})
+    ]"/>
+            <field name="context">{'default_state': 'draft'}</field>
+            <field name="domain">[('type', '=', 'receipt')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first sales packing list
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_shipping_notes">
+            <field name="name">Shipping Notes</field>
+            <field name="res_model">packing.lists</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_ids" eval="[
+        (5, 0, 0),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('packing_lists_delivery_list_view')}),
+        (0, 0, {'view_mode': 'form'})
+    ]"/>
+            <field name="context">{'default_state': 'draft'}</field>
+            <field name="domain">[('type', '=', 'delivery')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first sales shipping note
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_packing_lists_root" name="Packing Lists"/>
+        <menuitem id="menu_packing_lists" name="Packing Lists" parent="stock.menu_stock_transfers"
+                  action="action_packing_lists" sequence="50"/>
+        <menuitem id="menu_shipping_notes" name="Shipping Notes" parent="stock.menu_stock_transfers"
+                  action="action_shipping_notes" sequence="40"/>
+        <menuitem id="menu_packing_lists_purchase" name="Packing Lists" parent="purchase.menu_procurement_management"
+                  action="action_packing_lists" sequence="100"/>
+        <menuitem id="menu_shipping_notes_sale" name="Shipping Notes" parent="sale.sale_order_menu"
+                  action="action_shipping_notes" sequence="100"/>
+    </data>
+</odoo>

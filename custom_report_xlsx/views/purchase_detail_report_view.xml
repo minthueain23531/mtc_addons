@@ -1,0 +1,887 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- Purchase Detail HTML Preview                              -->
+    <!-- ========================================================= -->
+
+    <template id="purchase_detail_report_preview">
+
+        <html>
+
+            <head>
+
+                <meta charset="utf-8"/>
+
+                <title>
+                    Purchase Detail Report
+                </title>
+
+                <style>
+
+                    /* ================================================= */
+                    /* Page                                             */
+                    /* ================================================= */
+
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 20px;
+                        background: #f8f9fa;
+                    }
+
+
+                    /* ================================================= */
+                    /* Main Report Container                            */
+                    /* ================================================= */
+
+                    .report-container {
+                        background: white;
+                        padding: 20px;
+                        border: 1px solid #ddd;
+                    }
+
+
+                    /* ================================================= */
+                    /* Header                                           */
+                    /* ================================================= */
+
+                    .report-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                        font-size: 20px;
+                        font-weight: bold;
+                    }
+
+
+                    /* ================================================= */
+                    /* Report Information                               */
+                    /* ================================================= */
+
+                    .report-info {
+                        margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                        border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                        padding: 5px 10px;
+                        border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                        font-weight: bold;
+                        background: #d3d3d3;
+                    }
+
+
+                    /* ================================================= */
+                    /* XLSX Button                                      */
+                    /* ================================================= */
+
+                    .xlsx-button {
+                        display: inline-block;
+                        padding: 8px 16px;
+                        background: #714B67;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 4px;
+                        font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                        color: white;
+                        text-decoration: none;
+                    }
+
+
+                    /* ================================================= */
+                    /* Scrollable Table                                 */
+                    /* ================================================= */
+
+                    .table-wrapper {
+                        max-height: 70vh;
+                        max-width: 100%;
+                        overflow-x: auto;
+                        overflow-y: auto;
+                        border: 1px solid #ccc;
+                    }
+
+
+                    /* ================================================= */
+                    /* Report Table                                     */
+                    /* ================================================= */
+
+                    .report-table {
+                        border-collapse: collapse;
+                        min-width: 4000px;
+                        width: max-content;
+                        table-layout: fixed;
+                    }
+
+
+                    /* ================================================= */
+                    /* Table Header                                     */
+                    /* ================================================= */
+
+                    .report-table th {
+                        position: sticky;
+                        top: 0;
+                        z-index: 10;
+
+                        background: #d3d3d3;
+
+                        border: 1px solid #000;
+
+                        padding: 7px 10px;
+
+                        text-align: center;
+
+                        white-space: nowrap;
+
+                        font-size: 13px;
+                        font-weight: bold;
+
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+
+                    /* ================================================= */
+                    /* Table Body                                       */
+                    /* ================================================= */
+
+                    .report-table td {
+                        border: 1px solid #000;
+
+                        padding: 6px 10px;
+
+                        white-space: nowrap;
+
+                        font-size: 13px;
+
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+
+                    /* ================================================= */
+                    /* Alignment                                         */
+                    /* ================================================= */
+
+                    .text-center {
+                        text-align: center;
+                    }
+
+                    .text-right {
+                        text-align: right;
+                    }
+
+                    .text-left {
+                        text-align: left;
+                    }
+
+
+                    /* ================================================= */
+                    /* Grand Total                                      */
+                    /* ================================================= */
+
+                    .grand-total {
+                        font-weight: bold;
+                        background: #eeeeee;
+                    }
+
+
+                    /* ================================================= */
+                    /* Column Widths                                    */
+                    /* ================================================= */
+
+                    .col-mi-no {
+                        width: 110px;
+                    }
+
+                    .col-mr-no {
+                        width: 110px;
+                    }
+
+                    .col-order-type {
+                        width: 130px;
+                    }
+
+                    .col-request-type {
+                        width: 150px;
+                    }
+
+                    .col-purchase-sequence-type {
+                        width: 180px;
+                    }
+
+                    .col-purchase-request-no {
+                        width: 170px;
+                    }
+
+                    .col-pr-date {
+                        width: 120px;
+                    }
+
+                    .col-required-date {
+                        width: 130px;
+                    }
+
+                    .col-rfq-no {
+                        width: 130px;
+                    }
+
+                    .col-rfq-date {
+                        width: 120px;
+                    }
+
+                    .col-psc-no {
+                        width: 120px;
+                    }
+
+                    .col-psc-date {
+                        width: 120px;
+                    }
+
+                    .col-quotation-no {
+                        width: 150px;
+                    }
+
+                    .col-order-no {
+                        width: 150px;
+                    }
+
+                    .col-reference-no {
+                        width: 140px;
+                    }
+
+                    .col-reference-date {
+                        width: 130px;
+                    }
+
+                    .col-packing-list {
+                        width: 220px;
+                    }
+
+                    .col-receipt-no {
+                        width: 220px;
+                    }
+
+                    .col-purchase-return-no {
+                        width: 220px;
+                    }
+
+                    .col-order-date {
+                        width: 120px;
+                    }
+
+                    .col-vendor-code {
+                        width: 130px;
+                    }
+
+                    .col-vendor-name {
+                        width: 220px;
+                    }
+
+                    .col-vendor-reference {
+                        width: 170px;
+                    }
+
+                    .col-vendor-address {
+                        width: 350px;
+                    }
+
+                    .col-trade-term {
+                        width: 130px;
+                    }
+
+                    .col-payment-term {
+                        width: 170px;
+                    }
+
+                    .col-invoicing-method {
+                        width: 150px;
+                    }
+
+                    .col-item-no {
+                        width: 80px;
+                    }
+
+                    .col-sku-code {
+                        width: 150px;
+                    }
+
+                    .col-product-name {
+                        width: 250px;
+                    }
+
+                    .col-main-category {
+                        width: 180px;
+                    }
+
+                    .col-group-category {
+                        width: 180px;
+                    }
+
+                    .col-sub-category {
+                        width: 180px;
+                    }
+
+                    .col-grade {
+                        width: 150px;
+                    }
+
+                    .col-specification {
+                        width: 300px;
+                    }
+
+                    .col-color {
+                        width: 130px;
+                    }
+
+                    .col-brand {
+                        width: 150px;
+                    }
+
+                    .col-co {
+                        width: 100px;
+                    }
+
+                    .col-standard {
+                        width: 170px;
+                    }
+
+                    .col-po-qty {
+                        width: 120px;
+                    }
+
+                    .col-uom {
+                        width: 100px;
+                    }
+
+                    .col-tax-type {
+                        width: 110px;
+                    }
+
+                    .col-currency {
+                        width: 110px;
+                    }
+
+                    .col-unit-price {
+                        width: 140px;
+                    }
+
+                    .col-subtotal-without-tax {
+                        width: 190px;
+                    }
+
+                    .col-tax-amount {
+                        width: 140px;
+                    }
+
+                    .col-subtotal-with-tax {
+                        width: 190px;
+                    }
+
+                    .col-shipment-date {
+                        width: 130px;
+                    }
+
+                    .col-packing-list-qty {
+                        width: 140px;
+                    }
+
+                    .col-received-qty {
+                        width: 140px;
+                    }
+
+                    .col-invoiced-qty {
+                        width: 140px;
+                    }
+
+                    .col-grn-remaining-qty {
+                        width: 170px;
+                    }
+
+                    .col-location {
+                        width: 250px;
+                    }
+
+                    .col-status {
+                        width: 120px;
+                    }
+
+                </style>
+
+            </head>
+
+
+            <body>
+
+                <div class="report-container">
+
+                    <!-- ================================================= -->
+                    <!-- Header                                           -->
+                    <!-- ================================================= -->
+
+                    <div class="report-header">
+
+                        <div class="report-title">
+                            Purchase Detail Report
+                        </div>
+
+                        <div>
+
+                            <a
+                                t-att-href="'/download/excel?id=%s&amp;model=%s&amp;report_name=%s' % (
+                                    wizard.id,
+                                    wizard._name,
+                                    'Purchase Detail Report'
+                                )"
+                                class="xlsx-button"
+                            >
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Report Filter Information                       -->
+                    <!-- ================================================= -->
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Scrollable Report Table                         -->
+                    <!-- ================================================= -->
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <!-- ========================================= -->
+                            <!-- Column Widths                            -->
+                            <!-- ========================================= -->
+
+                            <colgroup>
+
+                                <col class="col-mi-no"/>
+                                <col class="col-mr-no"/>
+                                <col class="col-order-type"/>
+                                <col class="col-request-type"/>
+                                <col class="col-purchase-sequence-type"/>
+                                <col class="col-purchase-request-no"/>
+                                <col class="col-pr-date"/>
+                                <col class="col-required-date"/>
+                                <col class="col-rfq-no"/>
+                                <col class="col-rfq-date"/>
+                                <col class="col-psc-no"/>
+                                <col class="col-psc-date"/>
+                                <col class="col-quotation-no"/>
+                                <col class="col-order-no"/>
+                                <col class="col-reference-no"/>
+                                <col class="col-reference-date"/>
+                                <col class="col-packing-list"/>
+                                <col class="col-receipt-no"/>
+                                <col class="col-purchase_reutn-no"/>
+                                <col class="col-order-date"/>
+                                <col class="col-vendor-code"/>
+                                <col class="col-vendor-name"/>
+                                <col class="col-vendor-reference"/>
+                                <col class="col-vendor-address"/>
+                                <col class="col-trade-term"/>
+                                <col class="col-payment-term"/>
+                                <col class="col-invoicing-method"/>
+                                <col class="col-item-no"/>
+                                <col class="col-sku-code"/>
+                                <col class="col-product-name"/>
+                                <col class="col-main-category"/>
+                                <col class="col-group-category"/>
+                                <col class="col-sub-category"/>
+                                <col class="col-grade"/>
+                                <col class="col-specification"/>
+                                <col class="col-color"/>
+                                <col class="col-brand"/>
+                                <col class="col-co"/>
+                                <col class="col-standard"/>
+                                <col class="col-po-qty"/>
+                                <col class="col-uom"/>
+                                <col class="col-tax-type"/>
+                                <col class="col-currency"/>
+                                <col class="col-unit-price"/>
+                                <col class="col-subtotal-without-tax"/>
+                                <col class="col-tax-amount"/>
+                                <col class="col-subtotal-with-tax"/>
+                                <col class="col-shipment-date"/>
+                                <col class="col-packing-list-qty"/>
+                                <col class="col-received-qty"/>
+                                <col class="col-invoiced-qty"/>
+                                <col class="col-grn-remaining-qty"/>
+                                <col class="col-location"/>
+                                <col class="col-status"/>
+
+                            </colgroup>
+
+
+                            <!-- ========================================= -->
+                            <!-- Table Header                              -->
+                            <!-- ========================================= -->
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>MI ID</th>
+                                    <th>MR ID</th>
+                                    <th>Order Type</th>
+                                    <th>Request Type</th>
+                                    <th>Purchase Sequence Type</th>
+                                    <th>PR No.</th>
+                                    <th>PR Date</th>
+                                    <th>Required Date</th>
+                                    <th>RFQ No.</th>
+                                    <th>RFQ Date</th>
+                                    <th>Comparison No.</th>
+                                    <th>Comparison Date</th>
+                                    <th>Quotation No.</th>
+                                    <th>Order No.</th>
+                                    <th>Reference No.</th>
+                                    <th>Reference Date</th>
+                                    <th>Packing List No.</th>
+                                    <th>GRN No.</th>
+                                    <th>Purchase Return No.</th>
+                                    <th>Order Date</th>
+                                    <th>Vendor Code</th>
+                                    <th>Vendor</th>
+                                    <th>Vendor Reference</th>
+                                    <th>Vendor Address</th>
+                                    <th>Trade Term</th>
+                                    <th>Payment Term</th>
+                                    <th>Invoicing Method</th>
+                                    <th>Item No.</th>
+                                    <th>SKU Code</th>
+                                    <th>Product Name</th>
+                                    <th>Main Category</th>
+                                    <th>Group Category</th>
+                                    <th>Sub Category</th>
+                                    <th>Grade</th>
+                                    <th>Specification</th>
+                                    <th>Color</th>
+                                    <th>Brand</th>
+                                    <th>CO</th>
+                                    <th>Standard</th>
+                                    <th>PO Qty</th>
+                                    <th>UOM</th>
+                                    <th>Tax Type</th>
+                                    <th>Currency</th>
+                                    <th>Unit Price (Without Tax)</th>
+                                    <th>Subtotal Without Tax</th>
+                                    <th>Tax Amount</th>
+                                    <th>Subtotal With Tax</th>
+                                    <th>Shipment Date</th>
+                                    <th>Packing List Qty</th>
+                                    <th>Received Qty</th>
+                                    <th>Invoiced Qty</th>
+                                    <th>GRN Remaining Qty</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <!-- ========================================= -->
+                            <!-- Table Body                                -->
+                            <!-- ========================================= -->
+
+                            <tbody>
+
+                                <t
+                                    t-foreach="report_lines"
+                                    t-as="line"
+                                >
+
+                                    <tr>
+
+                                        <td>
+                                            <t t-esc="line.get('mi_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('mr_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('order_type') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('request_type') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('purchase_sequence_type') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('purchase_request_no') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('pr_date') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('required_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('rfq_no') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('rfq_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('psc_no') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('psc_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('quotation_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('order_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('reference_no') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('reference_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('packing_list') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('receipt_no') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('purchase_return') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('order_date') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('vendor_code') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('vendor_name') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('vendor_reference') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('vendor_address') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('trade_term') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('payment_term') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('invoice_method') or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="line_index + 1"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('sku_code') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('product_name') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('main_category') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('group_category') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('sub_category') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('grade') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('specification') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('color') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('brand') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('co') or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('standard') or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('po_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('uom') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('tax_type') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('currency') or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('unit_price') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('subtotal_without_tax') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('tax_amount') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('subtotal_with_tax') or 0)"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('shipment_date') or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('packing_list_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('received_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('invoiced_qty') or 0)"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('grn_remaining_qty') or 0)"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line.get('location') or ''"/>
+                                        </td>
+
+                                        <td class="text-center">
+                                            <t t-esc="line.get('status') or ''"/>
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </body>
+
+        </html>
+
+    </template>
+
+</odoo>

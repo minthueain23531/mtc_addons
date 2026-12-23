@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_quality_print_control,quality.print.control,model_quality_print_control,base.group_user,1,1,1,1
+access_quality_checks_generate,quality.checks.generate,model_quality_checks_generate,base.group_user,1,1,1,1
+access_qc_check_items,qc.check.items,model_qc_check_items,base.group_user,1,1,1,1
+access_qc_issue_type,qc.issue.type,model_qc_issue_type,base.group_user,1,1,1,1
+access_print_product_category,print_product_category,model_print_product_category,base.group_user,1,1,1,1

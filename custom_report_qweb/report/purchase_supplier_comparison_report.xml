@@ -1,0 +1,187 @@
+<odoo>
+    <template id="report_purchase_supplier_comparison">
+        <t t-call="web.html_container">
+            <t t-call="custom_report_qweb.custom_external_layout_logo">
+                <t t-set="doc" t-value="docs[0]"/>
+                <div class="page">
+                    <div class="custom_title_header"
+                         style="width: 60%; margin: 0 auto 10px auto; text-align: center;">
+                        <div class="custom-title-header" style="margin-bottom: 8px;">
+                            <div style="margin: 0; font-size: 12; font-weight: bold; color: black;white-space: nowrap;">
+                                MOTTAMA TRADING COMPANY LIMITED
+                            </div>
+                            <div style="margin: 2px 0 8px; font-size: 12; font-weight: bold; color: black;">
+                                PURCHASE SUPPLIER COMPARISON
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-7"/>
+                        <div class="col-5">
+                            <table class="table table-sm"
+                                   style="width: 100%; font-size: 9; border: none;">
+                                <tbody style="border: none ;">
+                                    <tr style="border:none;font-size: 9;">
+                                        <td style="width: 40%; border: none !important;">
+                                            <b>Date</b>
+                                        </td>
+                                        <td style="width: 5%; border: none !important;">:</td>
+                                        <td style="width: 55%; border: none !important;">
+                                            <span t-field="doc.date"/>
+                                        </td>
+                                    </tr>
+<!--                                    <tr style="border:none;">-->
+<!--                                        <td style="width: 35%; border: none !important;">-->
+<!--                                            <b>Time</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="width: 5%; border: none !important;">:</td>-->
+<!--                                        <td style="width: 60%; border: none !important;">-->
+<!--                                            <span t-esc="doc.get_print_time()"/>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+                                    <tr style="border:none;font-size: 9;">
+                                        <td style="width: 35%; border: none !important;">
+                                            <b>Reference No.</b>
+                                        </td>
+                                        <td style="width: 5%; border: none !important;">:</td>
+                                        <td style="width: 60%; border: none !important;">
+                                            <span t-field="doc.name"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <table style="border-collapse: separate; border-spacing: 0; border:none; width:50%;">
+                        <tbody style="border:none;">
+                            <colgroup>
+                                <col style="width: 35%;border:none;"/>
+                                <col style="width: 65%;border:none;"/>
+                            </colgroup>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 2px; border:none;font-weight: bold;">Purchase Agreements</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc._get_pa() or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 2px; border:none;font-weight: bold;">Order Type</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.order_type.name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 2px;border:none; font-weight: bold;">Trade Term</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.trade_term_id.name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 2px; border:none;font-weight: bold;">Currency</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.currency_id.name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 2px;border:none; font-weight: bold;">Mill</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.supplier_mill_name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 4px; border:none;font-weight: bold;">Country Origin</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.country_origin.name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 4px; border:none;font-weight: bold;">Picked Purchase Agreement</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.picked_purchase_requisition_id.name or ''"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;font-size: 9;">
+                                <td style="padding: 4px; border:none;font-weight: bold;">Shipment Date</td>
+                                <td style="padding: 4px;border:none;">:
+                                    <span t-esc="doc.shipment or ''"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-condensed" style="
+                               width:100%;
+                               border: 1px solid #000;
+                               border-collapse: collapse;
+                               font-size:9;
+                               margin-bottom:12px;">
+                        <thead style="background: #000046;display: table-header-group;">
+                            <tr style="font-size: 9;">
+                                <th style="border: 1px solid #000; padding:6px; text-align: center; font-weight: bold; color: white;">
+                                    No
+                                </th>
+                                <th style="border: 1px solid #000; padding:6px; text-align: center; font-weight: bold; color: white;">
+                                    Agreement
+                                </th>
+                                <th style="border: 1px solid #000; padding:6px; text-align: center; font-weight: bold; color: white;">
+                                    Vendor
+                                </th>
+                                <th style="border: 1px solid #000; padding:6px; text-align: center; font-weight: bold; color: white;">
+                                    Purchase Requests
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.purchase_requisition_ids" t-as="line" t-as-index="i">
+                                <tr style="font-size: 9;page-break-inside: avoid;">
+                                    <td style="border: 1px solid black; text-align: center;">
+                                        <span
+                                                t-esc="(i or 0)+1"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding:6px; text-align: center;">
+                                        <t
+                                                t-esc="line.name or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding:6px; text-align: center;">
+                                        <t
+                                                t-esc="line.vendor_id.name or ''"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding:6px; text-align: center;">
+                                        <t
+                                                t-esc="line.purchase_request_ids.name "/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <div style="height:250px;"></div>
+                    <!-- Footer signoff lines -->
+                    <table style="width:100%; font-weight: bold;border:none;">
+                        <tbody style="border:none;">
+                            <tr style="border:none;font-size: 9;">
+                                <td style="width:33%; border:none;text-align:center; padding-top:20px;font-weight: bold">
+                                    <div>Requested by</div>
+                                    <div style="margin-top:8px;">Procurement Manager</div>
+                                </td>
+                                <td style="width:33%; border:none;text-align:center; padding-top:20px;font-weight: bold">
+                                    <div>Reviewed by</div>
+                                    <div style="margin-top:8px;">Executive Director</div>
+                                </td>
+                                <td style="width:33%; border:none;text-align:center; padding-top:20px;font-weight: bold">
+                                    <div>Approved by</div>
+                                    <div style="margin-top:8px;">CEO</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- Footer Section -->
+<!--                    <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+<!--                    <t t-set="footer_value_1"-->
+<!--                       t-value="doc.date.strftime('%d/%m/%Y') if doc.date else ''"/>-->
+<!--                    <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+<!--                    <t t-set="footer_value_2"-->
+<!--                       t-value="doc.shipment_date.strftime('%d/%m/%Y') if doc.shipment_date else ''"/>-->
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

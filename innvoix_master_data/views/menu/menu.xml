@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <menuitem id="menu_product_group" name="Product Group"-->
+<!--              action="action_product_group" sequence="1"-->
+<!--              parent="menu_master_data_product_root" />-->
+    <menuitem id="menu_product_color" name="Color"
+              action="action_product_color" sequence="2"
+              parent="menu_master_data_product_root" />
+    <menuitem id="menu_product_grade" name="Grade"
+              action="action_product_grade" sequence="3"
+              parent="menu_master_data_product_root" />
+<!--    <menuitem id="menu_product_size" name="Size"-->
+<!--              action="action_product_size" sequence="4"-->
+<!--              parent="menu_master_data_product_root" />-->
+<!--    <menuitem id="menu_product_thick" name="Thick"-->
+<!--              action="action_product_thick" sequence="5"-->
+<!--              parent="menu_master_data_product_root" />-->
+<!--    <menuitem id="menu_product_width" name="Width"-->
+<!--              action="action_product_width" sequence="6"-->
+<!--              parent="menu_master_data_product_root" />-->
+<!--    <menuitem id="menu_product_density" name="Density"-->
+<!--              action="action_product_density" sequence="7"-->
+<!--              parent="menu_master_data_product_root" />-->
+    <menuitem id="menu_product_coating" name="Coating"
+              action="action_product_coating" sequence="8"
+              parent="menu_master_data_product_root" />
+    <menuitem id="menu_product_brand" name="Brand"
+              action="action_product_brand" sequence="9"
+              parent="menu_master_data_product_root" />
+    <menuitem id="menu_product_model" name="Model"
+              action="action_product_model" sequence="10"
+              parent="menu_master_data_product_root" />
+<!--    <menuitem id="menu_product_class" name="Product Class"-->
+<!--              action="action_product_class" sequence="8"-->
+<!--              parent="menu_master_data_product_root" />-->
+</odoo>

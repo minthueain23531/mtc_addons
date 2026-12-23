@@ -1,0 +1,249 @@
+<odoo>
+    <template id="report_credit_note_without_tax">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="custom_report_qweb.custom_external_layout_non_logo">
+
+                    <div class="page">
+
+                        <table t-if="o.invoice_line_ids" class="table table-sm"
+                               style="width:100%;margin-bottom:0;margin-top:50px;font-size:9;border:1px solid black;border-bottom:none !important;border-collapse:collapse;table-layout:fixed;">
+                            <colgroup>
+                                <col style="width:28px;"/>
+                                <col style="width:75px;"/>
+                                <col style="width:182px;"/>
+                                <col style="width:65px;"/>
+                                <col style="width:45px;"/>
+                                <col style="width:94px;"/>
+                                <col style="width:62px;"/>
+                                <col style="width:116px;"/>
+                            </colgroup>
+
+                            <thead style="display:table-header-group;">
+                                <tr style="font-size:9;">
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">NO.</th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">SKU CODE</th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">DESCRIPTION
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">QTY</th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">UOM</th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;line-height:15px;">
+                                        UNIT PRICE
+                                        <br/>
+                                        <t t-esc="o.currency_id.name or ''"/>
+                                    </th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;">DISCOUNT</th>
+                                    <th style="border:1px solid black;text-align:center;font-weight:bold;line-height:15px;">
+                                        AMOUNT
+                                        <br/>
+                                        <t t-esc="o.currency_id.name or ''"/>
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody style="font-size:9;border:none;">
+
+                                <!-- Normal product lines -->
+                                <t t-foreach="enumerate(o.invoice_line_ids[:-1], start=1)" t-as="item">
+                                    <t t-set="idx" t-value="item[0]"/>
+                                    <t t-set="line" t-value="item[1]"/>
+                                    <t t-set="lot_details" t-value="line.get_lot_details_for_report()"/>
+
+                                    <tr style="font-size:9;page-break-inside:avoid;">
+                                        <td style="border:1px solid black;text-align:center;"
+                                            t-esc="idx"/>
+                                        <td style="border:1px solid black;padding:2px 4px;">
+                                            <span t-field="line.product_id.default_code"/>
+                                        </td>
+                                        <td style="border:1px solid black;padding:2px 5px;vertical-align:middle;">
+                                            <t t-set="lines" t-value="(line.name or '').split('\n')"/>
+                                            <t t-esc="line.product_id.name or ''"/>
+                                            <t t-if="line.product_id.type != 'service' and not line.hide_sale_qty_uom">
+                                                <t t-if="line.move_id.move_type == 'out_refund'">
+                                                    <br/>
+                                                    <t t-esc="'%.2f' % line.quantity"/>
+                                                    <t t-esc="line.product_uom_id.name or ''"/>
+                                                    <br/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-if="line.ground_qty and float((line.ground_qty or '0').split()[0]) != 0">
+                                                        <br/>
+                                                        <t t-esc="'%.2f' % float((line.ground_qty or '0').split()[0])"/>
+                                                        <t t-esc="line.product_id.sale_uom_id.name or ''"/>
+                                                        <br/>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            <t t-foreach="lines[1:]" t-as="description_line">
+                                                <t t-if="description_line.strip()">
+                                                    <br/>
+                                                    <t t-esc="description_line"/>
+                                                </t>
+                                            </t>
+                                            <t t-if="lot_details and (not line.ground_qty or float((line.ground_qty or '0').split()[0]) &lt;= 0)">
+                                                <br/>
+                                            </t>
+                                            <t t-if="lot_details">
+                                                <t t-foreach="lot_details" t-as="lot">
+                                                    <span>
+                                                        <t t-esc="lot['lot_name']"/>-
+                                                        <t t-esc="'%.3f' % lot['quantity']"/>
+                                                        <t t-esc="lot['uom']"/>-
+                                                        <t t-esc="'%.0fM' % lot['total_meter']"/>
+                                                        <br/>
+                                                    </span>
+                                                </t>
+                                            </t>
+                                        </td>
+                                        <td style="border:1px solid black;padding:2px 4px;text-align:right;"
+                                            t-esc="'%.5f' % line.quantity"/>
+                                        <td style="border:1px solid black;padding:2px 4px;text-align:center;">
+                                            <span t-field="line.product_uom_id.display_name"/>
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;"
+                                            t-esc="'{:,.2f}'.format(line.discount_amount())"/>
+                                        <td style="border:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <!-- Last product and totals: nested table -->
+                                <t t-set="idx" t-value="len(o.invoice_line_ids)"/>
+                                <t t-set="line" t-value="o.invoice_line_ids[-1]"/>
+                                <t t-set="lot_details" t-value="line.get_lot_details_for_report()"/>
+
+                                <tr style="page-break-inside:avoid !important;break-inside:avoid !important;border:none;">
+                                    <td colspan="8" style="width:100%;padding:0 !important;margin:0;border:none !important;vertical-align:top;">
+                                        <table style="width:100%;margin:0;padding:0;line-height:1.2;border:none;border-collapse:collapse;border-spacing:0;table-layout:fixed;">
+                                            <colgroup>
+                                                <col style="width:27.5px;"/>
+                                                <col style="width:75px;"/>
+                                                <col style="width:182px;"/>
+                                                <col style="width:65px;"/>
+                                                <col style="width:45px;"/>
+                                                <col style="width:94px;"/>
+                                                <col style="width:62px;"/>
+                                                <col style="width:116px;"/>
+                                            </colgroup>
+
+                                            <tbody>
+                                                <!-- Last product line -->
+                                                <tr style="font-size:9;page-break-inside:avoid;vertical-align:middle;line-height:30px;">
+                                                    <td style="border-right:1px solid black;border-bottom:1px solid black;text-align:center;padding:2px 4px;"
+                                                        t-esc="idx"/>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;padding:2px 4px;">
+                                                        <span t-field="line.product_id.default_code"/>
+                                                    </td>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;padding:2px 4px;vertical-align:middle;">
+                                                        <t t-esc="line.product_id.name or ''"/>
+                                                        <t t-if="line.ground_qty and line.product_id.type != 'service' and not line.hide_sale_qty_uom">
+                                                            <br/>
+                                                            <t t-esc="'%.2f' % float((line.ground_qty or '0').split()[0])"/>
+                                                            <t t-esc="line.product_id.sale_uom_id.name or ''"/>
+                                                        </t>
+                                                        <t t-if="lot_details">
+                                                            <br/>
+                                                            <t t-foreach="lot_details" t-as="lot">
+                                                                <t t-esc="lot['lot_name']"/>-
+                                                                <t t-esc="'{:.3f}{}'.format(lot['quantity'], lot['uom'])"/>
+                                                                -
+                                                                <t t-esc="'{:.0f}M'.format(lot['total_meter'])"/>
+                                                                <br/>
+                                                            </t>
+                                                        </t>
+                                                    </td>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;text-align:right;padding:2px 4px;"
+                                                        t-esc="'%.5f' % line.quantity"/>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;text-align:center;padding:2px 4px;">
+                                                        <span t-field="line.product_uom_id.display_name"/>
+                                                    </td>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;">
+                                                        <span t-field="line.price_unit"/>
+                                                    </td>
+                                                    <td style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;"
+                                                        t-esc="'{:,.2f}'.format(line.discount_amount())"/>
+                                                    <td style="border-left:1px solid black;border-bottom:1px solid black;text-align:right;padding:2px 3px;white-space:nowrap;">
+                                                        <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                                    </td>
+                                                </tr>
+
+                                                <!-- Net Total -->
+<!--                                                <tr style="font-size:9;page-break-inside:avoid;line-height:30px;">-->
+<!--                                                    <td colspan="5"-->
+<!--                                                        style="border-left:1px solid black;border-right:1px solid black;border-top:1px solid black;border-bottom:none;"></td>-->
+<!--                                                    <td colspan="2"-->
+<!--                                                        style="text-align:right;vertical-align:middle;padding:2px 4px;border:1px solid black;border-top:none;font-weight:bold;">-->
+<!--                                                        Net Total-->
+<!--                                                    </td>-->
+<!--                                                    <td style="text-align:right;border:1px solid black;border-top:none;">-->
+<!--                                                        <span t-esc="'{:,.2f}'.format(o.amount_untaxed)"/>-->
+<!--                                                        <t t-esc="'\u00A0'"/>-->
+<!--                                                    </td>-->
+<!--                                                </tr>-->
+
+<!--                                                &lt;!&ndash; Commercial Tax &ndash;&gt;-->
+<!--                                                <tr style="font-size:9;page-break-inside:avoid;line-height:30px;">-->
+<!--                                                    <td colspan="5"-->
+<!--                                                        style="border-left:1px solid black;border-right:1px solid black;border-top:none;border-bottom:none;"></td>-->
+<!--                                                    <td colspan="2"-->
+<!--                                                        style="text-align:right;vertical-align:middle;padding:2px 4px;border:1px solid black;border-top:none;font-weight:bold;">-->
+<!--                                                        Commercial Tax-->
+<!--                                                    </td>-->
+<!--                                                    <td style="text-align:right;border:1px solid black;border-top:none;">-->
+<!--                                                        <span t-esc="'{:,.2f}'.format(o.amount_tax)"/>-->
+<!--                                                        <t t-esc="'\u00A0'"/>-->
+<!--                                                    </td>-->
+<!--                                                </tr>-->
+
+                                                <!-- Grand Total -->
+                                                <tr style="font-size:9;page-break-inside:avoid;line-height:30px;">
+                                                    <td colspan="5"
+                                                        style="border-left:1px solid black;border-right:1px solid black;border-top:none;border-bottom:1px solid black !important;"></td>
+                                                    <td colspan="2"
+                                                        style="text-align:right;vertical-align:middle;padding:2px 4px;border:1px solid black;border-top:none;font-weight:bold;border-bottom:1px solid black !important;">
+                                                        Grand Total
+                                                    </td>
+                                                    <td style="text-align:right;border:1px solid black;border-top:none;font-weight:bold;border-bottom:1px solid black !important;padding:2px 3px;white-space:nowrap;">
+                                                        <span t-esc="'{:,.2f}'.format(o.amount_total)"/>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="border-collapse: collapse; border-spacing: 0;border:1px solid black; width:100%;page-break-inside: avoid;margin-top:20px;">
+                            <tbody>
+                                <tr>
+                                    <td style="width:15%; font-weight:bold; font-size:12;
+                       border:none; padding-left:7px; vertical-align:top;">
+                                        REMARK
+                                    </td>
+
+                                    <!-- 3-line fixed container -->
+                                    <td style="width:85%;border:none; height:54px;
+                       overflow:hidden; vertical-align:top;">
+                                        <div style="line-height:18px;">
+                                            <span t-esc="o.narration or ''"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <p style="font-weight: bold;font-size: 12">Notes. No complaint will be considered unless
+                            notified within 10 days of this sales invoice date.
+                        </p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

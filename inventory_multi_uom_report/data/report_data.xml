@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    #########################################################################
+    <record id="action_multi_uom_report_pdf" model="ir.actions.report">
+        <field name="name">Inventory Multi UOM PDF</field>
+        <field name="model">report.inventory.multi.uom.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">inventory_multi_uom_report.report_stock_card_report_pdf</field>
+        <field name="report_file">inventory_multi_uom_report.report_stock_card_report_pdf</field>
+        <field
+            name="print_report_name"
+        >'Multi Uom Report - [%s]' % (object.location_id.complete_name)</field>
+        <field name="paperformat_id" ref="inventory_multi_uom_report.paperformat_stock_card" />
+    </record>
+
+    <record id="action_multi_uom_report_xlsx" model="ir.actions.report">
+        <field name="name">Inventory Multi UOM XLSX</field>
+        <field name="model">report.inventory.multi.uom.report</field>
+        <field name="report_type">xlsx</field>
+        <field
+            name="report_name"
+        >inventory_multi_uom_report.report_multi_uom_report_xlsx</field>
+        <field name="report_file">Inventory Multi UOM Report</field>
+    </record>
+
+</odoo>

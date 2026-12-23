@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_innovix_branch_sale_inherited" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.branch</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_invoice_id']" position="before">
+                <field name="branch_id" readonly="state == 'sale'" required="True"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

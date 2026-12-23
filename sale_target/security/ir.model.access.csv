@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_target_generate,sale.target.generate,model_sale_target_generate,,1,1,1,0
+access_sales_target,sales.target,model_sales_target,,1,1,1,0
+access_sales_amount_target_line,sales.amount.target.product.line,model_sales_amount_target_product_line,base.group_user,1,1,1,1
+access_sale_target_report,Sales Target Report Access,model_sale_target_report,base.group_user,1,1,1,0
+access_sale_target_data_fetch,Sales Target Data Fetch,model_sale_target_data_fetch,base.group_user,1,1,1,0

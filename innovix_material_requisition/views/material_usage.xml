@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="material_usage_from_inherit_mr" model="ir.ui.view">
+        <field name="name">material.usage.form.inherit.mr</field>
+        <field name="model">material.usage</field>
+        <field name="inherit_id" ref="innovix_material_usage.material_usage_from"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_id']" position="before">
+                <field name="mr_id" context="{'default_request_type': 'material_usage'}" readonly="state != 'draft'" required="True"/>
+                <field name="request_type_id" readonly="1"/>
+                <field name="order_type" readonly="1"/>
+                <field name="department_id" readonly="1"/>
+                <field name="request_person_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='material_lines']/list/field[@name='product_id']" position="after">
+                <field name="mr_line_id" column_invisible="1" domain="[('request_id', '=', parent.mr_id), ('product_id', '=', product_id)]" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_order_form_inherit">
+        <field name="name">view_purchase_order_form_inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Remark">
+                    <field name="mr_line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                           readonly="True">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="product_uom"/>
+                            <field name="product_uom_qty"/>
+                            <field name="remark"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

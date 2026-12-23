@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_stock_revaluation_stock_manager,purchase.stock.revaluation stock manager,model_purchase_stock_revaluation,stock.group_stock_manager,1,1,1,1
+access_purchase_stock_revaluation_line_stock_manager,purchase.stock.revaluation.line stock manager,model_purchase_stock_revaluation_line,stock.group_stock_manager,1,1,1,1
+access_purchase_stock_revaluation_account_user,purchase.stock.revaluation account user,model_purchase_stock_revaluation,account.group_account_user,1,1,1,0
+access_purchase_stock_revaluation_line_account_user,purchase.stock.revaluation.line account user,model_purchase_stock_revaluation_line,account.group_account_user,1,1,1,0

@@ -1,0 +1,9 @@
+
+.table-responsive {
+	height: 350px;
+}
+.oe_transport_distance {
+	min-width: 200px; 
+	max-width: 92px; 
+	width: 600px;
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_requisition_form_inherit_landed_cost">
+        <field name="name">purchase.requisition.inherit.landed.cost</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='products']" position="after">
+                <page string="Landed Cost">
+                    <field name="landed_cost_line" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                           readonly="state == 'cancel'">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="name"/>
+                            <field name="account_id"/>
+                            <field name="pa_id" column_invisible="1"/>
+                            <field name="pa_line_id" string="Item Code"/>
+                            <field name="split_method"/>
+                            <field name="price_unit"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <button colspan="2" name="compute_landed_cost" string="Compute" type="object"
+                                class="float-end btn-secondary"/>
+                        <field name="total_landed_cost" readlonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/list/field[@name='price_unit']" position="after">
+                <field name="subtotal" optional="hide" readonly="parent.picked == True"/>
+                <field name="remark" optional="show" readonly="parent.picked == True"/>
+                <field name="amount_landed_cost" optional="hide" readonly="1"/>
+                <field name="amount_subtotal_with_landed_cost" optional="hide" readonly="1" force_save="1"/>
+            </xpath>
+             <xpath expr="//field[@name='line_ids']/list/field[@name='product_description_variants']" position="attributes">
+                <attribute name="readonly">parent.picked == True</attribute>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='line_ids']" position="attributes">
+                <attribute name="readonly">state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='line_ids']" position="after">
+                <group class="oe_subtotal_footer">
+                    <field name="total_landed_cost" invisible="1"/>
+                    <field name="subtotal_total_unit_price" invisible="1"/>
+                    <field name="subtotal_with_landed_cost" invisible="1"/>
+                    <field name="total_tax" readlonly="1"/>
+                    <field name="untaxed_total" readlonly="1"/>
+                    <field name="amount_total" readlonly="1"/>
+                </group>
+            </xpath>
+<!--            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id']" position="after">-->
+<!--                <field name="sec_uom"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+</odoo>

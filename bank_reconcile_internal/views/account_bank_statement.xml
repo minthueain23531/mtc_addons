@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bank_statement_line_quick_create_form_bank_rec_widget_inherit" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.inherit.bank.reconcile.internal</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_accountant.view_bank_statement_line_quick_create_form_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_ref']" position="before">
+                <group>
+                    <field name="exchange_rate"
+                        readonly="is_reconciled and amount != 0"
+                        placeholder="Exchange Rate"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

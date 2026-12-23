@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_packing_lists,packing_lists,model_packing_lists,base.group_user,1,1,1,1
+access_packing_lists_line,packing_lists_line,model_packing_lists_line,base.group_user,1,1,1,1
+access_packing_lists_lot,packing_lists_lot,model_packing_lists_lot,base.group_user,1,1,1,1
+access_packing_list_backorder_confirmation,packing.list.backorder.confirmation,model_packing_list_backorder_confirmation,base.group_user,1,1,1,1

@@ -1,0 +1,269 @@
+<odoo>
+    <template id="report_purchase_report_template">
+        <t t-call="web.html_container">
+            <t t-call="custom_report_qweb.custom_external_layout_logo_purchase_request">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <t t-set="company" t-value="user.company_id"/>
+
+<!--                        <div class="row" style="font-size:9;">-->
+<!--                            &lt;!&ndash; empty space before Unit column &ndash;&gt;-->
+<!--                            <div style="width:64%;"></div>-->
+
+<!--                            &lt;!&ndash; from Unit start to Remark end &ndash;&gt;-->
+<!--                            <div style="width:36%;">-->
+<!--                                <div>-->
+<!--                                    <span style="display:inline-block;width:35% ">-->
+<!--                                        <strong>Date</strong>-->
+<!--                                    </span>-->
+<!--                                    <span style="width:5%">:</span>-->
+<!--                                    <span style="padding: 5px;" t-esc="docs.date"-->
+<!--                                          t-options='{"widget":"datetime","format":"dd/MM/yyyy"}'/>-->
+<!--                                </div>-->
+
+<!--                                <div>-->
+<!--                                    <span style="display:inline-block;width:35% ">-->
+<!--                                        <strong>Reference No.</strong>-->
+<!--                                    </span>-->
+<!--                                    <span style="width:5%">:</span>-->
+<!--                                    <span style="padding: 5px;" t-esc="docs.name"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="row">-->
+<!--                            <div class="col-3" style="font-size: 9;">-->
+<!--                                <div style="font-size: 9;">-->
+<!--                                    <strong>Schedule Date</strong>-->
+<!--                                </div>-->
+<!--                                <div style="font-size: 9;">-->
+<!--                                    <strong>Order Type</strong>-->
+<!--                                </div>-->
+<!--                                <div style="font-size: 9;">-->
+<!--                                    <strong>MR ID</strong>-->
+<!--                                </div>-->
+
+<!--                            </div>-->
+<!--                            <div class="col-6" style="font-size: 9;">-->
+<!--                                <div>-->
+<!--                                    <span style="font-size: 9;padding-right : 10px">:</span>-->
+<!--                                    <span t-esc="docs.schedule_date"-->
+<!--                                          t-options='{"widget": "datetime", "format": "dd/MM/yyyy"}'-->
+<!--                                          style="font-size: 9;"/>-->
+<!--                                </div>-->
+<!--                                <div>-->
+<!--                                    <span style="font-size: 9;padding-right : 10px">:</span>-->
+<!--                                    <span t-esc="docs.order_type.name"-->
+<!--                                          style="font-size: 9;"/>-->
+<!--                                </div>-->
+<!--                                <div>-->
+<!--                                    <span style="font-size: 9;padding-right : 10px">:</span>-->
+<!--                                    <span t-esc="docs.get_mr_ids() "-->
+<!--                                          style="font-size: 9;"/>-->
+<!--                                </div>-->
+
+<!--                            </div>-->
+<!--                        </div>-->
+
+                        <table class="table table-sm"
+                               style="border: 1px solid #000; border-collapse: collapse; width: 100%; table-layout: fixed;">
+                            <colgroup>
+                                <col style="width: 5%;"/>
+                                <col style="width: 8%;"/>
+                                <col style="width: 20%;"/>
+                                <col style="width: 8%;"/>
+                                <col style="width: 12%;"/>
+                                <col style="width: 9%;"/>
+                                <col style="width: 8%;"/>
+                                <col style="width: 9%;"/>
+                                <col style="width: 8%;"/>
+                                <col style="width: 7%;"/>
+                                <col style="width: 6%;"/>
+                            </colgroup>
+                            <thead style="font-size:10;display: table-header-group;">
+                                <tr style="font-size: 10;">
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;">
+                                        <strong>No.</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;">
+                                        <strong>SKU Code</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;">
+                                        <strong>Description</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>MR ID</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Destination Location</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Doc QTY</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Doc UOM</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Base QTY</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Base UOM</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>QTY (Nos/Sheet)</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; padding: 5px;text-align: center;font-weight: bold;"
+                                        class="text-right">
+                                        <strong>Remark</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size:10;">
+                                <t t-set="total_ground_qty" t-value="0"/>
+                                <t t-foreach="docs.request_line_ids[:-1]" t-as="line">
+                                    <t t-set="total_ground_qty"
+                                       t-value="total_ground_qty + float((line.ground_qty or '0').split()[0])"/>
+                                    <tr style="font-size: 10;">
+                                        <td style="border: 1px solid #000; padding: 5px; text-align:center">
+                                            <span t-esc="line_index + 1"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 5px; text-align:left">
+                                            <t t-esc="line.product_id.default_code"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 5px; text-align:left">
+                                            <t t-esc="line.product_id.name"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                            <t t-esc="line.mr_id.name"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                            <t t-esc="line.location_dest_id.location_id.name"/>/
+                                            <t t-esc="line.location_dest_id.name"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                            <t t-esc="('%.5f' % line.qty) "/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                            <t t-esc="line.unit.display_name"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                            <t t-esc="('%.5f' % line.base_qty) "/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                            <t t-esc="line.base_uom_name"/>
+                                        </td>
+                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                            <t t-esc="'%.5f' % float((line.ground_qty or '0').split()[0])"/>
+                                        </td>
+                                        <td style="border: 1px solid #000; padding: 5px; text-align:center">
+                                            <t t-esc="line.remark"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="docs.request_line_ids">
+                                    <tr style="page-break-inside:avoid !important; break-inside:avoid !important; border:none;">
+                                        <td colspan="11" style="width:100%; padding:0; margin:0; border:none;">
+                                            <table style="width:100%; margin:0; padding:0; border:none; border-collapse:collapse; border-spacing:0; table-layout:fixed;">
+                                                <colgroup>
+                                                    <col style="width: 5%;"/>
+                                                    <col style="width: 8%;"/>
+                                                    <col style="width: 20%;"/>
+                                                    <col style="width: 8%;"/>
+                                                    <col style="width: 12%;"/>
+                                                    <col style="width: 9%;"/>
+                                                    <col style="width: 8%;"/>
+                                                    <col style="width: 9%;"/>
+                                                    <col style="width: 8%;"/>
+                                                    <col style="width: 7%;"/>
+                                                    <col style="width: 6%;"/>
+                                                </colgroup>
+                                                <tbody>
+                                                    <t t-set="line" t-value="docs.request_line_ids[-1]"/>
+                                                    <t t-set="total_ground_qty"
+                                                       t-value="total_ground_qty + float((line.ground_qty or '0').split()[0])"/>
+                                                    <tr style="font-size: 10;">
+                                                        <td style="border: 1px solid #000; padding: 5px; text-align:center">
+                                                            <span t-esc="len(docs.request_line_ids)"/>
+                                                        </td>
+                                                        <td style="border: 1px solid #000; padding: 5px; text-align:left">
+                                                            <t t-esc="line.product_id.default_code"/>
+                                                        </td>
+                                                        <td style="border: 1px solid #000; padding: 5px; text-align:left">
+                                                            <t t-esc="line.product_id.name"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                                            <t t-esc="line.mr_id.name"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                                            <t t-esc="line.location_dest_id.location_id.name"/>/
+                                                            <t t-esc="line.location_dest_id.name"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-esc="('%.5f' % line.qty) "/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                                            <t t-esc="line.unit.display_name"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-esc="('%.5f' % line.base_qty) "/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:center">
+                                                            <t t-esc="line.base_uom_name"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-esc="'%.5f' % float((line.ground_qty or '0').split()[0])"/>
+                                                        </td>
+                                                        <td style="border: 1px solid #000; padding: 5px; text-align:center">
+                                                            <t t-esc="line.remark"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="5" style="border:1px solid #000; line-height:35px;padding:5px; text-align:center">
+                                                            <t>Total QTY</t>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-set="total_qty" t-value="sum(docs.request_line_ids.mapped('qty'))"/>
+                                                            <t t-esc="('%.5f' % total_qty) "/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right"></td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-set="total_base_qty" t-value="sum(docs.request_line_ids.mapped('base_qty'))"/>
+                                                            <t t-esc="('%.5f' % total_base_qty) "/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right"></td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right">
+                                                            <t t-esc="'%.5f' % total_ground_qty"/>
+                                                        </td>
+                                                        <td style="border:1px solid #000; padding:5px; text-align:right"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%;">
+                            <tbody>
+                                <tr style="font-size:10;">
+                                    <td style="font-weight:bold;padding:4px;">Remark :</td>
+                                </tr>
+                                <tr style="font-size:10;">
+                                    <td style="padding:4px;" t-esc="docs.remark or ''"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

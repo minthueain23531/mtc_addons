@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">view_order_form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_sale_orders" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                        invisible="sale_order_count == 0 or state not in ['sent','draft','cancel']">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="sale_order_count"/></span>
+                        <span class="o_stat_text">Sale Orders</span>
+                    </div>
+                </button>
+            </div>
+            <header position="inside">
+                <button name="action_quotation_approve" string="Approve" type="object" class="btn btn-primary"
+                        invisible="state not in ['sent','draft'] or is_fully_ordered==True or is_quotation_approve"/>
+                <button name="action_create_sale_order" string="Create Sale Order" type="object" class="btn btn-primary"
+                        confirm="Do you want to create Sale Order ?"
+                        invisible="state not in ['sent','draft'] or is_fully_ordered==True or not is_quotation_approve"/>
+                <button name="action_approve_sale_order" string="Confirm" type="object" class="btn btn-primary"
+                        confirm="Do you want to approve Sale Order ?"
+                        invisible="state != 'sale' or not is_create_sale_order or is_confirm"/>
+            </header>
+            <xpath expr="//button[@name='action_confirm'][last()]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <field name="state" position="attributes">
+                <attribute name="statusbar_visible">draft,sent</attribute>
+            </field>
+            <field name="partner_id" position="after">
+                <field name="is_fully_ordered" invisible="1"/>
+                <field name="is_quotation_approve" invisible="1" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_list_sale_inherited" model="ir.ui.view">
+        <field name="name">sale.order.list.inherit.sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="order_state" decoration-success="order_state == 'order'" decoration-info="order_state == 'quotation'"
+                widget="badge" invisible="state == 'order'" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="parent_sale_order_id" string="Quotation" optional="show" width="120"/>
+            </xpath>
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="picking_ids" string="Delivery Order" optional="show" widget="many2many_tags" width="120"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale.action_quotations_with_onboarding" model="ir.actions.act_window">
+        <field name="domain">[('state','in',['draft','sent','cancel']),('parent_sale_order_id','=',False)]</field>
+    </record>
+    <record id="sale.action_orders" model="ir.actions.act_window">
+        <field name="domain">[('state','in',['sale','cancel']),('parent_sale_order_id','!=',False)]</field>
+    </record>
+</odoo>

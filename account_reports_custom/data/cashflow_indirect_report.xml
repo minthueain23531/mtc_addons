@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cash_flow_indirect_report" model="account.report">
+            <field name="name">Cash Flow Statement Indirect Report (No Need to update)</field>
+            <field name="filter_unfold_all" eval="True"/>
+            <field name="filter_date_range" eval="True"/>
+            <field name="filter_journals" eval="True"/>
+            <field name="filter_period_comparison" eval="False"/>
+            <field name="filter_multi_company">selector</field>
+            <field name="custom_handler_model_id" ref="model_account_cash_flow_indirect_report_handler"/>
+            <field name="column_ids">
+                <record id="cash_flow_indirect_report_column" model="account.report.column">
+                    <field name="name">Balance</field>
+                    <field name="expression_label">balance</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+            </field>
+        </record>
+
+
+
+        <record id="cash_flow_indirect_format" model="account.report">
+            <field name="name">Cash Flow Statement Indirect Format</field>
+            <field name="filter_journals" eval="True"/>
+            <field name="filter_analytic" eval="True"/>
+            <field name="filter_growth_comparison" eval="False"/>
+            <field name="filter_multi_company">selector</field>
+            <field name="filter_unfold_all" eval="True"/>
+            <field name="filter_hierarchy">by_default</field>
+            <field name="default_opening_date_filter">this_month</field>
+            <field name="search_bar" eval="True"/>
+            <field name="column_ids">
+                <record id="cash_flow_indirect_format_column" model="account.report.column">
+                    <field name="name">Balance</field>
+                    <field name="expression_label">balance</field>
+                    <field name="figure_type">monetary</field>
+                </record>
+            </field>
+            <field name="line_ids">
+                <record id="cash_flow_indirect_format_line0" model="account.report.line">
+                    <field name="name">(A) Cash flows from operating activities</field>
+                    <field name="code">OA</field>
+                    <field name="hierarchy_level">1</field>
+                    <field name="expression_ids"></field>
+                </record>
+                <record id="cash_flow_indirect_format_line2" model="account.report.line">
+                    <field name="name">Net profit before taxation</field>
+                    <field name="code">NPBT</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line2_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">NPLBTR.balance</field>
+                            <field name="subformula">cross_report</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line3" model="account.report.line">
+                    <field name="name">Adjustment For:</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids"></field>
+                </record>
+                <record id="cash_flow_indirect_format_line4" model="account.report.line">
+                    <field name="name">(+) Depreciation</field>
+                    <field name="code">DEP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line4_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['expense_administration']),('account_id.code','in',[8290000,8290001,8290002,8290003,8290004,8290005,8290006,8290007,8290008,8290009,8290010,8290020,8290021])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line5" model="account.report.line">
+                    <field name="name">(+)Amortisation of Intangible assets</field>
+                    <field name="code">AOIA</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line5_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['expense_administration']),('account_id.code','in',[8290012,8290013,8290014,8290015,8290016,8290017,8290018,8290019,8290022,8290023,8290024,8290025,])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line6" model="account.report.line">
+                    <field name="name">Operating profit before working capital changes</field>
+                    <field name="code">OPWCC</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line6_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">NPBT.balance + DEP.balance</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line7" model="account.report.line">
+                    <field name="name">(-) Increase /(+)Decrease in trade and other receivables</field>
+                    <field name="code">T&amp;OR</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line7_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_receivable']),('account_id.code','in',[2211010,2211020,2211030,2211040,2211050,2211060,2211070,2211080,2211090,2211100,2211110,2211120,2211130,])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line8" model="account.report.line">
+                    <field name="name">(-)Increase)/(+)decrease in advances</field>
+                    <field name="code">PPAD</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line8_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_current']),('account_id.code','in',[2250000,2252010,2252020,2252030,2252040,2252050,2252060,2252070,2252080,2252090,2253000,2254000,2254100,2254200,2254300,2255000])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line9" model="account.report.line">
+                    <field name="name">(-)Increase)/(+)decrease in prepayment</field>
+                    <field name="code">IDPP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line9_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_prepayments']),('account_id.code','in',[2260000,2261000,2261010,2261020,2261030,2261040,2262000,2262001,2262002,2262003,2262004,2262005,2262006,2262008,2262009,2262010,2262011,2262012,2250000])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line10" model="account.report.line">
+                    <field name="name">(+)Increase/(-)decrease in accounts payable</field>
+                    <field name="code">IDAP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line10_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['liability_payable']),('account_id.code','in',[4214010 ,4214020 ,4214030 ,4214040 ,4214050 ,4214060, 4214070 ,4214080 ,4214090 ,4214100, 4214110 ,4214120 ,4214130 ,4214140 ,4214150 ,4214160 ,4214170])]</field>
+                            <field name="subformula">-sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line11" model="account.report.line">
+                    <field name="name">Increase/(-)decrease in accrued expenses</field>
+                    <field name="code">IDAE</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line11_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['liability_current']),('account_id.code','in',[4240000])]</field>
+                            <field name="subformula">-sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line12" model="account.report.line">
+                    <field name="name">Cash generated (used) from operations</field>
+                    <field name="code">CGFO</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line12_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">OPWCC.balance +T&amp;OR.balance + PPAD.balance +IDPP.balance+IDAP.balance +IDAE.balance</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line13" model="account.report.line">
+                    <field name="name">Income taxes paid</field>
+                    <field name="code">ITP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line13_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['expense_other_operating']),('account_id.code','in',[8300210])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line14" model="account.report.line">
+                    <field name="name">Net cash from operating activities</field>
+                    <field name="code">NCOP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line0"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line14_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">CGFO.balance +ITP.balance</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line15" model="account.report.line">
+                    <field name="name">(B) Cash flows from investing activities</field>
+                    <field name="code">IA</field>
+                    <field name="hierarchy_level">1</field>
+                    <field name="expression_ids"></field>
+                </record>
+                <record id="cash_flow_indirect_format_line16" model="account.report.line">
+                    <field name="name">Disposal of PPE</field>
+                    <field name="code">DPPE</field>
+                    <field name="hierarchy_level">2</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line16_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['expense_other_operating']),('account_id.code','in',[8300140])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line17" model="account.report.line">
+                    <field name="name">Purchase of property, plant and equipment</field>
+                    <field name="code">PPPE</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line17_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_tangible']),('account_id.code','in',[1102000, 1103000 ,1104000, 1105000, 1106000 , 1107000, 1108000, 1109000, 1110000])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line18" model="account.report.line">
+                    <field name="name">Leasehold improvement</field>
+                    <field name="code">LIM</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line18_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_tangible']),('account_id.code','in',[1209000])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line19" model="account.report.line">
+                    <field name="name">Purchase of intangible asset</field>
+                    <field name="code">PIA</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line19_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_intangible']),('account_id.code','in',[1200000, 1201000 ,1202000,1203000,1204000,1205000 ,1206000 ,1207000, 1208000 , 1209000])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line20" model="account.report.line">
+                    <field name="name">Investment in Fixed Deposit</field>
+                    <field name="code">IFD</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line20_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['asset_current']),('account_id.code','in',[1320080,1320090])]</field>
+                            <field name="subformula">sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line21" model="account.report.line">
+                    <field name="name">Net cash provided (used) in investing activities</field>
+                    <field name="code">NCPIN</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line14"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line21_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">DPPE.balance+PPPE.balance +LIM.balance+PIA.balance + IFD.balance</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line22" model="account.report.line">
+                    <field name="name">(C) Cash flows from financing activities</field>
+                    <field name="hierarchy_level">1</field>
+                    <field name="expression_ids"></field>
+                </record>
+                <record id="cash_flow_indirect_format_line23" model="account.report.line">
+                    <field name="name">Proceeds from issuance of share capital</field>
+                    <field name="code">PFISC</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line22"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line23_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['equity']),('account_id.code','in',[3110000,3120000,3120010,3120020,3120030])]</field>
+                            <field name="subformula">-sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line24" model="account.report.line">
+                    <field name="name">Dividends paid</field>
+                    <field name="code">DP</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line22"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line24_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">domain</field>
+                            <field name="formula">[('account_id.account_type','in', ['income_other']),('account_id.code','in',[5520000])]</field>
+                            <field name="subformula">-sum</field>
+                        </record>
+                    </field>
+                </record>
+                <record id="cash_flow_indirect_format_line25" model="account.report.line">
+                    <field name="name">Net cash provided (used) in financing activities</field>
+                    <field name="hierarchy_level">3</field>
+                    <field name="parent_id" ref="account_reports_custom.cash_flow_indirect_format_line22"/>
+                    <field name="expression_ids">
+                        <record id="cash_flow_indirect_format_line25_balance" model="account.report.expression">
+                            <field name="label">balance</field>
+                            <field name="engine">aggregation</field>
+                            <field name="formula">PFISC.balance+DP.balance</field>
+                        </record>
+                    </field>
+                </record>
+
+
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

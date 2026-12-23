@@ -1,0 +1,39 @@
+<odoo>
+    <data>
+        <record id="view_hr_expense_sheet_form_inherit_payment_Request" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.form.view.inherit.payment.request</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="payment_request_id" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='employee_id']" position="after">
+                    <field name="is_payment_request" invisible="True"/>
+                </xpath>
+                <xpath expr="//field[@name='employee_id']" position="attributes">
+                    <attribute name="readonly">is_payment_request or state != 'draft'</attribute>
+                </xpath>
+                <xpath expr="//field[@name='department_id']" position="attributes">
+                    <attribute name="invisible">0</attribute>
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_hr_expense_list_inherit_payment_request" model="ir.ui.view">
+            <field name="name">hr.expense.list.view.inherit.payment.request</field>
+            <field name="model">hr.expense</field>
+            <field name="inherit_id" ref="hr_expense.hr_expense_view_expenses_analysis_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list/field[@name='employee_id']" position="attributes">
+                    <attribute name="string">Request Person</attribute>
+                </xpath>
+                <xpath expr="//list/field[@name='analytic_distribution']" position="after">
+                    <field name="department_id" optional="show"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

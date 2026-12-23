@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="material_usage_from" model="ir.ui.view">
+        <field name="name">material.usage.form</field>
+        <field name="model">material.usage</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!--                    <button name="action_approve_1" string="Approve I" type="object" class="btn
+                    btn-primary" invisible="state != 'draft'"/>-->
+                    <!--                    <button name="action_approve_2" string="Approve II" type="object"
+                    class="btn btn-primary" invisible="state != 'approved_1'"/>-->
+                    <button name="action_confirm" invisible="state != 'draft'" string="Use"
+                        type="object"
+                        class="oe_highlight" groups="stock.group_stock_user" />
+                    <button name="action_cancel" invisible="state != ['done','cancel']"
+                        string="Cancel" groups="base.group_user"
+                        type="object" />
+                    <button name="action_draft" invisible="state != 'cancel'"
+                        string="Reset to Draft"
+                        groups="base.group_user" type="object" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button string="Product Moves" type="object"
+                            name="action_view_related_move_lines"
+                            class="oe_stat_button" icon="fa-exchange"
+                            invisible="state != 'done'"
+                        />
+                        <button string="Accounting Entries" type="object"
+                            name="action_view_related_accounting_entries"
+                            class="oe_stat_button" icon="fa-usd"
+                            invisible="state != 'done'"
+                        />
+                    </div>
+                    <h2>
+                        <field name="name" nolabel="True" readonly="True" />
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="location_id" readonly="state != 'draft'" />
+                            <field name="usage_location_id" invisible="1" />
+                            <field name="company_id" invisible="1" />
+                            <field name="journal_id" readonly="state != 'draft'" />
+                        </group>
+                        <group>
+                            <field name="scheduled_date" />
+                            <field name="date_done" invisible="state != 'done'" readonly="state == 'done'"/>
+                            <field name="remark" string="Remark" />
+                            <field name="usage_type_id" />
+                            <field name="sap_no_ref" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group />
+                    <notebook>
+                        <page string="Material Lines">
+                            <field name="material_lines" widget="one2many_list" colspan="5"
+                                nolabel="1" mode="list"
+                                readonly="state != 'draft'">
+                                <list string="Usage Items" editable="top">
+                                    <field name="company_id" column_invisible="1" />
+                                    <field name="product_code"/>
+                                    <field name="product_id" string="Product Name" context="{'display_default_code': False}"/>
+                                    <field name="name" />
+                                    <field name="remark"/>
+                                    <field name="account_id" required="True"/>
+                                    <field name="location_id" column_invisible="1" />
+                                    <field name="analytic_account_id"
+                                        groups="analytic.group_analytic_accounting" />
+                                    <field name="uom_id" />
+                                    <field name="usage_qty" required="1" />
+                                    <field name="need_lots" column_invisible="1" />
+                                    <field name="lot_id" required="need_lots" />
+                                    <field name="available_qty" options='{"always_reload": True}' />
+                                    <field name="product_uom_id" column_invisible="1" />
+                                    <field name="uom_category_id" column_invisible="1" />
+                                </list>
+                            </field>
+                        </page>
+                        <!--                        <page name="Approvers" string="Approvers">-->
+                        <!--                            <group>-->
+                        <!--                                <field name="approver_1_ids" widget="many2many_tags" readonly="state !=
+                        'draft'"/>-->
+                        <!--                                <field name="approver_2_ids" widget="many2many_tags"  readonly="state !=
+                        'draft'"/>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <!--                        <page name="Approver I" string="Approver I">-->
+                        <!--                            <group>-->
+                        <!--                                <field name="approved_1_employee_id"/>-->
+                        <!--                                <field name="approved_1_signature" widget="signature" readonly="state
+                        != 'draft'"/>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <!--                        <page name="Approver II" string="Approver II">-->
+                        <!--                            <group>-->
+                        <!--                                <field name="approved_2_employee_id"/>-->
+                        <!--                                <field name="approved_2_signature" widget="signature" readonly="state
+                        != 'approved_1'"/>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="material_usage_tree" model="ir.ui.view">
+        <field name="name">material.usage.tree.view</field>
+        <field name="model">material.usage</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="scheduled_date" />
+                <field name="date_done" />
+                <field name="location_id" />
+                <field name="company_id" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Material Usage Line -->
+    <record id="material_usage_line_from" model="ir.ui.view">
+        <field name="name">material.usage.line.form.view</field>
+        <field name="model">material.usage.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" invisible="1" />
+                            <field name="product_id" />
+                            <field name="name" />
+                            <field name="account_id" />
+                            <field name="analytic_account_id"
+                                groups="analytic.group_analytic_accounting" />
+                            <field name="usage_qty" />
+                            <field name="uom_id" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_material_usage" model="ir.actions.act_window">
+        <field name="name">Material Usage</field>
+        <field name="res_model">material.usage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Item for Material Usage -->
+    <menuitem id="menu_material_usage" name="Material Usage"
+        parent="stock.menu_stock_warehouse_mgmt"
+        action="action_material_usage" sequence="40" />
+</odoo>

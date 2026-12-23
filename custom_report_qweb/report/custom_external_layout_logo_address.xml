@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_external_layout_logo_address">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <t t-call="custom_report_qweb.custom_external_layout_logo_address_template">
+            <t t-out="0"/>
+        </t>
+    </template>
+    <template id="custom_external_layout_logo_address_template">
+        <main style="font-family: Arial, 'Pyidaungsu', sans-serif; font-size:9.8px;">
+            <!-- Header Section -->
+            <div class="header">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="vals" t-value="env['report.header'].get_datas(doc, report_name)"/>
+                </t>
+                <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%; padding-top:20px;">
+                    <tr>
+                        <td style="width:30%; vertical-align:middle; padding-right:10px;">
+                            <img t-att-src="'/web/image/res.company/%s/logo' % (vals['user'].company_id.id if vals['user'] and vals['user'].company_id else 0)"
+                                 style="width: 2in; height: 1in;" alt="Company Logo"/>
+
+
+                            <!--                                 style="width: 75%; height: auto;" alt="Company Logo"/>-->
+                        </td>
+                        <td style="width:70%; vertical-align:middle; text-align:left; font-size:9; line-height:1.4;">
+                            <div style="font-size:9; line-height:1.4;">
+                                <div>
+                                    <t t-esc="user.company_id.street or ''"/>
+                                </div>
+                                <div>
+                                    <t t-esc="user.company_id.street2 or ''"/>
+                                    <t t-esc="user.company_id.city or ''"/>
+                                </div>
+                                <div>
+                                    <t t-esc="user.company_id.state_id.name or ''"/>
+                                    <t t-esc="user.company_id.country_id.name or ''"/>
+                                </div>
+                                <div>
+                                    <b>Tel:</b>
+                                    <t t-esc="user.company_id.phone or ''"/>
+                                    <b>Fax:</b>
+                                    <t t-esc="user.company_id.mobile or ''"/>
+                                </div>
+                            </div>
+
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align:center;font-size: 14pt;font-weight:bold;margin-top: 20px;">
+                    <t t-esc="vals.get('title', '')"/>
+                </div>
+                <t t-set="right_col" t-value="vals.get('right_col') or []"/>
+                <t t-set="left_col" t-value="vals.get('left_col') or []"/>
+
+                <t t-set="max_len" t-value="max(len(left_col), len(right_col))"/>
+
+                <table class="table table-sm table-condensed"
+                       style="border:1px solid #000;border-collapse:collapse;width:100%;margin-top:10px;font-size:9;">
+
+                    <tbody>
+
+                        <!-- RIGHT POINTER -->
+                        <t t-set="r_index" t-value="0"/>
+
+                        <t t-foreach="range(max_len)" t-as="i">
+
+                            <!-- ================= ADDRESS BLOCK ================= -->
+                            <t t-if="i &lt; len(left_col) and 'address' in (left_col[i]['label'] or '').lower()">
+
+                                <t t-set="addr_lines"
+                                   t-value="left_col[i]['value'].split('\n') if isinstance(left_col[i]['value'], str) else left_col[i]['value']"/>
+                                <t t-set="address_row_count"
+                                   t-value="max(len(addr_lines), len(right_col) - r_index, 4)"/>
+
+                                <t t-foreach="range(address_row_count)" t-as="l">
+
+                                    <tr style="border:none; ">
+
+                                        <!-- LEFT LABEL ONLY FIRST ROW -->
+                                        <td style="width:17%; font-weight:bold; border:none;">
+                                            <t t-if="l == 0">Address</t>
+                                        </td>
+
+                                        <!-- COLON ONLY FIRST ROW -->
+                                        <td style="width:3%; border:none;">
+                                            <t t-if="l == 0">:</t>
+                                        </td>
+
+                                        <!-- ADDRESS VALUE -->
+                                        <td style="width:46%; border:none;">
+                                            <t t-if="l &lt; len(addr_lines)">
+                                                <t t-esc="addr_lines[l]"/>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-esc="'\u00a0'"/>
+                                            </t>
+                                        </td>
+
+                                        <!-- RIGHT SIDE -->
+                                        <t t-if="r_index &lt; len(right_col)">
+                                            <td style="width:18%; font-weight:bold; border:none;">
+                                                <t t-esc="right_col[r_index].get('label','')"/>
+                                            </td>
+
+                                            <td style="width:3%; border:none;">
+                                                <t t-if="right_col[r_index].get('label')">:</t>
+                                            </td>
+
+                                            <td style="width:19%; border:none;">
+                                                <t t-esc="right_col[r_index].get('value','')"/>
+                                            </td>
+
+                                            <t t-set="r_index" t-value="r_index + 1"/>
+                                        </t>
+                                        <t t-else="">
+                                            <td style="border:none;"></td>
+                                            <td style="border:none;"></td>
+                                            <td style="border:none;"></td>
+                                        </t>
+
+                                    </tr>
+
+                                </t>
+
+                            </t>
+
+                            <!-- ================= LEFT SALES PERSON BLOCK ================= -->
+                            <t t-elif="i &lt; len(left_col) and ' '.join((left_col[i].get('label', '') or '').lower().split()) in ('sales person', 'salesperson')">
+
+                                <t t-set="sales_lines"
+                                   t-value="left_col[i]['value'] if isinstance(left_col[i]['value'], list) else [left_col[i]['value'] or '', '']"/>
+
+                                <t t-foreach="range(2)" t-as="l">
+
+                                    <tr style="border:none; ">
+
+                                        <td style="width:17%; font-weight:bold; border:none;">
+                                            <t t-if="l == 0">
+                                                <t t-esc="left_col[i].get('label', '')"/>
+                                            </t>
+                                        </td>
+
+                                        <td style="width:3%; border:none;">
+                                            <t t-if="l == 0 and left_col[i].get('label')">:</t>
+                                        </td>
+
+                                        <td style="width:46%; border:none;">
+                                            <t t-if="l &lt; len(sales_lines)">
+                                                <t t-esc="sales_lines[l]"/>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-esc="'\u00a0'"/>
+                                            </t>
+                                        </td>
+
+                                        <t t-if="r_index &lt; len(right_col)">
+                                            <td style="width:18%; font-weight:bold; border:none;">
+                                                <t t-esc="right_col[r_index].get('label','')"/>
+                                            </td>
+
+                                            <td style="width:3%; border:none;">
+                                                <t t-if="right_col[r_index].get('label')">:</t>
+                                            </td>
+
+                                            <td style="width:19%; border:none;">
+                                                <t t-esc="right_col[r_index].get('value','')"/>
+                                            </td>
+
+                                            <t t-set="r_index" t-value="r_index + 1"/>
+                                        </t>
+                                        <t t-else="">
+                                            <td style="border:none;"></td>
+                                            <td style="border:none;"></td>
+                                            <td style="border:none;"></td>
+                                        </t>
+
+                                    </tr>
+
+                                </t>
+
+                            </t>
+
+                            <!-- ================= NORMAL ROW ================= -->
+                            <t t-else="">
+                                <tr style="border:none; ">
+
+                                    <!-- LEFT -->
+                                    <td style="width:17%; font-weight:bold; border:none;">
+                                        <t t-esc="left_col[i].get('label', '') if i &lt; len(left_col) else ''"/>
+                                    </td>
+
+                                    <td style="width:3%; border:none;">
+                                        <t t-if="i &lt; len(left_col) and left_col[i].get('label')">:</t>
+                                    </td>
+
+                                    <td style="width:46%; border:none;">
+                                        <t t-esc="left_col[i].get('value', '') if i &lt; len(left_col) else ''"/>
+                                    </td>
+
+                                    <!-- RIGHT -->
+                                    <t t-if="r_index &lt; len(right_col)">
+                                        <td style="width:18%; font-weight:bold; border:none;">
+                                            <t t-esc="right_col[r_index].get('label','')"/>
+                                        </td>
+
+                                        <td style="width:3%; border:none;">
+                                            <t t-if="right_col[r_index].get('label')">:</t>
+                                        </td>
+
+                                        <td style="width:19%; border:none;">
+                                            <t t-esc="right_col[r_index].get('value','')"/>
+                                        </td>
+
+                                        <t t-set="r_index" t-value="r_index + 1"/>
+                                    </t>
+                                    <t t-else="">
+                                        <td style="border:none;"></td>
+                                        <td style="border:none;"></td>
+                                        <td style="border:none;"></td>
+                                    </t>
+
+                                </tr>
+                            </t>
+
+                        </t>
+
+                    </tbody>
+                </table>
+            </div>
+            <!-- Body Section -->
+            <div t-attf-class="article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}"
+                 t-attf-style="{{ 'background-image: url(%s);' % layout_background_url if layout_background_url else '' }}"
+                 t-att-data-oe-model="o and o._name"
+                 t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-call="web.address_layout"/>
+                <!--                <h2 t-out="layout_document_title"/>-->
+                <h2 style="font-weight:bold; font-size:12px; text-transform:capitalize; margin-top:5px;">
+                    <t t-out="layout_document_title"/>
+                </h2>
+                <t t-out="0"/>
+            </div>
+            <!-- Footer Section -->
+
+            <div class="footer"
+                 style="width:100%; font-size:10; line-height:1.4; font-family: Arial, 'Pyidaungsu', sans-serif;">
+
+                <div class="last-page" style="height:120px; position:relative;">
+
+                    <t t-set="footer_cols" t-value="request.env['report.footer'].get_footer_data(doc, report_name)"/>
+                    <t t-set="col_width" t-value="100 / len(footer_cols) if footer_cols else 100"/>
+
+                    <div style="position:absolute; bottom:0; left:0; width:100%;">
+                        <t t-if="footer_cols">
+                            <table style="width:100%; font-size:10; text-align:center; border-collapse:collapse; border:0; margin-bottom:10px;">
+                                <tbody style="border:none">
+                                    <tr style="border:none">
+                                        <t t-foreach="footer_cols" t-as="col">
+                                            <td style="border:0; padding:0; width:20%; vertical-align:bottom;">
+                                                <div t-if="col.get('show_signature', True)" style="height:45px; line-height:45px; white-space:nowrap;">
+                                                    <t t-if="col.get('approval_id')">
+                                                        <img t-attf-src="/web/image/dam.step/#{col.get('approval_id')}/signature"
+                                                             style="max-width:100px; max-height:45px; width:auto; height:auto; vertical-align:bottom;"/>
+                                                    </t>
+                                                    <t t-elif="col.get('user_id')">
+                                                        <img t-attf-src="/web/image/res.users/#{col.get('user_id')}/sign_signature"
+                                                             style="max-width:100px; max-height:45px; width:auto; height:auto; vertical-align:bottom;"/>
+                                                    </t>
+                                                </div>
+                                                <div style="height:15px; line-height:15px; white-space:nowrap;">
+                                                    <b><t t-esc="col.get('title')"/></b>
+                                                </div>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr style="border:none">
+                                        <t t-foreach="footer_cols" t-as="col">
+                                            <td style="border:0; padding:0;">
+                                                <div style="height:30px; line-height:30px; min-height:30px; overflow:hidden; white-space:nowrap;">
+                                                    <t t-if="col.get('show_details', True) and col.get('name')">
+                                                        <t t-esc="col.get('name')"/>
+                                                    </t>
+                                                    <t t-else="">&amp;nbsp;</t>
+                                                </div>
+                                                <div style="border-bottom:1px dotted #000; width:180px; margin:0 auto;"></div>
+                                                <div style="margin-top:5px;">
+                                                    <t t-if="col.get('show_details', True)">
+                                                        <t t-esc="col.get('date', '')"/>
+                                                    </t>
+                                                </div>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Border line between signature and ISO info -->
+                <div style="width:100%; min-height:1px; border-top:1px solid #000;"></div>
+
+                <div style="width:100%; min-height:24px; margin-top:5px; font-size:8; white-space:nowrap;">
+                    <!-- ISO info -->
+                    <div style="display:inline-block; min-height:18px; width:90%; text-align:left; vertical-align:top;">
+                        <t t-set="iso_doc"
+                           t-value="request.env['iso.document'].sudo().search([('report_id.report_name', '=', report_name)], limit=1)"/>
+                        <t t-if="iso_doc">
+                            <span t-esc="iso_doc.iso_number"/>
+                            <t t-if="iso_doc.issue_date">
+                                Issue Date:
+                                <span t-esc="iso_doc.issue_date.strftime('%d/%m/%Y')"/>
+                            </t>
+                            <t t-if="iso_doc.effective_date">
+                                Effective Date:
+                                <span t-esc="iso_doc.effective_date.strftime('%d/%m/%Y')"/>
+                            </t>
+                        </t>
+                    </div>
+
+                    <!-- Page number -->
+                    <div style="display:inline-block;font-size:8; min-height:18px; width:10%; text-align:right; vertical-align:top;">
+                        Page
+                        <span class="page"/>
+                        of
+                        <span class="topage"/>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </main>
+    </template>
+</odoo>

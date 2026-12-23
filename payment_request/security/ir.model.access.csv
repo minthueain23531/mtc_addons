@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_request,access_payment_request,model_payment_request,base.group_user,1,1,1,1
+access_payment_request_line,access_payment_request_line,model_payment_request_line,base.group_user,1,1,1,1
+access_payment_request_line_wizard,access_payment_request_line_wizard,model_payment_request_line_wizard,base.group_user,1,1,1,1

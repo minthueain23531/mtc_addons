@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- Inherit Form View to Modify it -->
+    <record id="mrp_bom_form_view_inherit" model="ir.ui.view">
+        <field name="name">mrp.bom.form.view.inherit</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manual_consumption']" position="after">
+                <field name="remark" />
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_bom_form_view_inherit_subcontractor" model="ir.ui.view">
+        <field name="name">mrp.bom.form.view.inherit.subcontractor</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp_subcontracting.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='subcontractor_ids']" position="attributes">
+                <attribute name="widget">many2many_tags</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+                <attribute name="domain">[('supplier_rank', '&gt;', 0),('state', '=', 'approved')]</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

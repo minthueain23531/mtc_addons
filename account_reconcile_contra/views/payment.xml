@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_form_inherit_account_reconcile_contra" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit.account.internal</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field name="contra_move_id" readonly="1" force_save="1" invisible="0" />
+                <field name="refund_origin_payment_id" invisible="1"/>
+                <field name="generate_refund_payment_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

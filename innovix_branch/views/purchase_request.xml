@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_innovix_branch_purchase_request_inherited" model="ir.ui.view">
+        <field name="name">purchase.request.form.inherit.branch</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_internal.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='schedule_date']" position="after">
+                <field name="res_branch_id" readonly="True" required="True"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

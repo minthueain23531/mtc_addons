@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sample form view -->
+    <record id="purchase_sequence_type_view_form" model="ir.ui.view">
+        <field name="name">purchase.sequence.type.view.form</field>
+        <field name="model">purchase.sequence.type</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Sequence Type">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Local, Foreign, Admin, etc.,"/>
+                        </h1>
+                    </div>
+                    <div>
+                        <group>
+                            <field name="short_code" string="Short Code"/>
+                            <field name="is_local"/>
+                            <field name="is_foreign"/>
+                            <field name="is_admin"/>
+                        </group>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sample list view -->
+    <record id="purchase_sequence_type_view_list" model="ir.ui.view">
+        <field name="name">purchase.sequence.type.view.list</field>
+        <field name="model">purchase.sequence.type</field>
+        <field name="arch" type="xml">
+            <list string="Samples">
+                <field name="name"/>
+                <field name="short_code"/>
+                <field name="is_local"/>
+                <field name="is_foreign"/>
+                <field name="is_admin"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="purchase_sequence_type_action" model="ir.actions.act_window">
+        <field name="name">Purchase Sequence Types</field>
+        <field name="res_model">purchase.sequence.type</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem name="Purchase Sequence Type"
+              id="purchase_sequence_type_menu_root" action="purchase_sequence_type_action" parent="purchase.menu_purchase_general_settings"/>
+
+</odoo>

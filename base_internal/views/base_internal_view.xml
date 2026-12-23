@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_view_partner_form_inherited" model="ir.ui.view">
+        <field name="name">res.partner.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="replace">
+                <field name="parent_id" widget="res_partner_many2one" placeholder="Company Name..."
+                       context="{'default_is_company': True, 'show_vat': True, 'default_user_id': user_id}"
+                       readonly="state == 'approved'"/>
+            </xpath>
+            <xpath expr="//field[@id='company']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+
+            <xpath expr="//field[@id='individual']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//group/group[1]/field[@name='vat']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lang']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='street2']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+
+            <xpath expr="//group/group[1]/field[@name='vat']" position="after">
+                <field name="supplier_rank" invisible="1"/>
+                <label for="nrc_no_id" string="NRC" invisible="is_company"/>
+                <div domain="[('supplier_rank','>', 0)]" invisible="is_company">
+                    <div class="o_row">
+                        <field name="nrc_no_id" readonly="state == 'approved'"/>-
+                        <field name="nrc_code_id" readonly="state == 'approved'"/>-
+                        <field name="nrc_type_id" readonly="state == 'approved'"/>-
+                        <field name="nrc_desc" readonly="state == 'approved'"/>
+                    </div>
+                </div>
+                <field name="nrc_front_img" widget="image" class="oe_avatar" style="float: left;"
+                       options="{'max_width': 128, 'max_height': 128}"
+                       modifiers="{'invisible': [('supplier_rank','>',0)]}" invisible="is_company"
+                       readonly="state == 'approved'"/>
+                <field name="nrc_back_img" widget="image" class="oe_avatar" style="float: left;"
+                       options="{'max_width': 128, 'max_height': 128}"
+                       modifiers="{'invisible': [('supplier_rank','>',0)]}" invisible="is_company"
+                       readonly="state == 'approved'"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']/group[@name='sale']"
+                   position="attributes">
+                <attribute name="invisible">supplier_rank &gt; 0 and customer_rank == 0</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']/group[@name='purchase']"
+                   position="attributes">
+                <attribute name="invisible">customer_rank &gt; 0 and supplier_rank == 0</attribute>
+            </xpath>
+            <xpath expr="//div[@class='o_address_format']/field[@name='state_id']" position="attributes">
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="principal" readonly="state == 'approved'"/>
+                <field name="contracts_term_and_condition" readonly="state == 'approved'"/>
+            </xpath>
+            <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+                <page name="produces_info" string="Produces information">
+                    <group name="produces_group">
+                        <group name="produces_group_left">
+                            <field name="factory_name" readonly="state == 'approved'"/>
+                            <field name="property_product_pricelist" readonly="state == 'approved'"/>
+                        </group>
+                        <group name="produces_group_right">
+                            <field name="factory_address" readonly="state == 'approved'"/>
+                            <field name="shipment" readonly="state == 'approved'"/>
+                            <field name="port_of_loading" readonly="state == 'approved'"/>
+                        </group>
+                    </group>
+                </page>
+                <page string=" Legal Documents：" name="legal_doc">
+                    <group name="group_legal">
+                        <group name="group_legal_left">
+                            <field widget="binary" filename="legal_doc_filename" name="legal_doc"/>
+                            <field widget="file" invisible="True" name="legal_doc_filename"/>
+                            <field widget="binary" filename="crc_bl_filename" name="crc_bl"/>
+                            <field widget="file" invisible="True" name="crc_bl_filename"/>
+                            <field widget="binary" filename="legal_authorization_documents_filename"
+                                   name="legal_authorization_documents"/>
+                            <field widget="file" invisible="True"
+                                   name="legal_authorization_documents_filename"/>
+                        </group>
+                        <group name="group_legal_right"/>
+                    </group>
+                </page>
+                <page string="Financial Information:" name="financial_info">
+                    <group name="group">
+                        <group name="group_left">
+                            <field widget="file" filename="supplier_financial_status"
+                                   name="supplier_financial_status" readonly="state == 'approved'"/>
+                            <field widget="file" invisible="True"
+                                   name="supplier_financial_status" readonly="state == 'approved'"/>
+                        </group>
+                        <group name="group_right"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group/group/field[@name='user_id']"
+                   position="attributes">
+                <attribute name="required">False</attribute>
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group/group/field[@name='user_id']"
+                   position="before">
+                <field name="create_uid" string="User" readonly="True"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group/group/field[@name='user_id']" position="after">
+                <field name="team_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <record id="view_partner_property_form_inherited" model="ir.ui.view">-->
+    <!--        <field name="name">res.partner.form.inherited</field>-->
+    <!--        <field name="model">res.partner</field>-->
+    <!--        <field name="inherit_id" ref="account.view_partner_property_form"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//group[@name='sale']/field[@name='property_payment_term_id']" position="attributes">-->
+    <!--                <attribute name="required">customer_rank</attribute>-->
+    <!--            </xpath>-->
+    <!--            <xpath expr="//group[@name='sale']/field[@name='property_inbound_payment_method_line_id']"-->
+    <!--                   position="attributes">-->
+    <!--                <attribute name="required">customer_rank</attribute>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="view_partner_tree_inherited_base_internal" model="ir.ui.view">
+        <field name="name">res.partner.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

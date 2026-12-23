@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_innovix_branch_purchase_requisition_inherited" model="ir.ui.view">
+        <field name="name">purchase.requisition.form.inherit.branch</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='user_id']" position="after">
+                <field name="res_branch_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_deferred_revenue" name="Deferred Revenues"
+            parent="account.menu_finance_entries" sequence="103"
+            action="action_account_asset_revenue_form" groups="account.group_account_readonly"/>
+
+  <menuitem id="menu_deferred_expense" name="Deferred Expenses"
+            parent="account.menu_finance_entries" sequence="104"
+            action="action_account_asset_expense_form" groups="account.group_account_readonly"/>
+
+  <menuitem id="menu_deferred_revenue_models" name="Deferred Revenue Models"
+            parent="account.account_management_menu" sequence="203"
+            action="action_account_revenue_model_form" groups="account.group_account_manager"/>
+
+  <menuitem id="menu_deferred_expense_models" name="Deferred Expense Models"
+            parent="account.account_management_menu" sequence="204"
+            action="action_account_expense_model_form" groups="account.group_account_manager"/>
+</odoo>

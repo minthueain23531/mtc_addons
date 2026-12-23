@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="sale_balance_inventory_report_view_form" model="ir.ui.view">
+            <field name="name">sale.balance.inventory.report.view.form</field>
+            <field name="model">sale.balance.inventory.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="company_id" readonly="True"/>
+                                <label for="date_from" string="From Date"/>
+                                <field name="date_from" nolabel="1"/>
+                                <label for="date_to" string="To Date"/>
+                                <field name="date_to" nolabel="1"/>
+                                <field name="customer_ids"
+                                       options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                       widget="many2many_tags"/>
+                                <field name="customer_type_ids"
+                                       options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                       widget="many2many_tags"/>
+                                <field name="region_ids"
+                                       options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                       widget="many2many_tags"/>
+                                <field name="industry_ids" widget="many2many_tags"/>
+                                <field name="sale_order_no_ids" widget="many2many_tags"
+                                       domain="[('state', 'not in', ('draft', 'sent', 'cancel'))]"/>
+                            </group>
+                            <group>
+                                <field name="employee_ids"
+                                       options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                       widget="many2many_tags"/>
+                                <field name="sale_team_ids"
+                                       options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                       widget="many2many_tags"/>
+                                <field name="sales_types_ids" widget="many2many_tags"/>
+                                <field name="order_type_ids" widget="many2many_tags"/>
+                                <field name="tax_type"/>
+                                <field name="branch_ids" widget="many2many_tags"/>
+                                <field name="category_id"/>
+                                <field name="group_category_id" domain="group_category_domain"/>
+                                <field name="sub_category_id" domain="sub_category_domain"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_preview" type="object" string="View" class="oe_highlight"/>
+                        <button name="print_report" type="object" string="Print XLSX" class="oe_highlight"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sale_balance_inventory_report" model="ir.actions.act_window">
+            <field name="name">Sale Order Balance Report</field>
+            <field name="res_model">sale.balance.inventory.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+                action="action_sale_balance_inventory_report"
+                id="menu_sale_balance_inventory_report"
+                parent="stock.menu_warehouse_report"
+        />
+
+    </data>
+</odoo>

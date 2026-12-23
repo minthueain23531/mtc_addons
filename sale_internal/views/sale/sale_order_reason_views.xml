@@ -1,0 +1,51 @@
+<odoo>
+    <record id="sale_order_reason_view_list" model="ir.ui.view">
+        <field name="name">sale.order.reason.list</field>
+        <field name="model">sale.order.reason</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="reason_type"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="sale_order_reason_view_form" model="ir.ui.view">
+        <field name="name">sale.order.reason.form</field>
+        <field name="model">sale.order.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="reason_type"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="sale_order_reason_action" model="ir.actions.act_window">
+        <field name="name">Sales Order Reasons</field>
+        <field name="res_model">sale.order.reason</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="sale_order_reason_menu" name="Sales Order Reasons"
+              parent="sale.menu_sale_config" action="sale_order_reason_action" sequence="80"/>
+
+    <record id="dialog_box_wizard_view_sale_reason" model="ir.ui.view">
+        <field name="name">dialog.box.wizard.sale.reason</field>
+        <field name="model">dialog.box.wizard</field>
+        <field name="inherit_id" ref="dialog_wizard.dialog_box_wizard_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="reason_id" string="Reason" domain="[('reason_type', '=', context.get('reason_operation')), ('active', '=', True)]"
+                       options="{'no_create': True, 'no_open': True}"
+                       invisible="not context.get('reason_operation')"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">confirm_text == True and context.get('reason_operation')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

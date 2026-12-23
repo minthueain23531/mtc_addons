@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Transportation Charges Form View -->
+        <record id="view_transportation_charges_form" model="ir.ui.view">
+            <field name="name">transportation.charges.form</field>
+            <field name="model">transportation.charges</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                                invisible="state not in ('draft')"/>
+                        <button name="action_create_picking" string="Create Receipts" type="object"
+                                class="oe_highlight" invisible="picking_count != 0 or state == 'cancel'"/>
+                        <button name="action_cancel" string="Cancel" type="object"
+                                invisible="state not in ('draft')"/>
+                        <button name="action_draft" string="Reset to Draft" type="object"
+                                invisible="state not in ('cancel')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_picking" type="object" class="oe_stat_button" icon="fa-truck"
+                                    invisible="picking_count == 0">
+                                <field name="picking_count" widget="statinfo" string="Receipts"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <!--<field name="purchase_order_id" readonly="state not in ('draft')"/>-->
+                                <field name="packing_lists_id" readonly="state not in ('draft')"/>
+                                <field name="partner_id" readonly="state not in ('draft')"/>
+                                <field name="purchase_id" readonly="state not in ('draft')"/>
+                                <field name="date" readonly="state not in ('draft')"/>
+                                <field name="scheduled_date" readonly="state not in ('draft')"/>
+                            </group>
+                            <group>
+                                <field name="company_id" readonly="state not in ('draft')"/>
+                                <field name="warehouse_id" readonly="state not in ('draft')"/>
+                                <field name="location_id" invisible="1"/>
+                                <field name="location_dest_id" readonly="state not in ('draft')"/>
+                                <field name="is_return" readonly="1" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Items">
+                                <field name="tc_line_ids">
+                                    <list editable="bottom">
+                                        <field name="product_id" widget="many2one_clickable"/>
+                                        <field name="uom_id"/>
+                                        <field name="po_qty"/>
+                                        <field name="packed_qty"/>
+                                        <field name="tc_qty" readonly="parent.state not in ('draft')"/>
+                                        <field name="coil_no"/>
+                                        <field name="product_description"/>
+                                        <field name="color"/>
+                                        <field name="size"/>
+                                        <field name="net_weight" optional="hide"/>
+                                        <field name="gross_weight" optional="hide"/>
+                                        <field name="length" optional="hide"/>
+                                        <field name="m_ton" optional="hide"/>
+                                        <field name="kgs_m" optional="hide"/>
+                                        <field name="coil" optional="hide"/>
+                                        <field name="remark" optional="hide"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="product_id"/>
+                                                <field name="uom_id"/>
+                                                <field name="po_qty"/>
+                                                <field name="packed_qty"/>
+                                                <field name="tc_qty"/>
+                                            </group>
+                                            <group>
+                                                <field name="coil_no"/>
+                                                <field name="product_description"/>
+                                                <field name="color"/>
+                                                <field name="size"/>
+                                                <field name="net_weight"/>
+                                                <field name="gross_weight"/>
+                                                <field name="m_ton"/>
+                                                <field name="kgs_m"/>
+                                                <field name="coil"/>
+                                                <field name="remark"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Pickings" invisible="picking_count == 0">
+                                <field name="picking_count" widget="statinfo" string="Pickings"/>
+                                <list>
+                                    <field name="name"/>
+                                    <field name="state"/>
+                                    <field name="scheduled_date"/>
+                                </list>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Transportation Charges List View -->
+        <record id="view_transportation_charges_list" model="ir.ui.view">
+            <field name="name">transportation.charges.list</field>
+            <field name="model">transportation.charges</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" widget="handle"/>
+                    <!--                    <field name="purchase_order_id"/>-->
+                    <field name="packing_lists_id"/>
+                    <field name="partner_id"/>
+                    <field name="date"/>
+                    <field name="state" statusbar_visible="draft,done"/>
+                    <field name="picking_count" widget="statinfo" string="Pickings"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Transportation Charges Search View -->
+        <record id="view_transportation_charges_search" model="ir.ui.view">
+            <field name="name">transportation.charges.search</field>
+            <field name="model">transportation.charges</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Reference"/>
+                    <field name="packing_lists_id"/>
+                    <field name="partner_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                    <filter string="Today" name="today" domain="[('date', '=', context_today())]"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="State" name="group_by_state" context="{'group_by':'state'}"/>
+                        <filter string="Date" name="group_by_date" context="{'group_by':'date:day'}"/>
+                        <filter string="Vendor" name="group_by_partner" context="{'group_by':'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Add Transportation Charges to Packing List form -->
+        <!--        <record id="view_packing_lists_form_inherit_tc" model="ir.ui.view">-->
+        <!--            <field name="name">packing.lists.form.inherit.tc</field>-->
+        <!--            <field name="model">packing.lists</field>-->
+        <!--            <field name="inherit_id" ref="stock_packing_lists.view_packing_lists_form"/>-->
+        <!--            <field name="arch" type="xml">-->
+        <!--                <xpath expr="//notebook" position="inside">-->
+        <!--                    <page string="Transportation Charges">-->
+        <!--                        <field name="transportation_charge_ids">-->
+        <!--                            <list>-->
+        <!--                                <field name="name"/>    -->
+        <!--                                <field name="date"/>-->
+        <!--                                <field name="state" widget="badge"/>-->
+        <!--                                <field name="picking_count" widget="statinfo" string="Pickings"/>-->
+        <!--                            </list>-->
+        <!--                            <form>-->
+        <!--                                <field name="name"/>-->
+        <!--                                <field name="date"/>-->
+        <!--                                <field name="state"/>-->
+        <!--                                <field name="picking_ids" mode="list">-->
+        <!--                                    <list>-->
+        <!--                                        <field name="name"/>-->
+        <!--                                        <field name="state"/>-->
+        <!--                                    </list>-->
+        <!--                                </field>-->
+        <!--                            </form>-->
+        <!--                        </field>-->
+        <!--                    </page>-->
+        <!--                </xpath>-->
+        <!--            </field>-->
+        <!--        </record>-->
+    </data>
+</odoo>

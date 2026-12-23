@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="product_uom_tree_view_inherit" model="ir.ui.view">
+        <field name="name">uom.uom.list</field>
+        <field name="model">uom.uom</field>
+        <field name="inherit_id" ref="uom.product_uom_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="display_name" string="Name"/>
+                <field name="ratio" string="Ratio"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_uom_form_view_inherit" model="ir.ui.view">
+        <field name="name">uom.uom.form</field>
+        <field name="model">uom.uom</field>
+        <field name="inherit_id" ref="uom.product_uom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="display_name" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_uom_categ_form_view_inherit" model="ir.ui.view">
+        <field name="name">uom.category.form</field>
+        <field name="model">uom.category</field>
+        <field name="inherit_id" ref="uom.product_uom_categ_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="after">
+                <field name="display_name"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="uom_uom_view_search_inherit_uom_internal" model="ir.ui.view">
+        <field name="name">uom.uom.search.uom.internal</field>
+        <field name="model">uom.uom</field>
+        <field name="inherit_id" ref="uom.uom_uom_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="ratio" string="Ratio" />
+            </xpath>
+
+        </field>
+    </record>
+<!--    <record id="product_uom_categ_tree_view_inherit" model="ir.ui.view">-->
+<!--        <field name="name">uom.category.list</field>-->
+<!--        <field name="model">uom.category</field>-->
+<!--        <field name="inherit_id" ref="uom.product_uom_categ_tree_view"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//list/field[@name='name']" position="after">-->
+<!--                <field name="display_name"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//list/field[@name='uom_ids']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

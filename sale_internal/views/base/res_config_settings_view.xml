@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_sale_internal_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.sale.internal.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='discount_sale_order_lines']" position="after">
+                <setting id="discount_sale_product_categ_id" title="Choose default product category for sale discount product" help="Default product category for sale discount product">
+                    <field name="discount_sale_product_categ_id"/>
+               </setting>
+                <setting id="discount_purchase_product_categ_id" title="Choose default product category for purchase discount product" help="Default product category for purchase discount product">
+                    <field name="discount_purchase_product_categ_id"/>
+               </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

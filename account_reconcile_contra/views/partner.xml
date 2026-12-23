@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_account_reconcile_contra" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="3"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='followup_responsible_id']" position="after">
+<!--                required="state == 'validated'"-->
+                <field name="property_account_current_liabilities_id"
+                       readonly="state == 'approved'"/>
+                <field name="property_account_current_asset_id"
+                       readonly="state == 'approved'"/>
+<!--                <field name="property_account_cogs_account_id"/>-->
+<!--                <field name="property_account_income_account_id"/>-->
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_form_account_property" model="ir.ui.view">
+        <field name="name">res.partner.account.property.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="priority" eval="3"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_account_receivable_id']" position="attributes">
+                <attribute name="required">state == 'validated'</attribute>
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='property_account_payable_id']" position="attributes">
+                <attribute name="required">state == 'validated'</attribute>
+                <attribute name="readonly">state == 'approved'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

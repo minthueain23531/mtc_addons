@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_monthly_stock_report_wizard,monthly.stock.report.wizard,model_monthly_stock_report_wizard,stock.group_stock_manager,1,1,1,1

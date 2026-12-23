@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.actions.client" id="innovix_purchase_supplier_comparison_client_action">
+        <field name="name">Comparisons</field>
+        <field name="tag">innovix_purchase_supplier_comparison.ComparisonView</field>
+    </record>
+
+    <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
+    <menuitem id="purchase_supplier_comparison_category"
+              name="Purchase Supplier Comparison"
+              parent="purchase.menu_procurement_management"
+              action="innovix_purchase_supplier_comparison.purchase_supplier_comparison_action"/>
+    <!-- This Menu Item must have a parent and an action -->
+</odoo>

@@ -1,0 +1,97 @@
+<odoo>
+    <record model="ir.ui.view" id="product_category_view_inherit">
+        <field name="name">product_category_view_inherit</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="short_name" class="oe_inline" required="True"/>
+                <field name="code" class="oe_inline" invisible="category_level != 'level_1'"/>
+                <field name="category_code" class="oe_inline" readonly="category_level != 'level_1'" force_save="1"/>
+                <field name="calculation_required" class="oe_inline" invisible="category_level != 'level_3'"/>
+<!--                <field name="print_categ_id"/>-->
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="required">category_level != 'level_1'</attribute>
+                <attribute name="invisible">category_level == 'level_1'</attribute>
+                <attribute name="domain">
+                    [
+                        ('category_level', '=',
+                         (category_level == 'level_2' and 'level_1') or
+                         (category_level == 'level_3' and 'level_2') or
+                         False
+                         )
+                    ]
+                </attribute>
+
+            </xpath>
+
+
+        </field>
+    </record>
+    <record model="ir.ui.view" id="product_category_list_view_inherit">
+        <field name="name">product_category_list_view_inherit</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_list_view"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="replace">
+                <list string="Product Categories">
+                    <field name="main_name" string="Main Categories"/>
+                    <field name="group_name" string="Group Categories"
+                           column_invisible="context.get('default_category_level') == 'level_1'"/>
+                    <field name="sub_name" string="Sub Categories"
+                           column_invisible="context.get('default_category_level') in ['level_1', 'level_2']"/>
+                    <field name="code" column_invisible="context.get('default_category_level') in ['level_2', 'level_3']"/>
+                    <field name="category_code"/>
+                    <field name="property_valuation"/>
+                    <field name="property_cost_method"/>
+                    <field name="property_account_income_categ_id"/>
+                    <field name="property_account_expense_categ_id"/>
+                    <field name="property_stock_valuation_account_id"/>
+                    <field name="property_stock_journal"/>
+                    <field name="property_stock_account_input_categ_id"/>
+                    <field name="property_stock_account_output_categ_id"/>
+                </list>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_product_category_level1" model="ir.actions.act_window">
+        <field name="name">Main Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category_level', '=', 'level_1')]</field>
+        <field name="context">{'default_category_level': 'level_1'}</field>
+    </record>
+    <menuitem id="menu_product_category_level1"
+              name="Main Categories"
+              parent="stock.menu_product_category_config_stock"
+              sequence="1"
+              action="action_product_category_level1"/>
+    <record id="action_product_category_level2" model="ir.actions.act_window">
+        <field name="name">Group Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category_level', '=', 'level_2')]</field>
+        <field name="context">{'default_category_level': 'level_2'}</field>
+    </record>
+    <menuitem id="menu_product_category_level2"
+              name="Group Categories"
+              parent="stock.menu_product_category_config_stock"
+              sequence="2"
+              action="action_product_category_level2"/>
+    <record id="action_product_category_level3" model="ir.actions.act_window">
+        <field name="name">Sub Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category_level', '=', 'level_3')]</field>
+        <field name="context">{'default_category_level': 'level_3'}</field>
+    </record>
+    <menuitem id="menu_product_category_level3"
+              name="Sub Categories"
+              parent="stock.menu_product_category_config_stock"
+              sequence="3"
+              action="action_product_category_level3"/>
+
+
+</odoo>

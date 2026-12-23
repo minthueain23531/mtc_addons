@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.account.internal</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="production_lot_info" position="after">
+                <div id="expired_stock_back_date">
+                    <block title="Stock Backdating" name="expired_stock_back_date_container">
+                        <setting id="expired_stock_back_date_setting"
+                                 string="Stock Backdate Authorization"
+                                 help="Restrict backdated stock operations to an authorized period.">
+                            <div>
+                                <label for="expired_stock_back_date" class="col-lg-3 o_light_label"/>
+                                <field name="expired_stock_back_date"/>
+                            </div>
+                            <div>
+                                <label for="stock_back_date_method" class="col-lg-3 o_light_label"/>
+                                <field name="stock_back_date_method"/>
+                            </div>
+                        </setting>
+                    </block>
+                </div>
+            </block>
+        </field>
+    </record>
+</odoo>

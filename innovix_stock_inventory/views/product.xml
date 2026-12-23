@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_category_form_view_inherited_stock_inventory" model="ir.ui.view">
+            <field name="name">product.category.form.inherited.stock.inventory</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_stock_account_output_categ_id']" position="after">
+                    <field name="property_stock_account_current_liability_categ_id"/>
+                    <field name="property_stock_account_current_asset_categ_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

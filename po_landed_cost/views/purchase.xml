@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_order_form_inherit_landed_cost">
+        <field name="name">purchase.order.inherit.landed.cost</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='products']" position="after">
+                <page string="Landed Cost">
+                    <field name="po_landed_cost_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                        <list editable="bottom" create="1" delete="1">
+                            <field name="product_id"/>
+                            <field name="name"/>
+                            <field name="account_id"/>
+                            <field name="order_id" column_invisible="1"/>
+                            <field name="order_line_id"
+                                   string="Item Code"
+                                   domain="[('order_id', '=', parent.id)]"
+                                   context="{'list_view_ref': 'po_landed_cost.view_purchase_order_line_name_only_list'}"/>
+                            <field name="split_method"/>
+                            <field name="price_unit"/>
+                            <field name="ref_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <button colspan="2" name="compute_landed_cost" string="Compute" type="object"
+                                class="float-end btn-secondary"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="after">
+                <field name="amount_landed_cost" optional="hide" readonly="1"/>
+                <field name="amount_subtotal_with_landed_cost" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <field name="total_landed_cost" readlonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_purchase_order_line_name_only_list" model="ir.ui.view">
+        <field name="name">purchase.order.line.name.only.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Order Lines">
+                <field name="item_display_name"/>
+            </list>
+        </field>
+    </record>
+</odoo>

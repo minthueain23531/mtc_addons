@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
+    <menuitem id="innovix_print_approval_root" name="Print Approval">
+        <!-- This Menu Item must have a parent and an action -->
+        <menuitem id="innovix_print_approval_category" name="Print Approval"  action="innovix_print_approval.innovix_approval_report_action"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="daily_stock_history_report_preview">
+        <html>
+            <head>
+                <meta charset="UTF-8"/>
+                <title>Daily Stock History Report</title>
+
+                <style>
+
+                    body {
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                    background: #f8f9fa;
+                    }
+
+                    .report-container {
+                    background: white;
+                    padding: 20px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                    font-size: 20px;
+                    font-weight: bold;
+                    }
+
+                    .report-info {
+                    margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                    border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                    padding: 5px 10px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                    font-weight: bold;
+                    background: #d3d3d3;
+                    }
+
+                    .xlsx-button {
+                    display: inline-block;
+                    padding: 8px 16px;
+                    background: #714B67;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                    color: white;
+                    }
+
+                    .table-wrapper {
+                    max-height: 70vh;
+                    max-width: 100%;
+                    overflow-x: auto;
+                    overflow-y: auto;
+                    border: 1px solid #ccc;
+                    }
+
+                    .report-table {
+                    border-collapse: collapse;
+                    min-width: 1800px;
+                    width: max-content;
+                    }
+
+                    .report-table th {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background: #d3d3d3;
+                    border: 1px solid #000;
+                    padding: 7px;
+                    text-align: center;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .report-table td {
+                    border: 1px solid #000;
+                    padding: 6px;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .text-center {
+                    text-align: center;
+                    }
+
+                    .text-right {
+                    text-align: right;
+                    }
+
+                    .grand-total {
+                    font-weight: bold;
+                    background: #eeeeee;
+                    }
+
+                </style>
+            </head>
+
+            <body>
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-title">
+                            Daily Stock History Report
+                        </div>
+                        <div>
+                            <a t-att-href="'/daily_stock_history_report_wizard/download/excel?id=%s' % wizard.id" class="xlsx-button">
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.from_date.strftime('%d/%m/%Y') if wizard.from_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.to_date.strftime('%d/%m/%Y') if wizard.to_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Report Data -->
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th colspan="16"></th>
+                                    <th colspan="9" style="text-align: center;">Inbound</th>
+                                    <th colspan="9" style="text-align: center;">Outbound</th>
+                                    <th colspan="3"></th>
+                                </tr>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Plant</th>
+                                    <th>Plant Name</th>
+                                    <th>Order Type</th>
+                                    <th>Group</th>
+                                    <th>Group Name</th>
+                                    <th>Sub Name</th>
+                                    <th>Grade</th>
+                                    <th>Size</th>
+                                    <th>Colour</th>
+                                    <th>Brand</th>
+                                    <th>Country</th>
+                                    <th>Material</th>
+                                    <th>Material description</th>
+                                    <th>Base UOM</th>
+                                    <th>Opening Stock</th>
+                                    <th>GRN-Local</th>
+                                    <th>GRN-Oversea</th>
+                                    <th>Sale Return</th>
+                                    <th>Physical + Ground Adj(IN)</th>
+                                    <th>Warehouse Transfer IN</th>
+                                    <th>Production -Sub Con In</th>
+                                    <th>Service -Sub Con In</th>
+                                    <th>Total Inbound(Base)</th>
+                                    <th>Total Inbound(Inventory)</th>
+                                    <th>Material Usage</th>
+                                    <th>DO</th>
+                                    <th>Purchase Return</th>
+                                    <th>Physical + Ground Adj(Out)</th>
+                                    <th>Warehouse Transfer Out</th>
+                                    <th>Production -Sub Con Out</th>
+                                    <th>Service -Sub Con Out</th>
+<!--                                    <th>Fixed Asset</th>-->
+                                    <th>Total Outbound(Base)</th>
+                                    <th>Total Outbound(Inventory)</th>
+                                    <th>Balance (Base)</th>
+                                    <th>Balance (Inventory)</th>
+                                    <th>Tero: I Nos per Ton</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_lines" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="line.get('move_date').strftime('%d/%m/%Y')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('location_parent_name')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('plant_name')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('order_type')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('group_code')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('group_name')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('sub_name')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('grade')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('size')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('colour')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('brand')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('country')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('material')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('material_description')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('base_uom')"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('opening') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.5f}'.format(line.get('grn_local') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('grn_oversea') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('sale_return') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('physical_ground_adj_in') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.5f}'.format(line.get('warehouse_transfer_in') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('production_subcon_in') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('service_subcon_in') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('total_inbound_base') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.5f}'.format(line.get('total_inbound_inventory') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('material_usage') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('delivery_order') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('purchase_return') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.5f}'.format(line.get('physical_ground_adj_out') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('warehouse_transfer_out') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('production_subcon_out') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('service_subcon_out') or 0.00000)"/>
+                                        </td>
+<!--                                        <td class="text-right">-->
+<!--                                            <t t-esc="'{:,.5f}'.format(line.get('fixed_asset') or 0.00000)"/>-->
+<!--                                        </td>-->
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('total_outbound_base') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.5f}'.format(line.get('total_outbound_inventory') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('balance_base') or 0.00000)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.5f}'.format(line.get('balance_inventory') or 0.00000)"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('qty_formula')"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

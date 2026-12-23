@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_return,access_stock_return,model_stock_return,,1,1,1,1
+access_stock_return_line,access_stock_return_line,model_stock_return_line,,1,1,1,1
+access_stock_sale_return,access_stock_sale_return,model_stock_sale_return,,1,1,1,1
+access_stock_sale_return_line,access_stock_sale_return_line,model_stock_sale_return_line,,1,1,1,1

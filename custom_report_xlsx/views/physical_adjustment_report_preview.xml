@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="physical_adjustment_report_preview">
+        <html>
+            <head>
+                <meta charset="UTF-8"/>
+                <title>Physical Adjustment Report</title>
+                <style>
+                    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+                    .report-container { background: #fff; padding: 20px; border: 1px solid #ddd; }
+                    .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+                    .report-title { font-size: 20px; font-weight: bold; }
+                    .xlsx-button { display: inline-block; padding: 8px 16px; background: #714B67; color: #fff; text-decoration: none; border-radius: 4px; font-weight: bold; }
+                    .report-info table, .report-table { border-collapse: collapse; }
+                    .report-info { margin-bottom: 15px; }
+                    .report-info td { padding: 5px 10px; border: 1px solid #ddd; }
+                    .report-info .label { font-weight: bold; background: #d3d3d3; }
+                    .table-wrapper { max-height: 75vh; overflow: auto; border: 1px solid #ccc; }
+                    .report-table { min-width: 1500px; width: max-content; }
+                    .report-table th { position: sticky; top: 0; z-index: 2; background: #d3d3d3; border: 1px solid #000; padding: 7px; white-space: nowrap; }
+                    .report-table td { border: 1px solid #000; padding: 6px; white-space: nowrap; }
+                    .text-center { text-align: center; }
+                    .text-right { text-align: right; }
+                </style>
+            </head>
+            <body>
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-title">Physical Adjustment Report</div>
+                        <a t-att-href="'/physical_adj_report/download/excel?id=%s' % wizard.id" class="xlsx-button">Print XLSX</a>
+                    </div>
+                    <div class="report-info">
+                        <table>
+                            <tr>
+                                <td class="label">From</td>
+                                <td><t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/></td>
+                                <td class="label">To</td>
+                                <td><t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/></td>
+                                <td class="label">Records</td>
+                                <td><t t-esc="report_count"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Group</th><th>Group Name</th><th>Description</th><th>Type</th>
+                                    <th>Actual Date</th><th>Plant</th><th>Plant Description</th><th>PADJ No</th>
+                                    <th>Material Doc. Item</th><th>Material</th><th>Material Description</th>
+                                    <th>Inventory Qty</th><th>Inventory UOM</th><th>Base Qty</th><th>Base UOM</th><th>Created By</th><th>Approved 1 By</th><th>Approved 2 By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="records">
+                                    <t t-foreach="records" t-as="line">
+                                        <tr>
+                                            <td><t t-esc="line.get('group') or ''"/></td>
+                                            <td><t t-esc="line.get('group_name') or ''"/></td>
+                                            <td><t t-esc="line.get('description') or ''"/></td>
+                                            <td><t t-esc="line.get('order_type') or ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('actual_date') or ''"/></td>
+                                            <td><t t-esc="line.get('plant') or ''"/></td>
+                                            <td><t t-esc="line.get('waresl_parenthouse') or ''"/></td>
+                                            <td><t t-esc="line.get('padj_no') or ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('material_doc_tem') or ''"/></td>
+                                            <td><t t-esc="line.get('product_code') or ''"/></td>
+                                            <td><t t-esc="line.get('product_name') or ''"/></td>
+                                            <td class="text-right"><t t-esc="line.get('inventory_qty') if line.get('inventory_qty') is not None else ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('inventory_uom') or ''"/></td>
+                                            <td class="text-right"><t t-esc="line.get('base_qty') if line.get('base_qty') is not None else ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('base_uom') or ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('created_by') or ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('approved_1_by') or ''"/></td>
+                                            <td class="text-center"><t t-esc="line.get('approved_2_by') or ''"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr t-else="">
+                                    <td colspan="15" class="text-center">No data found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

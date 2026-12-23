@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_supplier_comparison_company_rule" model="ir.rule">
+        <field name="name">purchase.supplier.comparison: allowed companies</field>
+        <field name="model_id" ref="model_purchase_supplier_comparison"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

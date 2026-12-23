@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_location_usage" model="stock.location">
+        <field name="name">Usage</field>
+        <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+        <field name="usage">customer</field>
+        <field name="company_id"></field>
+        <field name="usage_location" eval="True"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="usage_account_journal" model="account.journal">
+        <field name="name">Usage</field>
+        <field name="code">USG</field>
+        <field name="type">general</field>
+        <field name="is_usage" eval="True"/>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

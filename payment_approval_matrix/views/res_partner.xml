@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_tree_inherit_approval_matri" model="ir.ui.view">
+            <field name="name">res.partner.tree.inherit.approval.matrix</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="replace">
+                    <list string="Contacts" sample="1" multi_edit="1" decoration-danger="is_license_expired">
+                        <field name="complete_name"/>
+                        <field name="vat"/>
+                        <field name="street"/>
+                        <field name="city"/>
+                        <field name="state_id"/>
+                        <field name="country_id"/>
+<!--                        <field name="company_id" groups="base.group_multi_company"/>-->
+                        <field name="website"/>
+                        <field name="phone"/>
+                        <field name="mobile"/>
+                        <field name="email"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <field name="activity_ids" optional="show" widget="list_activity"/>
+                        <field name="invoice_edi_format" string="EDI Format" optional="hide"/>
+                        <field name="category_id" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <field name="approval_status"/>
+                        <field name="followup_responsible_id" widget="many2one_avatar_user" optional="hide"/>
+                        <field name="followup_reminder_type" optional="hide"/>
+                        <field name="followup_status" widget="badge" optional="hide"
+                               decoration-danger="followup_status == 'in_need_of_action'"
+                               decoration-warning="followup_status == 'with_overdue_invoices'"
+                               decoration-info="followup_status == 'no_action_needed'"/>
+                        <field name="followup_next_action_date" optional="hide" widget="remaining_days"/>
+                        <field name="followup_line_id" optional="hide"/>
+                        <field name="total_due" widget="monetary" options="{'currency_field': 'currency_id'}"
+                               sum="Total" optional="hide"/>
+                        <field name="total_overdue" widget="monetary" options="{'currency_field': 'currency_id'}"
+                               sum="Total" optional="hide"/>
+                        <field name="business_license_from"/>
+                        <field name="business_license_to"/>
+                        <field name="property_purchase_currency_id" string="Currency"/>
+
+
+
+                    </list>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_partner_form_inherit_payment_approval_matrix" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="3"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='property_account_current_liabilities_id']" position="attributes">
+                    <attribute name="required">approval_status == 'Level 1 Approved'</attribute>
+                </xpath>
+                <xpath expr="//field[@name='property_account_current_asset_id']" position="attributes">
+                    <attribute name="required">approval_status == 'Level 1 Approved'</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

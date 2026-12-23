@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_stock_return_form_inherit_custom_calculate_price">
+        <field name="name">stock.return.inherit.custom.calculate.price</field>
+        <field name="model">stock.return</field>
+        <field name="inherit_id" ref="stock_return_enhancement.view_stock_return_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='return_line_ids']/list/field[@name='uom_id']" position="attributes">
+                <attribute name="string">Doc UOM</attribute>
+            </xpath>
+            <xpath expr="//field[@name='return_line_ids']/list/field[@name='return_qty']" position="attributes">
+                <attribute name="string">Doc Qty</attribute>
+            </xpath>
+            <xpath expr="//field[@name='return_line_ids']/list/field[@name='return_qty']" position="after">
+                <field name="base_uom_name" readonly="1"/>
+                <field name="base_qty" readonly="1"/>
+                <field name="ground_qty" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='total_qty_by_uom']" position="after">
+                <field name="total_qty_by_base"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Multi - Company Rules -->
+    <record id="payment_request_comp_rule" model="ir.rule">
+        <field name="name">Payment Request multi-company</field>
+        <field name="model_id" ref="model_payment_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Department Rule -->
+    <record model="ir.rule" id="payment_request_department_rule">
+        <field name="name">Payment Request Department Rule</field>
+        <field name="model_id" ref="model_payment_request"/>
+        <field name="domain_force">[('department_id','=',user.employee_id.department_id.id)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Super User Rule -->
+    <record model="ir.rule" id="payment_request_super_user_rule">
+        <field name="name">Payment Request Super User Rule</field>
+        <field name="model_id" ref="model_payment_request"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_erp_manager')), Command.link(ref('account.group_account_invoice'))]"/>
+    </record>
+</odoo>

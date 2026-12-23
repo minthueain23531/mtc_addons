@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form -->
+        <record id="approval_matrix_form" model="ir.ui.view">
+            <field name="name">approval.matrix.form</field>
+            <field name="model">approval.matrix</field>
+            <field name="arch" type="xml">
+                <form string="name">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="model_name" invisible="1"/>
+                                <field name="level"/>
+                                <field name="user_ids" widget="many2many_tags"/>
+                                <label for="min_amt" string="Min."/>
+                                <div class="d-flex">
+                                    <field name="min_amt"/>
+                                    <label for="max_amt" string="Max." />
+                                    <field name="max_amt"/>
+                                    <label for="currency_id" string="-" />
+                                    <field name="currency_id" readonly="1" force_save="1"/>
+                                </div>
+                                <field name="remark"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </group>
+
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree -->
+        <record id="approval_matrix_view_tree" model="ir.ui.view">
+            <field name="name">approval.matrix.tree</field>
+            <field name="model">approval.matrix</field>
+            <field name="arch" type="xml">
+                <list string="name">
+                    <field name="user_ids" widget="many2many_tags"/>
+                    <field name="min_amt" />
+                    <field name="max_amt" />
+                    <field name="currency_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Filter -->
+        <record id="approval_matrix_filter" model="ir.ui.view">
+            <field name="name">approval.matrix.filter</field>
+            <field name="model">approval.matrix</field>
+            <field name="arch" type="xml">
+               <search string="name">
+                    <field name="user_id" string="Approver" />
+                    <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                     <group expand="0" string="Group By">
+                        <filter string="Approver" name="group_user_id"  domain="[]" context="{'group_by': 'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="approval_matrix_action" model="ir.actions.act_window">
+            <field name="name">Payment Approval</field>
+            <field name="res_model">approval.matrix</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="approval_matrix_view_tree"/>
+        </record>
+        <menuitem id="menu_approval_matrix"
+                name = "Payment Approval"
+                sequence="100"
+                parent = 'account.menu_finance_entries'
+                action="approval_matrix_action"/>
+
+
+    </data>
+</odoo>

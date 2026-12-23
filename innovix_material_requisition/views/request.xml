@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    <record id="mr_items_generate_wizard" model="ir.ui.view">-->
+    <!--        <field name="name">material.requisition.items.generate.view.form</field>-->
+    <!--        <field name="model">material.requisition.items.generate</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <form>-->
+    <!--                <sheet>-->
+    <!--                    <group>-->
+    <!--                        <group>-->
+    <!--                            <field name="mr_id"/>-->
+    <!--                        </group>-->
+    <!--                    </group>-->
+    <!--                </sheet>-->
+
+    <!--                <field name="line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list" >-->
+    <!--                    <list string="Usage Items" editable="bottom">-->
+    <!--                        <field name="product_code" force_save="1" readonly="1" />-->
+    <!--                        <field name="product_id" context="{'default_default_code': product_code}" force_save="1" readonly="1"/>-->
+    <!--                        <field name="product_uom_qty"/>-->
+    <!--                        <field name="product_uom" force_save="1"/>-->
+    <!--                        <field name="product_uom_category_id" invisible="1"/>-->
+    <!--                    </list>-->
+    <!--                </field>-->
+    <!--                <footer>-->
+    <!--                    <button name="action_generate_issue" type="object" string="Generate" class="oe_highlight"/>-->
+    <!--                    <button special="cancel" string="Cancel"/>-->
+    <!--                </footer>-->
+    <!--            </form>-->
+    <!--        </field>-->
+    <!--    </record>-->
+    <record id="view_material_requisition_wizard" model="ir.ui.view">
+        <field name="name">material.requisition.wizard</field>
+        <field name="model">material.requisition</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="assign_date" required="1"/>
+                    </group>
+                </group>
+                <field name="line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                    <list string="Usage Items" editable="bottom" create="0" delete="0">
+                        <field name="remark"/>
+                        <field name="product_code" readonly="1" force_save="1"/>
+                        <field name="product_id" readonly="1" force_save="1"/>
+                        <field name="product_uom_qty" readonly="1" string="Initial Demand"/>
+                        <field name="done_qty"/>
+                        <field name="remaining_qty"/>
+                        <field name="product_uom" readonly="1" string="Initial Unit"/>
+                        <field name="done_uom_id" force_save="1" string="Done Unit"/>
+                        <field name="product_uom_category_id" column_invisible="True"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_assign_transfer" type="object" string="Generate" class="oe_highlight"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_material_requisition_form" model="ir.ui.view">
+        <field name="name">material.requisition.form</field>
+        <field name="model">material.requisition</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="hide_register_to_pr_btn" invisible="1"/>
+                    <field name="hide_wh_transfer_btn" invisible="1"/>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_reviewed" type="object" string="Reviewed"
+                            invisible="state != 'submit' or hide_review_btn"
+                            groups="hr_internal.group_higher_level_line_manager"/>
+                    <button name="action_hod_approve" type="object" string="HOD Approve"
+                            invisible="state != 'reviewed' or hide_hod_approve_btn"
+                            groups="hr_internal.group_higher_level_hod"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'hod_approve'"/>
+                    <!--                        <button name="action_approve_1" type="object" string="Approve I" invisible="state != 'submit'"/>-->
+                    <!--                        <button name="action_approve_2" type="object" string="Approve II" invisible="state != 'approve_1'"/>-->
+                    <!--                        <button name="action_approve_3" type="object" string="Approve III" invisible="state != 'approve_2'"/>-->
+                    <button name="action_manual_close_wizard" type="object" string="Closed"
+                            invisible="state not in ['approve_3', 'final_approve']"/>
+                    <!--                    <button name="action_register_to_pr" type="object" string="Register To PR"-->
+                    <!--                            invisible="state != 'final_approve' or register_to_pr"/>-->
+                    <button name="action_register_to_pr" type="object" string="Register To PR" invisible="hide_register_to_pr_btn or register_to_pr"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset To Draft"
+                            invisible="hide_reset_to_draft_btn"/>
+                    <!--                            invisible="state != 'submit'"/>-->
+                    <!--                        <button name="action_reject" type="object" string="Reject" invisible="picking_state != 'draft' or state in ['reject', 'draft', 'cancel']" style="background-color: red;"/>-->
+                    <!--                        <button name="action_cancel_to_request" type="object" string="Cancel Reqeust" invisible="state not in ['approve_1', 'approve_2', 'approve_3', 'final_approve'] or picking_state != 'draft' or has_request_to_cancel == False"/>-->
+                    <!--                        <button name="action_request_to_cancel" type="object" string="Request To Cancel" invisible="not is_request_user or state not in ['approve_1', 'approve_2', 'approve_3', 'final_approve'] or picking_state != 'draft' or has_request_to_cancel == True"/>-->
+                    <!--                    <button name="action_generate_internal_picking" type="object" string="Generate Transfer"-->
+                    <!--                            invisible="state not in ['approve_3', 'final_approve'] or picking_state in ['full'] or request_type != 'location_transfer' or request_type not in ['stock_transfer', 'location_transfer']"/>-->
+                    <!--                    <button name="action_generate_internal_picking" type="object" string="Generate Transfer"-->
+                    <!--                            invisible="hide_wh_transfer_btn"/>-->
+                    <!--                    <button name="action_generate_internal_picking" type="object" string="Generate Warehouse Transfer"-->
+                    <!--                            invisible="state not in ['approve_3', 'final_approve'] or picking_state in ['full']"/>-->
+                    <button name="action_generate_internal_picking" type="object" string="Generate Warehouse Transfer" invisible="hide_wh_transfer_btn"/>
+                    <button name="action_cancel_wizard" string="Cancel" type="object"
+                            invisible="state not in ('draft')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button string="Transfer" type="object"
+                                name="action_view_internal_picking"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="picking_state == 'draft'"
+                        />
+                        <button string="Material Usage" type="object"
+                                name="action_view_material_usage"
+                                class="oe_stat_button" icon="fa-cubes"
+                                invisible="material_usage_count == 0">
+                            <field name="material_usage_count" widget="statinfo" string="Material Usage"/>
+                        </button>
+                    </div>
+                    <h2>
+                        <field name="name" nolabel="True" readonly="True"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="hide_wh_transfer_btn" invisible="1"/>
+                            <field name="hide_register_to_pr_btn" invisible="1"/>
+                            <field name="order_type" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="schedule_date" readonly="state != 'draft'"/>
+                            <field name="required_date" readonly="state != 'draft'"/>
+                            <field name="department_id"/>
+                            <field name="location_dest_id"
+                                   domain="[('usage', '=', 'internal')]"
+                                   readonly="state != 'draft'"
+                                   groups="stock.group_stock_user"/>
+                            <field name="location_dest_id"
+                                   domain="[('usage', '=', 'internal')]"
+                                   readonly="1"
+                                   groups="!stock.group_stock_user"/>
+                            <field name="create_uid"/>
+                            <field name="hide_reset_to_draft_btn" invisible="1"/>
+                            <field name="create_date"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="hide_review_btn" invisible="1"/>
+                            <field name="hide_hod_approve_btn" invisible="1"/>
+                        </group>
+                        <group>
+                            <!--                            <field name="request_type" required="0" readonly="picking_state != 'draft' or state in ['submit','final_approve','reject']" invisible="state not in ['draft', 'submit', 'final_approve', 'manual_close', 'cancel', 'reject'] "/>-->
+                            <field name="request_type_id"
+                                   readonly="picking_state != 'draft' or state in ['submit','final_approve','reject']"/>
+                            <!--                            invisible="state not in ['draft', 'submit', 'final_approve', 'manual_close', 'cancel', 'reject'] "-->
+                            <field name="employee_id" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <!--                            <field name="register_to_pr"-->
+                            <!--                                   invisible="state != 'final_approve' or request_type != 'stock_transfer'"-->
+                            <!--                                   readonly="state == 'final_approve'"/>-->
+                            <field name="register_to_pr"
+                                   invisible="state != 'final_approve'"
+                                   readonly="state == 'final_approve'"/>
+                            <field name="generate_pr"
+                                   invisible="1"
+                                   readonly="state == 'final_approve'"/>
+                            <field name="purchase_request_id" readonly="1"/>
+                            <field name="mi_ids" widget="many2many_tags"
+                                   readonly="state in ['submit','final_approve','reject']"/>
+                            <field name="sale_order_ids" widget="many2many_tags"
+                                   readonly="state in ['submit','final_approve','reject']"/>
+                            <field name="backup_data_ref" readonly="state == 'final_approve'"/>
+                            <field name="register_to_mo" invisible="1"/>
+                            <field name="register_to_mr" invisible="1"/>
+                            <field name="has_request_to_cancel" invisible="1"/>
+                            <field name="is_request_user" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Items">
+                            <field name="line_ids" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                                   readonly="state in ['submit','final_approve']">
+                                <list string="Usage Items" editable="bottom">
+                                    <field name="product_code" force_save="1" readonly="1"/>
+                                    <field name="product_id" context="{'display_default_code': False}"
+                                           readonly="parent.state in ['reject']"
+                                           domain="[('categ_id.order_type', '=', order_type)]"
+                                    />
+                                    <!--                                    ('is_storable', '=', True),-->
+                                    <!--        ('type', '=', 'consu'),-->
+
+                                    <!--                                    <field name="description"/>-->
+                                    <field name="remark" readonly="parent.state in ['reject']"/>
+                                    <field name="product_uom_qty" string="Requested Quantity"
+                                           readonly="parent.state in ['reject']"/>
+                                    <field name="on_hand_qty" readonly="1" force_save="1" column_invisible="1"/>
+                                    <field name="product_uom" force_save="1" string="UOM"/>
+                                    <field name="done_uom_id" force_save="1" column_invisible="1"/>
+                                    <field name="product_uom_category_id" column_invisible="1"/>
+                                    <!--                                        <field name="grade_id" optional="hide"/>-->
+                                    <field name="categ_id" optional="hide"/>
+                                    <!-- <field name="class_id" optional="hide"/> -->
+                                    <!--                                        <field name="group_id" optional="hide"/>-->
+                                    <field name="brand_id" optional="hide"/>
+                                    <field name="product_color" optional="hide"/>
+                                    <field name="mil_name" optional="hide"/>
+                                    <field name="country_of_origin" optional="hide"/>
+                                    <field name="item_type" optional="hide"/>
+                                    <field name="specification" optional="hide"/>
+                                    <field name="mi_id" optional="hide"/>
+                                    <field name="order_id" optional="hide"/>
+                                    <field name="issued_qty" optional="hide" force_save="1"/>
+                                    <field name="remaining_qty" optional="hide" force_save="1"/>
+                                    <field name="cancel_qty" optional="hide" force_save="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_base_qty" readlonly="1" digits="[16,5]"/>
+                                <field name="total_doc_qty" readlonly="1" digits="[16,5]"/>
+                            </group>
+                        </page>
+                        <!--                        <page string="Warehouse">-->
+                        <!--                            <group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="location_id" readonly="1" force_save="1" invisible="1"/>-->
+                        <!--                                    <field name="location_dest_id" readonly="state != 'draft'"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <page string="Picking" invisible="1">
+                            <field name="picking_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                                <list string="Usage Items">
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Approver" invisible="1">
+                            <group>
+                                <group>
+                                    <field name="approver_1_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                    <field name="approver_2_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                    <field name="approver_3_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Additional Info.">
+                            <group>
+                                <group>
+                                    <field name="picking_state"/>
+                                    <field name="company_id" readonly="1" force_save="1"/>
+                                    <!--                                    <field name="location_dest_id" readonly="state != 'draft'" invisible="request_type not in ['location_transfer', 'material_usage']" domain="[('usage', '=', 'internal')]"/>-->
+                                    <!--                                    <field name="location_dest_id" readonly="state != 'draft'" invisible="request_type not in ['stock_transfer']" domain="[('usage', '=', 'transit')]"/>-->
+                                    <!--                                    <field name="location_dest_id" readonly="state != 'draft'" domain="[('usage', '=', 'internal')]"/>-->
+                                    <!--                                    <field name="location_dest_id" readonly="state != 'draft'" domain="[('usage', '=', 'transit')]"/>-->
+
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Usage Line" invisible="1" groups="stock.group_stock_user">
+                            <field name="material_usage_line" widget="one2many_list" colspan="5" nolabel="1"
+                                   mode="list">
+                                <list string="Usage Items">
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <field name="note" nolabel="1" placeholder="Note..." readonly="state == 'final_approve'"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="material_requisition_view_tree" model="ir.ui.view">
+        <field name="name">material.requisition.view.tree</field>
+        <field name="model">material.requisition</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="request_type_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="order_type"/>
+                <!--                <field name="purchase_request_ids" widget="many2many_tags"/>-->
+                <field name="purchase_request_id"/>
+                <field name="picking_state" widget="badge" decoration-info="picking_state == 'draft'"
+                       decoration-danger="picking_state == 'partial'"
+                       decoration-success="picking_state == 'full'"/>
+                <field name="assign_date" string="Current Assign Date"/>
+                <field name="register_to_pr"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'final_approve'"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_material_requisition" model="ir.actions.act_window">
+        <field name="name">Material Requisition</field>
+        <field name="res_model">material.requisition</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--    <record id="action_mr_wh_transfer" model="ir.actions.act_window">-->
+    <!--        <field name="name">WH Transfer</field>-->
+    <!--        <field name="res_model">material.requisition</field>-->
+    <!--        <field name="context">{'default_request_type': 'stock_transfer'}</field>-->
+    <!--        <field name="domain">[('request_type', '=', 'stock_transfer')]</field>-->
+    <!--        <field name="view_mode">list,form</field>-->
+    <!--    </record>-->
+
+    <!--    <record id="action_mr_loc_transfer" model="ir.actions.act_window">-->
+    <!--        <field name="name">Location Transfer</field>-->
+    <!--        <field name="res_model">material.requisition</field>-->
+    <!--        <field name="context">{'default_request_type': 'location_transfer'}</field>-->
+    <!--        <field name="domain">[('request_type', '=', 'location_transfer')]</field>-->
+    <!--        <field name="view_mode">list,form</field>-->
+    <!--    </record>-->
+
+    <!--    <record id="action_mr_usage_transfer" model="ir.actions.act_window">-->
+    <!--        <field name="name">Usage Transfer</field>-->
+    <!--        <field name="res_model">material.requisition</field>-->
+    <!--        <field name="context">{'default_request_type': 'material_usage'}</field>-->
+    <!--        <field name="domain">[('request_type', '=', 'material_usage')]</field>-->
+    <!--        <field name="view_mode">list,form</field>-->
+    <!--    </record>-->
+
+    <menuitem id="menu_material_requisition" name="Material Requisition" sequence="1"
+              parent="innovix_material_requisition.menu_material_requisition_sub_root"
+              action="innovix_material_requisition.action_material_requisition"/>
+
+    <!--    <menuitem id="menu_root_operation_mrp" name="MR" sequence="1"-->
+    <!--              parent="innovix_material_requisition.menu_material_requisition_sub_root" />-->
+
+    <!--    <menuitem id="menu_mr_wh_transfer" name="WH Transfer" sequence="1"-->
+    <!--              parent="innovix_material_requisition.menu_root_operation_mrp"-->
+    <!--              action="innovix_material_requisition.action_mr_wh_transfer"/>-->
+
+    <!--    <menuitem id="menu_mr_loc_transfer" name="Location Transfer" sequence="2"-->
+    <!--              parent="innovix_material_requisition.menu_root_operation_mrp"-->
+    <!--              action="innovix_material_requisition.action_mr_loc_transfer"/>-->
+
+    <!--    <menuitem id="menu_mr_usage_transfer" name="Usage Transfer" sequence="3"-->
+    <!--              parent="innovix_material_requisition.menu_root_operation_mrp"-->
+    <!--              action="innovix_material_requisition.action_mr_usage_transfer"/>-->
+
+
+</odoo>

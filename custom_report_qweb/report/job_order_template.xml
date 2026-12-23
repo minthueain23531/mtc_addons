@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom External Layout Template With Logo Header and Footer-->
+    <!-- Use By Job Order-->
+    <template id="external_layout_11">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <t t-call="custom_report_qweb.external_layout_content_11">
+            <t t-out="0"/>
+        </t>
+    </template>
+
+    <template id="external_layout_content_11">
+
+        <div class="header">
+            <table style="width:100%;">
+                <tr>
+                    <td style="width:30%; vertical-align:middle; padding-right:10px;">
+                        <img t-att-src="'/web/image/res.company/%s/logo' % user.company_id.id"
+                             style="width: 40%; height: auto;" alt="Company Logo"/>
+                    </td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Body Section -->
+        <div t-attf-class="article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}"
+             t-attf-style="{{ 'background-image: url(%s);' % layout_background_url if layout_background_url else '' }}"
+             t-att-data-oe-model="o and o._name"
+             t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-call="web.address_layout"/>
+            <h2 t-out="layout_document_title"/>
+            <t t-out="0"/>
+        </div>
+
+        <!-- Footer Section -->
+         <div class="footer"
+             style="width:100%; font-size:11px; margin-top:20px; border-top:1px solid #000; padding-top:5px; position: relative; line-height: 1.4;">
+            <div style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);">
+                Page <span class="page"/> of <span class="topage"/>
+            </div>
+        </div>
+    </template>
+</odoo>

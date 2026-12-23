@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_material_usage_from_inherited_innovix_branch" model="ir.ui.view">
+            <field name="name">material.usage.form.inherit.branch</field>
+            <field name="model">material.usage</field>
+            <field name="inherit_id" ref="innovix_material_usage.material_usage_from"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='journal_id']" position="after">
+                    <field name="branch_id" readonly="state != 'draft'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

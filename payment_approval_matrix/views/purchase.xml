@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="purchase_order_form_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">purchase.order.inherit.approval.matrix</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="approval_status" invisible="1"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="To Approve Persons">
+                        <field name="show_approval_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0" edit="0">
+                                <field name="user_ids" widget="many2many_tags" />
+                                <field name="level"/>
+                                <field name="done_approval_id"/>
+                                <field name="done_date"/>
+                            </list>
+                        </field>
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase_order_kpis_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit.approval.matrix</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase_order_view_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit.approval.matrix</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="replace">
+                    <list decoration-muted="state == 'cancel'" decoration-info="invoice_status == 'to invoice'"
+                          string="Purchase Order" class="o_purchase_order" sample="1">
+                        <header>
+                            <button name="action_create_invoice" type="object" string="Create Bills"/>
+                            <button name="button_cancel" type="object" string="Cancel"
+                                    confirm="Are you sure you want to cancel the selected RFQs/Orders?"/>
+                        </header>
+                        <field name="priority" optional="show" widget="priority"/>
+                        <field name="partner_ref" optional="hide"/>
+                        <field name="name" string="Order Reference" readonly="1" decoration-bf="1"
+                               decoration-info="state in ('draft','sent')"/>
+                        <field name="date_approve" column_invisible="context.get('quotation_only', False)"
+                               optional="show"/>
+                        <field name="partner_id" readonly="state in ['cancel', 'done', 'purchase']"/>
+                        <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"
+                               optional="show" readonly="state in ['cancel', 'done', 'purchase']" column_invisible="True"/>
+                        <field name="company_id" groups="!base.group_multi_company" column_invisible="True"
+                               readonly="state in ['cancel', 'done', 'purchase']"/>
+
+                        <field name="date_order" column_invisible="not context.get('quotation_only', False)"
+                               readonly="state in ['cancel', 'done', 'purchase']" optional="show"/>
+                        <field name="activity_ids" widget="list_activity" optional="show"/>
+                        <field name="origin" optional="show"/>
+                        <field name="amount_untaxed" sum="Total Untaxed amount" string="Untaxed" widget="monetary"
+                               optional="hide" column_invisible="1" />
+                        <field name="amount_total" sum="Total amount" widget="monetary" optional="show"
+                               decoration-bf="1"/>
+                        <field name="approval_status"/>
+                        <field name="currency_id" column_invisible="True"
+                               readonly="state in ['cancel', 'done', 'purchase']"/>
+                        <field name="state" column_invisible="True"/>
+                        <field name="amount_total_cc" sum="Total amount" widget="monetary" optional="hide"/>
+                        <field name="receipt_status" optional="show"/>
+                        <field name="company_currency_id" column_invisible="True"/>
+                        <field name="invoice_status" widget="badge" decoration-success="invoice_status == 'invoiced'"
+                               decoration-info="invoice_status == 'to invoice'" optional="show"/>
+                        <field name="date_planned" column_invisible="context.get('quotation_only', False)"
+                               optional="show"/>
+
+                    </list>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

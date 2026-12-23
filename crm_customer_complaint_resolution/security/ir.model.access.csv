@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_root_cause,access_root_cause,model_root_cause,base.group_user,1,1,1,1
+access_complaint_solution,access_complaint_solution,model_complaint_solution,base.group_user,1,1,1,1
+access_complaint_stage,access_complaint_stage,model_complaint_stage,base.group_user,1,1,1,1
+access_customer_complaint,access_customer_complaint,model_customer_complaint,base.group_user,1,1,1,1
+access_customer_complaint_line,access_customer_complaint_line,model_customer_complaint_line,base.group_user,1,1,1,1
+

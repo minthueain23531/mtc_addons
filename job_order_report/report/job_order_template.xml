@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="job_order_reports">
+        <t t-call="web.html_container">
+            <t t-set="o" t-value="o"/>
+            <t t-set="company" t-value="company"/>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <h2>JOB ORDER LOG SHEET </h2>
+
+                    <!-- Button to download Excel -->
+                    <div class="text-right" style="margin-bottom: 15px;">
+                        <a t-att-href="'/report/excel/job_order?date_from=%s&amp;date_to=%s&amp;company_id=%s' % (date_from, date_to, company_id)"
+                           target="_blank"
+                           class="btn btn-primary"
+                           style="padding: 6px 12px; background-color: #A0522D; color: white; text-decoration: none; border-radius: 4px;">
+                            Export
+                        </a>
+                    </div>
+
+                    <div class="oe_structure"/>
+
+                    <table style="width: 100%; border-collapse: collapse;" name="job_order_table" border="1">
+                        <thead>
+                            <tr>
+                                <th>Sr.no</th>
+                                <th>Job Order No</th>
+                                <th>Product</th>
+                                <th>Order (Qty;)</th>
+                                <th>Start Date</th>
+                                <th>Finished Date</th>
+                                <th>Status</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr>
+                                    <td><t t-esc="doc['sr_no']"/></td>
+                                    <td><t t-esc="doc['job_order_no']"/></td>
+                                    <td><t t-esc="doc['product']"/></td>
+                                    <td><t t-esc="doc['qty']"/></td>
+                                    <td><t t-esc="doc['start_date']"/></td>
+                                    <td><t t-esc="doc['end_date']"/></td>
+                                    <td><t t-esc="doc['status']"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="daily_stock_report_preview">
+        <html>
+            <head>
+                <meta charset="UTF-8"/>
+                <title>Daily Stock Report</title>
+
+                <style>
+
+                    body {
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                    background: #f8f9fa;
+                    }
+
+                    .report-container {
+                    background: white;
+                    padding: 20px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                    font-size: 20px;
+                    font-weight: bold;
+                    }
+
+                    .report-info {
+                    margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                    border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                    padding: 5px 10px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                    font-weight: bold;
+                    background: #d3d3d3;
+                    }
+
+                    .xlsx-button {
+                    display: inline-block;
+                    padding: 8px 16px;
+                    background: #714B67;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                    color: white;
+                    }
+
+                    .table-wrapper {
+                    max-height: 70vh;
+                    max-width: 100%;
+                    overflow-x: auto;
+                    overflow-y: auto;
+                    border: 1px solid #ccc;
+                    }
+
+                    .report-table {
+                    border-collapse: collapse;
+                    min-width: 1800px;
+                    width: max-content;
+                    }
+
+                    .report-table th {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background: #d3d3d3;
+                    border: 1px solid #000;
+                    padding: 7px;
+                    text-align: center;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .report-table td {
+                    border: 1px solid #000;
+                    padding: 6px;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .text-center {
+                    text-align: center;
+                    }
+
+                    .text-right {
+                    text-align: right;
+                    }
+
+                    .grand-total {
+                    font-weight: bold;
+                    background: #eeeeee;
+                    }
+
+                </style>
+            </head>
+
+            <body>
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-title">
+                            Daily Stock Report
+                        </div>
+                        <div>
+                            <a t-att-href="'/daily_stock_report_wizard/download/excel?id=%s' % wizard.id" class="xlsx-button">
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.from_date.strftime('%d/%m/%Y') if wizard.from_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.to_date.strftime('%d/%m/%Y') if wizard.to_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Report Data -->
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Main Category</th>
+                                    <th>Group Category</th>
+                                    <th>Sub Category</th>
+                                    <th>Stock Code</th>
+                                    <th>Product</th>
+                                    <th>Lot No.</th>
+                                    <th>Opening</th>
+                                    <th>In</th>
+                                    <th>Out</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_lines" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="line.get('move_date')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('main_category')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('group_category')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('sub_category')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('code')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('description')"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.get('lot_no')"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('opening') or 0.00)"/>
+                                        </td>
+                                        <td class="text-right">
+                                           <t t-esc="'{:,.2f}'.format(line.get('qty_in') or 0.00)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('qty_out') or 0.00)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line.get('balance') or 0.00)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

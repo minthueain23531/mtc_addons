@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_payment_request_form_inherited" model="ir.ui.view">
+        <field name="name">payment.request.inherit.branch</field>
+        <field name="model">payment.request</field>
+        <field name="inherit_id" ref="payment_request.view_payment_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="before">
+                <field name="branch_id" string="Branch" readonly="state != 'draft'" required="True"/>
+            </xpath>
+        </field>
+    </record>
+    </data>
+</odoo>

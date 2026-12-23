@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bank_reconcile_access_control.BankRecRecordNotebookManualOperations"
+       t-inherit="account_accountant.BankRecRecordNotebookManualOperations"
+       t-inherit-mode="extension">
+        <xpath expr="//div[@name='amount_currency']//BankRecMonetaryField" position="attributes">
+            <attribute name="readonly">amountFieldReadonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='amount_currency']//Many2OneField" position="attributes">
+            <attribute name="readonly">currencyFieldReadonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='amount_transaction_currency']//BankRecMonetaryField" position="attributes">
+            <attribute name="readonly">amountFieldReadonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='amount_transaction_currency']//Many2OneField" position="attributes">
+            <attribute name="readonly">currencyFieldReadonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='balance']//BankRecMonetaryField" position="attributes">
+            <attribute name="readonly">amountFieldReadonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='partner_id']//Many2OneField" position="attributes">
+            <attribute name="readonly">readonly or (data.bank_transaction_edit_locked and line.data.flag === 'liquidity')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='date']//DateTimeField" position="attributes">
+            <attribute name="readonly">reconciled or data.bank_transaction_edit_locked</attribute>
+        </xpath>
+    </t>
+</templates>

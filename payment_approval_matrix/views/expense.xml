@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_expense_sheet_tree_inherit_approval_matri" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.tree.inherit.approval.matrix</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_expense_sheet_form_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.inherit.approval.matrix</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="To Approve Persons">
+                        <field name="show_approval_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0" edit="0">
+                                <field name="user_ids" widget="many2many_tags" />
+                                <field name="level"/>
+                                <field name="done_approval_id"/>
+                                <field name="done_date"/>
+                            </list>
+                        </field>
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

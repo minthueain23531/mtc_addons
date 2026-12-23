@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_payable_aged_report" model="ir.actions.client">
+        <field name="name">Payable Aged</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_payable_aged.payable_aged_report')}"/>
+    </record>
+
+    <menuitem id="menu_payable_aged_report"
+              name="Payable Aged"
+              parent="account.account_reports_partners_reports_menu"
+              action="action_payable_aged_report"
+              sequence="30"
+              groups="account.group_account_readonly"/>
+</odoo>

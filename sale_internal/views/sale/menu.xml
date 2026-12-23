@@ -1,0 +1,30 @@
+<odoo>
+    <!--    for product category menu-->
+    <menuitem id="menu_sale_product_category_level1"
+              name="Main Categories"
+              parent="sale.menu_product_categories"
+              sequence="1"
+              action="product_internal.action_product_category_level1"/>
+    <menuitem id="menu_sale_product_category_level2"
+              name="Group Categories"
+              parent="sale.menu_product_categories"
+              sequence="2"
+              action="product_internal.action_product_category_level2"/>
+    <menuitem id="menu_sale_product_category_level3"
+              name="Sub Categories"
+              parent="sale.menu_product_categories"
+              sequence="3"
+              action="product_internal.action_product_category_level3"/>
+    <menuitem id="menu_action_account_report_aged_receivable_for_saleteam"
+              name="Aged Receivable" action="account_reports.action_account_report_ar"
+              parent="sale.menu_sale_report" sequence="30"/>
+    <!--    Add 'Deliveries' menu under 'Orders' menu in sale order-->
+    <menuitem id="out_picking_for_sale" name="Deliveries" parent="sale.sale_order_menu"
+                  action="stock.method_action_picking_tree_outgoing" sequence="51"/>
+    <!--    ADD customer invoices and credit notes menu-->
+    <menuitem id="menu_action_move_out_invoice_type_for_sale" action="account.action_move_out_invoice"
+              parent="sale.sale_order_menu" sequence="52"/>
+    <menuitem id="menu_action_move_out_refund_type_for_sale" action="account.action_move_out_refund_type"
+              parent="sale.sale_order_menu" sequence="55"/>
+
+</odoo>

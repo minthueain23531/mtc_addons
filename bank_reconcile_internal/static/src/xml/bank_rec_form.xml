@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bank_reconcile_internal.BankRecRecordFormLineIds"
+       t-inherit="account_accountant.BankRecRecordFormLineIds"
+       t-inherit-mode="extension">
+        <xpath expr="//td[@field='name']/t[1]" position="attributes">
+            <attribute name="t-if">line.data.source_aml_move_id[0] and ['new_aml', 'aml', 'liquidity'].includes(line.data.flag)</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="bank_reconcile_internal.BankRecRecordNotebookManualOperations"
+       t-inherit="account_accountant.BankRecRecordNotebookManualOperations"
+       t-inherit-mode="extension">
+        <xpath expr="//div[@name='account_id']" position="before">
+            <div name="journal_entry_id"
+                 t-if="line.data.flag === 'liquidity' and line.data.journal_entry_id and line.data.journal_entry_id[0]"
+                 class="o_wrap_field d-flex d-sm-contents flex-column">
+                <div class="o_cell o_wrap_label flex-grow-1 flex-sm-grow-0 w-100 text-break text-900">
+                    <label class="o_form_label o_form_label_readonly">Journal Entry</label>
+                </div>
+                <div class="o_cell o_wrap_input flex-grow-1 flex-sm-grow-0 w-100">
+                    <div class="o_field_widget o_field_many2one">
+                        <Many2OneField
+                            name="'journal_entry_id'"
+                            record="line"
+                            readonly="true"
+                            canOpen="true"
+                            canQuickCreate="false"
+                            canCreateEdit="false"
+                        />
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

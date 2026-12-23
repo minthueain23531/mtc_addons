@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+
+    <!-- Sale Analysis HTML Preview                                -->
+
+    <template id="sale_analysis_report_preview">
+
+        <html>
+
+            <head>
+
+                <meta charset="utf-8"/>
+
+                <title>
+                    Sale Analysis Detail Report
+                </title>
+
+                <style>
+
+                    body {
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                    background: #f8f9fa;
+                    }
+
+                    .report-container {
+                    background: white;
+                    padding: 20px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                    font-size: 20px;
+                    font-weight: bold;
+                    }
+
+                    .report-info {
+                    margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                    border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                    padding: 5px 10px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                    font-weight: bold;
+                    background: #d3d3d3;
+                    }
+
+                    .xlsx-button {
+                    display: inline-block;
+                    padding: 8px 16px;
+                    background: #714B67;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                    color: white;
+                    }
+
+                    .table-wrapper {
+                    max-height: 70vh;
+                    max-width: 100%;
+                    overflow-x: auto;
+                    overflow-y: auto;
+                    border: 1px solid #ccc;
+                    }
+
+                    .report-table {
+                    border-collapse: collapse;
+                    min-width: 1800px;
+                    width: max-content;
+                    }
+
+                    .report-table th {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background: #d3d3d3;
+                    border: 1px solid #000;
+                    padding: 7px;
+                    text-align: center;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .report-table td {
+                    border: 1px solid #000;
+                    padding: 6px;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .text-center {
+                    text-align: center;
+                    }
+
+                    .text-right {
+                    text-align: right;
+                    }
+
+                    .grand-total {
+                    font-weight: bold;
+                    background: #eeeeee;
+                    }
+
+                </style>
+
+            </head>
+
+
+            <body>
+
+                <div class="report-container">
+
+                    <!-- ================================================= -->
+                    <!-- Header                                             -->
+                    <!-- ================================================= -->
+
+                    <div class="report-header">
+
+                        <div class="report-title">
+                            Sale Analysis Detail Report
+                        </div>
+
+                        <div>
+
+                            <a
+                                    t-att-href="'/sale_analysis_report/download?wizard_id=%s' % wizard.id"
+                                    class="xlsx-button">
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Report Filter Information                         -->
+                    <!-- ================================================= -->
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.from_date.strftime('%d/%m/%Y') if wizard.from_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.to_date.strftime('%d/%m/%Y') if wizard.to_date else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- Scrollable Table                                  -->
+                    <!-- ================================================= -->
+
+                    <div class="table-wrapper">
+
+                        <table class="report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        No
+                                    </th>
+
+                                    <th>
+                                        Invoice Date
+                                    </th>
+
+                                    <th>
+                                        Invoice Number
+                                    </th>
+
+                                    <th>
+                                        Source Document
+                                    </th>
+
+                                    <th>
+                                        Customer Name
+                                    </th>
+
+                                    <th>
+                                        Invoice Item Name
+                                    </th>
+
+                                    <th>
+                                        Product Code
+                                    </th>
+
+                                    <th>
+                                        Quantity
+                                    </th>
+
+                                    <th>
+                                        Invoice Selling Price
+                                    </th>
+
+                                    <th>
+                                        Invoice Net Price
+                                    </th>
+
+                                    <th>
+                                        Taxed Amount
+                                    </th>
+
+                                    <th>
+                                        Invoice Total
+                                    </th>
+
+                                    <th>
+                                        Invoice Balance
+                                    </th>
+
+                                    <th>
+                                        Company
+                                    </th>
+
+                                    <th>
+                                        Sale Team
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <t t-foreach="report_lines"
+                                   t-as="line">
+
+                                    <tr>
+
+                                        <td class="text-center">
+                                            <t t-esc="line_index + 1"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['invoice_date'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['invoice_number'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['source_doc'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['partner_name'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['product_name'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['product_code'] or ''"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['quantity'])"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['selling_price'])"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['net_price'])"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['tax_amount'])"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['invoice_total'])"/>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <t t-esc="'{:,.2f}'.format(line['balance'])"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['company'] or ''"/>
+                                        </td>
+
+                                        <td>
+                                            <t t-esc="line['team_name'] or ''"/>
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+
+                                <!-- ========================================= -->
+                                <!-- Grand Total                              -->
+                                <!-- ========================================= -->
+
+                                <tr class="grand-total">
+
+                                    <td colspan="11">
+                                        Grand Total
+                                    </td>
+
+                                    <td class="text-right">
+                                        <t t-esc="'{:,.2f}'.format(grand_total)"/>
+                                    </td>
+
+                                    <td colspan="3">
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </body>
+
+        </html>
+
+    </template>
+
+</odoo>

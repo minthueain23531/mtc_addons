@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_purchase_order_form_inherit">
+        <field name="name">view_purchase_order_form_inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[
+                    ('state', 'in', ['approved']),
+                    ('supplier_rank', '>', 0)
+                ]
+                </attribute>
+            </xpath>
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="string">Purchase Order Date</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="replace">
+                <field name="user_id" domain="[('share', '=', False)]"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">context.get('quotation_only', False)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="quotation_name" readonly="1" invisible="not context.get('quotation_only', False)"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='requisition_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='notes']" position="attributes">-->
+<!--                <attribute name="readonly">state in ('purchase','done')</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='requisition_id']" position="after">
+                <field name="purchase_sequence_type_id" readonly="True"/>
+                <field name="request_type_ids" readonly="True"/>
+                <field name="purchase_requests" readonly="True" force_save="1"/>
+                <field name="reference_no" readonly="state == 'done'" />
+                <field name="reference_date" readonly="state == 'done'"/>
+                <field name="purchase_type_id" invisible="1"/>
+                <field name="order_type" readonly="state == 'done'" required="1" force_save="1"/>
+                <field name="trade_term_id" readonly="True" force_save="1"/>
+                <field name="mill" readonly="True" force_save="1"/>
+                <field name="shipment" readonly="True" force_save="1"/>
+                <field name="payment_term_id" readonly="True" force_save="1"/>
+                <field name="reason" readonly="True" force_save="1"/>
+                <field name="tax_type" readonly="True" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="string">Product Code</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='product_uom']" position="attributes">-->
+            <!--                <attribute name="string">UOM</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='date_planned']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="exchange_rate"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="attributes">
+                <attribute name="readonly">state in ['draft', 'cancel', 'done', 'purchase']</attribute>
+            </xpath>
+
+            <!--            <xpath expr="//div[@name='button_box']" position="inside">-->
+            <!--                <button class="oe_stat_button"-->
+            <!--                    name="action_view_stock_moves"-->
+            <!--                    type="object"-->
+            <!--                    groups="purchase.group_purchase_user"-->
+            <!--                    icon="fa-truck"-->
+            <!--                    invisible="stock_move_count == 0">-->
+            <!--                    <field string="Packing Lists" name="stock_move_count" widget="statinfo" />-->
+            <!--                </button>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']"-->
+            <!--                   position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//button[@name='button_confirm']" position="attributes">-->
+            <!--                <attribute name="invisible">0</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='effective_date']" position="after">
+                <field name="contact_number" readonly="state in ['cancel', 'done', 'purchase']"/>
+                <field name="backup_data_ref" readonly="state in ['cancel', 'done', 'purchase']"/>
+                <field name="country_id" readonly="1"/>
+                <field name="standard" readonly="1"/>
+                <field name="invoice_method" readonly="1"/>
+                <field name="port_of_loading" readonly="1"/>
+                <field name="quantity_tolerance" readonly="1"/>
+                <field name="weight_tolerance" readonly="1"/>
+            </xpath>
+            <xpath expr="//button[@name='button_cancel']" position="after">
+                <button name="button_confirm"
+                        string="Confirm Order"
+                        type="object"
+                        context="{'validate_analytic': True}"
+                        class="oe_highlight"
+                        id="bid_confirm"
+                        data-hotkey="q"
+                        invisible="state != 'draft' and state != 'sent'"/>
+
+            </xpath>
+            <xpath expr="//button[@name='button_cancel']" position="replace">
+                <button name="action_cancel_wizard" invisible="state not in ('draft', 'to approve', 'sent', 'purchase')"
+                        string="Cancel" type="object" data-hotkey="x"/>
+            </xpath>
+             <!-- Add button box for return resupply pickings -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_view_return_resupply"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        invisible="return_resupply_picking_count == 0"
+                        >
+                    <field name="return_resupply_picking_count" widget="statinfo" string="Return Resupply"/>
+                </button>
+            </xpath>
+
+            <!-- Add Return Resupply button in header -->
+            <xpath expr="//header/button[@name='action_create_invoice']" position="after">
+                <button name="action_return_resupply"
+                        string="Return Resupply"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state not in ['purchase', 'done'] or has_returned_resupply == True or subcontracting_resupply_picking_count == 0"
+                       />
+            </xpath>
+
+            <!-- Add invisible fields for conditions -->
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="has_returned_resupply" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="vendor_address" readonly="state == 'done'" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="attributes">
+                <attribute name="readonly">state == 'done'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+                <field name="thickness" optional="show"/>
+                <field name="width" optional="show"/>
+                <field name="density" optional="show"/>
+                <field name="length" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="replace">
+                <list string="Purchase Order Lines" editable="bottom">
+                    <control>
+                        <create name="add_product_control" string="Add a product"/>
+                        <create name="add_section_control" string="Add a section"
+                                context="{'default_display_type': 'line_section'}"/>
+                        <create name="add_note_control" string="Add a note"
+                                context="{'default_display_type': 'line_note'}"/>
+                        <button name="action_add_from_catalog" string="Catalog" type="object" class="px-4 btn-link"
+                                context="{'order_id': parent.id}"/>
+                    </control>
+                    <field name="tax_calculation_rounding_method" column_invisible="True"/>
+                    <field name="display_type" column_invisible="True"/>
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="currency_id" column_invisible="True"/>
+                    <field name="state" column_invisible="True"/>
+                    <field name="ref_id" column_invisible="1"/>
+                    <field name="product_type" column_invisible="True"/>
+                    <field name="product_uom" column_invisible="True" groups="!uom.group_uom"/>
+                    <field name="product_uom_category_id" column_invisible="True"/>
+                    <field name="invoice_lines" column_invisible="True"/>
+                    <field name="sequence" widget="handle"/>
+                    <field name="no"/>
+                    <field name="product_code"/>
+                    <field name="product_id" widget="product_label_section_and_note_field"
+                           readonly="state in ('purchase', 'to approve', 'done', 'cancel') or is_downpayment"
+                           required="not display_type and not is_downpayment"
+                           context="{'partner_id':parent.partner_id, 'quantity':product_qty, 'company_id': parent.company_id,'display_default_code': False}"
+                           force_save="1" string="Product Name"
+                           domain="[('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', 'parent_of', parent.company_id)]"/>
+                    <field name="name" widget="section_and_note_text" optional="show"/>
+                    <field name="product_grade" optional="hide"/>
+                    <field name="specification" optional="hide"/>
+                    <field name="brand_id" optional="hide"/>
+                    <field name="coating_id" optional="hide"/>
+                    <field name="country_of_origin" optional="hide" string="CO"/>
+                    <field name="remark" optional="hide" />
+                    <field name="price_unit" readonly="1"/>
+                    <!--                    <field name="sec_uom" readonly="parent.state in ('purchase', 'done')" optional="show"/>-->
+                    <!--                    <field name="sec_product_uom" readonly="1" optional="show"/>-->
+                    <field name="product_uom" string="Doc UOM" groups="uom.group_uom"
+                           readonly="1"
+                           required="not display_type and not is_downpayment" options="{'no_open': True}" force_save="1"
+                           optional="show"/>
+                    <field name="product_qty" readonly="1"/>
+                    <field name="product_packaging_qty" invisible="not product_id or not product_packaging_id"
+                           groups="product.group_stock_packaging" optional="show"/>
+                    <field name="qty_received" string="Received"
+                           column_invisible="parent.state not in ('purchase', 'done')"
+                           readonly="qty_received_method != 'manual' or is_downpayment" optional="show"/>
+                    <field name="qty_invoiced" string="Billed"
+                           column_invisible="parent.state not in ('purchase', 'done')"
+                           optional="show"/>
+                    <field name="taxes_id" widget="many2many_tags"
+                           domain="[('type_tax_use', '=', 'purchase'), ('company_id', 'parent_of', parent.company_id), ('country_id', '=', parent.tax_country_id), ('active', '=', True)]"
+                           context="{'default_type_tax_use': 'purchase', 'search_view_ref': 'account.account_tax_view_search'}"
+                           options="{'no_create': True}" optional="show" readonly="is_downpayment"/>
+                    <field name="discount" string="Disc.%" width="50px" readonly="qty_invoiced != 0" optional="hide"/>
+                    <field name="price_subtotal" string="Amount"/>
+                    <field name="date_planned" optional="hide" required="not display_type and not is_downpayment"
+                           force_save="1"
+                           readonly="is_downpayment"/>
+                    <field name="analytic_distribution" widget="analytic_distribution" optional="hide"
+                           groups="analytic.group_analytic_accounting"
+                           options="{'product_field': 'product_id', 'business_domain': 'purchase_order', 'amount_field': 'price_subtotal'}"/>
+                    <field name="product_packaging_id" invisible="not product_id"
+                           context="{'default_product_id': product_id, 'list_view_ref':'product.product_packaging_tree_view', 'form_view_ref':'product.product_packaging_form_view'}"
+                           groups="product.group_stock_packaging" optional="show"/>
+                    <field name="qty_received_manual" column_invisible="True"/>
+                    <field name="qty_received_method" column_invisible="True"/>
+                    <button name="action_purchase_history" type="object" icon="fa-history" title="Purchase History"
+                            invisible="not id" column_invisible="True"/>
+
+
+                </list>
+            </xpath>
+            <!--            <xpath expr="//notebook" position="inside">-->
+            <!--                <page string="Remark">-->
+            <!--&lt;!&ndash;                    <field name="pr_request_line_ids" widget="one2many_list" colspan="5" nolabel="1"&ndash;&gt;-->
+            <!--&lt;!&ndash;                           mode="list"&ndash;&gt;-->
+            <!--&lt;!&ndash;                           readonly="True">&ndash;&gt;-->
+            <!--&lt;!&ndash;                        <list editable="bottom">&ndash;&gt;-->
+            <!--&lt;!&ndash;                            <field name="product_id"/>&ndash;&gt;-->
+            <!--&lt;!&ndash;                            <field name="unit"/>&ndash;&gt;-->
+            <!--&lt;!&ndash;                            <field name="qty"/>&ndash;&gt;-->
+            <!--&lt;!&ndash;                            <field name="remark"/>&ndash;&gt;-->
+            <!--&lt;!&ndash;                        </list>&ndash;&gt;-->
+            <!--&lt;!&ndash;                    </field>&ndash;&gt;-->
+            <!--                </page>-->
+            <!--            </xpath>-->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="action_view_payment_requests"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money">
+
+                    <field
+                            name="payment_request_count"
+                            widget="statinfo"
+                            string="Payment Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_purchase_order_list_inherit">
+        <field name="name">view_purchase_order_list_inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//list" position="attributes">-->
+<!--                <attribute name="create">false</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="create_date" string="Created Date"/>
+                <field name="date_approve"/>
+                <field name="quotation_name"/>
+                <field name="request_type_ids" string="Request Type" optional="show"/>
+                <field name="order_type" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="purchase.purchase_rfq" model="ir.actions.act_window">
+        <field name="name">Quotation</field>
+    </record>
+
+    <record model="ir.ui.view" id="purchase_order_view_tree_inherited_purchase_internal">
+        <field name="name">view_purchase_order_list_inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_planned']" position="after">
+                <field name="request_type_ids" string="Request Type" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="order_type" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="purchase_order_search_inherit_cancel_filter" model="ir.ui.view">
+        <field name="name">purchase.order.search.inherit.cancel.filter</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='invoiced']" position="after">
+                <filter name="cancelled_purchase_orders" string="Cancelled Purchase Orders" domain="[('state', '=', 'cancel')]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,630 @@
+<odoo>
+    <!-- QWeb Template -->
+    <template id="report_purchase_order_document" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="." position="replace">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="custom_report_qweb.custom_external_layout_logo_purchase_order">
+                        <!--                    <div style="height:130px;"></div>-->
+                        <div class="page">
+
+                            <!--                            <div style="text-align: center; font-weight: bold; font-size:12;">-->
+                            <!--                                <div style="margin:0;">-->
+                            <!--                                    <b>MOTTAMA TRADING COMPANY LIMITED</b>-->
+                            <!--                                </div>-->
+                            <!--                                <div style="margin:0;">-->
+                            <!--                                    <b>PURCHASE ORDER</b>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <!-- Supplier and Order Info -->
+                            <!--                            <table style="width:100%; font-size:9; margin-bottom:7px; border-collapse:collapse;">-->
+                            <!--                                <tbody style="border:none;">-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="width:20%; font-size:9;border:none;">-->
+                            <!--                                            <strong>Supplier Code</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:2%; font-size:9;border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:30%; font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.code or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="width:25%; font-size:9;border:none;">-->
+                            <!--                                            <strong>Purchase Order Date</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:2%; font-size:9;border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:25%; font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.date_order and doc.date_order.strftime('%d/%m/%Y') or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Supplier Name</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.name or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Purchase Order No</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.name or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Address</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.street or ''"/>-->
+                            <!--                                            <t t-esc="doc.partner_id.street2 or ''"/>-->
+                            <!--                                            <t t-esc="doc.partner_id.city or ''"/>-->
+                            <!--                                            <t t-esc="doc.partner_id.state_id.name or ''"/>-->
+                            <!--                                            <t t-esc="doc.partner_id.country_id.name or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>PR No</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.purchase_requests"/>-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Contact Person</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Reference No</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.reference_no or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Tel</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.phone or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Currency</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;border:none;border:none;border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.currency_id.name or ''" />-->
+                            <!--&lt;!&ndash;                                            <t t-esc="doc.reference_date and doc.reference_date.strftime('%d/%m/%Y') or ''"/>&ndash;&gt;-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Email</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.email or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong></strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong></strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;"></td>-->
+                            <!--                                    </tr>-->
+                            <!--                                    <tr style="border:none;font-size: 9;">-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong>Fax No.</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong>:</strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <t t-esc="doc.partner_id.fax or ''"/>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="width:15%;border:none;"></td>-->
+
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--                                            <strong></strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="border:none;">-->
+                            <!--                                            <strong></strong>-->
+                            <!--                                        </td>-->
+                            <!--                                        <td style="font-size:9;border:none;">-->
+                            <!--&lt;!&ndash;                                            <t t-esc="doc.requisition_id.name or ''"/>&ndash;&gt;-->
+                            <!--                                        </td>-->
+                            <!--                                    </tr>-->
+                            <!--                                </tbody>-->
+                            <!--                            </table>-->
+
+<!--                            <div style="height:25px"/>-->
+
+                            <!-- Order Line Table -->
+                            <table class="table table-sm"
+                                   style="width:100%; font-size:10; border-collapse:collapse; table-layout:fixed;">
+                                <colgroup>
+                                    <col style="width:5%;"/>
+                                    <col style="width:10%;"/>
+                                    <col style="width:15%;"/>
+                                    <col style="width:8%;"/>
+                                    <col style="width:10%;"/>
+                                    <col style="width:8%;"/>
+                                    <col style="width:6%;"/>
+                                    <col style="width:8%;"/>
+                                    <col style="width:6%;"/>
+                                    <col style="width:10%;"/>
+                                    <col style="width:14%;"/>
+                                </colgroup>
+                                <thead style="display: table-header-group;">
+                                    <tr style=" font-weight: bold;font-size: 10;">
+                                        <th style="border:1px solid #000;text-align:center; padding:4px; font-size:10;font-weight: bold;">
+                                            No.
+                                        </th>
+                                        <th style="border:1px solid #000;text-align:center; padding:4px;font-size:10;font-weight: bold;">
+                                            SKU Code
+                                        </th>
+                                        <th style="border:1px solid #000;text-align:center; padding:4px;font-size:10;font-weight: bold;">
+                                            Description
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Grade
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Specification
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Brand
+                                        </th>
+                                        <th style="border:1px solid #000;text-align:center; padding:4px;font-size:10;font-weight: bold;">
+                                            CO
+                                        </th>
+                                        <!--                                        <th style="border:1px solid #000;color:white; text-align:center;padding:4px;font-size:9;width:13%;">-->
+                                        <!--                                            Color-->
+                                        <!--                                        </th>-->
+                                        <!--                                        <th style="border:1px solid #000;color:white; text-align:center;padding:4px;font-size:9;width:13%;">-->
+                                        <!--                                            Size-->
+                                        <!--                                        </th>-->
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Unit Price
+                                            <!--                                            <br/>-->
+                                            <!--                                            <t t-esc="doc.currency_id.name or ''"/>-->
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Unit
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            QTY
+                                        </th>
+                                        <th style="border:1px solid #000; text-align:center;padding:4px;font-size:10;font-weight: bold;">
+                                            Amount
+                                            <!--                                            <br/>-->
+                                            <!--                                            <t t-esc="doc.currency_id.name or ''"/>-->
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody style="border:none;">
+                                    <t t-foreach="doc.order_line[:-1]" t-as="l">
+                                        <tr style="font-size: 10;page-break-inside: avoid;">
+                                            <td style="border:1px solid #000;text-align:center; padding:4px;">
+                                                <t t-esc="l_index + 1"/>
+                                            </td>
+                                            <td style="border:1px solid #000; padding:4px; ">
+                                                <t t-esc="l.product_id.default_code or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000; padding:4px;">
+                                                <t t-esc="l.product_id.categ_id.name or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000;text-align:center; padding:4px;">
+                                                <t t-esc="l.product_grade.name or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000;text-align:center; padding:4px;">
+                                                <t t-esc="l.specification or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000;text-align:center; padding:4px;">
+                                                <t t-esc="l.brand_id.name or ''"/>
+                                            </td>
+                                            <td style="border:1px solid #000;text-align:center; padding:4px;">
+                                                <t t-esc="l.country_of_origin.name or ''"/>
+                                            </td>
+                                            <!--                                            <td style="border:1px solid #000;text-align:center; padding:4px;">-->
+                                            <!--                                                <t t-esc="l.product_id.product_color.name or ''"/>-->
+                                            <!--                                            </td>-->
+                                            <!--                                            <td style="border:1px solid #000;text-align:center; padding:4px;">-->
+                                            <!--                                                <t t-esc="l.product_id.size or ''"/>-->
+                                            <!--                                            </td>-->
+                                            <td style="border:1px solid #000; padding:4px; text-align:right">
+                                                <t t-esc="'{:,.15g}'.format(l.price_unit or 0)"/>
+                                            </td>
+
+
+                                            <td style="border:1px solid #000; padding:4px; text-align:center;">
+                                                <t t-esc="l.product_uom.name or ''"/>
+
+                                            </td>
+                                            <td style="border:1px solid #000; text-align:right;padding:4px;">
+                                                <t t-esc="'{:,.5f}'.format(l.product_qty or 0.0)"/>
+                                            </td>
+                                            <td style="border:1px solid #000; padding:4px; text-align:right;">
+                                                <t t-esc="'{:,.2f}'.format(l.price_subtotal or 0.0)"/>
+                                            </td>
+
+                                        </tr>
+                                    </t>
+
+                                    <!-- FINAL BLOCK -->
+                                    <t t-if="doc.order_line">
+                                        <t t-set="l" t-value="doc.order_line[-1]"/>
+
+                                        <tr style="
+                                            page-break-inside:avoid !important;
+                                            break-inside:avoid !important;
+                                            border:none;
+                                        ">
+                                            <td colspan="11"
+                                                style="
+                                                width:100%;
+                                                padding:0;
+                                                margin:0;
+                                                border:none;
+                                            ">
+
+                                                <table style="
+                                                    width:100%;
+                                                    margin:0;
+                                                    padding:0;
+                                                    line-height:1.2;
+                                                    border:none;
+                                                    border-collapse:collapse;
+                                                    border-spacing:0;
+                                                    table-layout:fixed;
+                                                ">
+
+                                                    <!-- EXACT SAME COLUMN WIDTHS AS OUTER TABLE -->
+                                                    <colgroup>
+                                                        <col style="width:5%;"/>
+                                                        <col style="width:10%;"/>
+                                                        <col style="width:15%;"/>
+                                                        <col style="width:8%;"/>
+                                                        <col style="width:10%;"/>
+                                                        <col style="width:8%;"/>
+                                                        <col style="width:6%;"/>
+                                                        <col style="width:8%;"/>
+                                                        <col style="width:6%;"/>
+                                                        <col style="width:10%;"/>
+                                                        <col style="width:14%;"/>
+                                                    </colgroup>
+
+                                                    <tbody>
+
+                                                        <!-- LAST PRODUCT -->
+                                                        <tr style="
+                                                            border:none;
+                                                            font-size:10;
+                                                            page-break-inside:avoid;
+                                                        ">
+
+                                                            <!-- NO -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            ">
+                                                                <span t-esc="len(doc.order_line)"/>
+                                                            </td>
+
+                                                            <!-- SKU -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.product_id.default_code or ''"/>
+
+                                                            <!-- DESCRIPTION -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.product_id.categ_id.name or ''"/>
+
+                                                            <!-- GRADE -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.product_grade.name or ''"/>
+
+                                                            <!-- SPECIFICATION -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.specification or ''"/>
+
+                                                            <!-- BRAND -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.brand_id.name or ''"/>
+
+                                                            <!-- CO -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.country_of_origin.name or ''"/>
+
+                                                            <!-- UNIT PRICE -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:right;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="'{:,.15g}'.format(l.price_unit or 0)"/>
+
+                                                            <!-- UNIT -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:center;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="l.product_uom.name or ''"/>
+
+                                                            <!-- QTY -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:right;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="'{:,.5f}'.format(l.product_qty or 0.0)"/>
+
+                                                            <!-- AMOUNT -->
+                                                            <td style="
+                                                                border-left:1px solid #000;
+                                                                border-right:1px solid #000;
+                                                                border-top:none;
+                                                                border-bottom:1px solid #000;
+                                                                text-align:right;
+                                                                padding:4px;
+                                                                vertical-align:top;
+                                                            "
+                                                                t-esc="'{:,.2f}'.format(l.price_subtotal or 0.0)"/>
+
+                                                        </tr>
+
+                                                        <!-- AMOUNT BEFORE TAX -->
+                                                        <tr style="border:none;font-size: 10;">
+                                                            <td colspan="7" style="border:none;padding:4px;"></td>
+
+                                                            <td colspan="2"
+                                                                style="border:1px solid black; text-align:left; font-weight: bold;padding:4px;">
+                                                                Amount
+                                                                <br/>
+                                                                (Before Tax)
+                                                            </td>
+                                                            <td style="text-align:right; border:1px solid black;padding:4px;">
+                                                                <t t-esc="'{:,.5f}'.format(sum(doc.order_line.mapped('product_qty')))"/>
+                                                            </td>
+                                                            <td style="text-align:right; border:1px solid black;padding:4px;">
+                                                                <t t-esc="'{:,.2f}'.format(doc.amount_untaxed or 0.0)"/>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- DISCOUNT TOTAL -->
+                                                        <tr style="border:none;font-size: 10;">
+                                                            <td colspan="7" style="border:none;padding:4px;"></td>
+                                                            <td colspan="2"
+                                                                style="border:1px solid black; text-align:left;font-weight: bold;padding:4px;">Discount
+                                                                Total
+                                                            </td>
+                                                            <td style="text-align:right; border:1px solid black;padding:4px;"></td>
+                                                            <td style="text-align:right;border:1px solid black;padding:4px;">
+                                                                <t t-esc="'{:,.2f}'.format(doc.total_discount or 0.0)"/>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- TAX TOTAL -->
+                                                        <tr style="border:none;font-size: 10;">
+                                                            <td colspan="7" style="border:none;padding:4px;"></td>
+
+                                                            <td colspan="2"
+                                                                style="border:1px solid black; text-align:left;font-weight: bold;padding:4px;">Tax Total
+                                                            </td>
+                                                            <td style="text-align:right; border:1px solid black;padding:4px;"></td>
+                                                            <td style="text-align:right;border:1px solid black;padding:4px;">
+                                                                <t t-esc="'{:,.2f}'.format(doc.amount_tax or 0.0)"/>
+                                                            </td>
+                                                        </tr>
+
+                                                        <!-- AMOUNT AFTER TAX -->
+                                                        <tr style="border:none;font-size: 10;">
+                                                            <td colspan="7" style="border:none;padding:4px;"></td>
+
+                                                            <td colspan="2"
+                                                                style="border:1px solid black; text-align:left;font-weight: bold;padding:4px;">
+                                                                Amount
+                                                                <br/>
+                                                                (After Tax)
+                                                            </td>
+                                                            <td style="text-align:right; border:1px solid black;padding:4px;"></td>
+                                                            <td style="text-align:right;border:1px solid black;padding:4px;">
+                                                                <t t-esc="'{:,.2f}'.format(doc.amount_total or 0.0)"/>
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+
+                            </table>
+                            <div style="height:1px"/>
+                            <!-- Footer Signatures -->
+                            <div style="font-size:10;border:none;page-break-inside: avoid;">
+                                <b>Terms &amp; Conditions :</b>
+                            </div>
+                            <div style="height:5px;border:none;"/>
+                            <table style="border:none; font-size: 10">
+                                <tbody style="border:none;">
+                                    <tr style="border:none;font-size: 10;">
+                                        <td style="border:none;font-weight: bold">1.</td>
+                                        <td style="border:none; padding-left:5px;font-weight: bold">Trade Terms</td>
+                                        <td style="border:none; padding-left:5px;">:</td>
+                                        <td style="border:none; padding-left:5px;">
+                                            <t t-esc="doc.trade_term_id.name or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border:none;font-size: 10;">
+                                        <td style="border:none;font-weight: bold">2.</td>
+                                        <td style="border:none; padding-left:5px;font-weight: bold">Payment Terms</td>
+                                        <td style="border:none; padding-left:5px;">:</td>
+                                        <td style="border:none; padding-left:5px;white-space:nowrap;">
+                                            <t t-esc="doc.payment_term_id.name or ''"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="border:none;font-size: 10;">
+                                        <td style="border:none;font-weight: bold">3.</td>
+                                        <td style="border:none; padding-left:5px;font-weight: bold">Shipment Date</td>
+                                        <td style="border:none; padding-left:5px;">:</td>
+                                        <td style="border:none; padding-left:5px;">
+                                            <t t-esc="doc.shipment  or ''"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div style="font-size:10;">
+                                    <b>Remark :</b>
+                            </div>
+
+                            <div style="height:3px;"/>
+                            <table style="font-size: 10;">
+                                <tbody style="border:none;">
+                                    <tr style="border:none;">
+                                        <td style="border:none;">
+                                            1. Invoice should correspond to prices, terms, delivery
+                                            method and specifications listed above.
+                                        </td>
+                                    </tr>
+
+                                    <tr style="border:none;">
+                                        <td style="border:none;">
+                                            2. Deviation from the stated duration should be
+                                            notified immediately.
+                                        </td>
+                                    </tr>
+
+                                    <!--                                    <tr style="border:none;">-->
+                                    <!--                                        <td style="border:none;">-->
+                                    <!--                                            <t t-esc="doc.notes"/>-->
+                                    <!--                                        </td>-->
+                                    <!--                                    </tr>-->
+                                </tbody>
+                            </table>
+                            <div style="font-size:10; margin-top:2px;">
+                                <t t-esc="doc.notes"/>
+                            </div>
+                            <!-- Footer Section -->
+                            <!--                            <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+                            <!--                            <t t-set="footer_value_1"-->
+                            <!--                               t-value="doc.date_approve.strftime('%d/%m/%Y') if doc.date_approve else ''"/>-->
+                            <!--                            <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+                            <!--                            <t t-set="footer_value_2"-->
+                            <!--                               t-value="doc.date_planned.strftime('%d/%m/%Y') if doc.date_planned else ''"/>-->
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+
+</odoo>

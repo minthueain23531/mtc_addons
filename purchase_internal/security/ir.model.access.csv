@@ -1,0 +1,12 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_request,access_purchase_request,model_purchase_request,base.group_user,1,1,1,1
+access_purchase_request_line,access_purchase_request_line,model_purchase_request_line,base.group_user,1,1,1,1
+access_order_type_admin,access.order.type.admin,model_order_type,base.group_system,1,1,1,1
+access_order_type_user,access.order.type.user,model_order_type,base.group_user,1,0,0,0
+access_purchase_inquiry,access_purchase_inquiry,model_purchase_inquiry,base.group_user,1,1,1,1
+access_purchase_inquiry_line,access_purchase_inquiry_line,model_purchase_inquiry_line,base.group_user,1,1,1,1
+access_purchase_trade_term,access_trade_term,model_trade_term,base.group_user,1,1,1,1
+
+
+
+

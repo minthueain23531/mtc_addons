@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="monthly_stock_report.MonthField">
+        <span t-if="props.readonly" t-esc="label"/>
+        <button t-else="" type="button" t-att-id="props.id" t-ref="month-button"
+                class="btn btn-outline-secondary" t-on-click="openPicker">
+            <i class="fa fa-calendar me-2" aria-hidden="true"/>
+            <t t-if="label" t-esc="label"/>
+            <t t-else="">Select month and year</t>
+        </button>
+    </t>
+</templates>

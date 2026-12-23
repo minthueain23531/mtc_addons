@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Restore deleted UoM category -->
+    <record id="uom.uom_categ_wtime" model="uom.category" forcecreate="True">
+        <field name="name">Working Time</field>
+    </record>
+</odoo>

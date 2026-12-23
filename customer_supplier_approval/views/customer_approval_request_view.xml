@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_customer_approval_request_tree" model="ir.ui.view">
+        <field name="name">customer.approval.request.tree</field>
+        <field name="model">customer.approval.request</field>
+        <field name="arch" type="xml">
+            <list string="Customer Approval Requests">
+                <field name="partner_id"/>
+                <field name="request_date"/>
+                <field name="requested_by"/>
+                <field name="state"/>
+                <field name="approval_date"/>
+                <field name="approved_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_customer_approval_request_form" model="ir.ui.view">
+        <field name="name">customer.approval.request.form</field>
+        <field name="model">customer.approval.request</field>
+        <field name="arch" type="xml">
+            <form string="Customer Approval Request">
+                <header>
+                    <button string="Submit" type="object" name="action_submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button string="Approve" type="object" name="action_approve" class="btn-success"
+                            invisible="state != 'pending'"/>
+                    <button string="Reject" type="object" name="action_reject" class="btn-danger"
+                            invisible="state != 'pending'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,cancel" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <div>
+                            <field name="is_customer" invisible="1"/>
+                            <label for="partner_id" string="Customer" style="font-weight:bold;"
+                                   invisible="is_customer == False"/>
+                            <label for="partner_id" string="Vendor" style="font-weight:bold;"
+                                   invisible="is_customer != False"/>
+                        </div>
+                        <field name="partner_id" nolabel="1" required="1" readonly="1"/>
+                        <field name="request_date" readonly="1"/>
+                        <field name="requested_by" readonly="1"/>
+                        <field name="reason" required="1"/>
+                        <field name="approval_date" readonly="1"/>
+                        <field name="approved_by" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_customer_approval_request" model="ir.actions.act_window">
+        <field name="name">Customer Approval Requests</field>
+        <field name="res_model">customer.approval.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_customer_approval_request_root" name="Customer Approvals" sequence="60"
+              parent="sale.menu_sale_config"/>
+    <menuitem id="menu_customer_approval_request" name="Approval Requests"
+              parent="menu_customer_approval_request_root"
+              action="action_customer_approval_request" sequence="1"/>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_partner_form_sale_internal_inherit">
+        <field name="name">view_partner_form_sale_internal_inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='contact_addresses']/field[@name='child_ids']/form/sheet/group/group/field[@name='function']"
+                   position="after">
+                <field name="order_type" invisible="type != 'contact'"/>
+            </xpath>
+
+            <!-- Add `order_type` field in the kanban view -->
+            <xpath expr="//page[@name='contact_addresses']/field[@name='child_ids']/kanban/templates/t[@t-name='card']/main"
+                   position="before">
+                <div t-if="record.order_type.raw_value">
+                    <span class="text-muted">Order Type:</span>
+                    <field name="order_type"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="employee_id"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="string">User</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

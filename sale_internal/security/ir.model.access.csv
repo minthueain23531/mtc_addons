@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_car_number,access_car_number,model_car_number,base.group_user,1,1,1,1
+access_sale_demand,access_sale_demand,model_sale_demand,base.group_user,1,1,1,1
+access_sale_demand_line,access_sale_demand_line,model_sale_demand_line,base.group_user,1,1,1,1
+access_sale_order_reason,access_sale_order_reason,model_sale_order_reason,base.group_user,1,1,1,1

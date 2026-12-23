@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_lc_posted_correction_notify" model="res.groups">
+        <field name="name">Landed Cost Correction Notifications</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory"/>
+        <field name="comment">Users in this group receive notifications when a landed cost correction is automatically prepared.</field>
+    </record>
+</odoo>

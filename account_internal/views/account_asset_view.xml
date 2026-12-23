@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_account_asset_list_inherit1" model="ir.ui.view">
+            <field name="name">account.asset.list.view.inherit1</field>
+            <field name="model">account.asset</field>
+            <field name="inherit_id" ref="account_asset.view_account_asset_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="asset_code"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

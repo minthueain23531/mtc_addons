@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_inherit_shipping" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.shipping</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//header" position="inside">-->
+<!--                <button name="action_create_shipping_note" type="object" string="Create Shipping Note" class="btn-info"-->
+<!--                        invisible="state not in ('sale') or is_finish_shipping_note"/>-->
+<!--            </xpath>-->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_shipping" type="object" class="oe_stat_button" icon="fa-list"
+                        invisible="packing_count == 0">
+                    <field name="packing_count" widget="statinfo" string="Shipping Notes"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <field name="is_finish_shipping_note" invisible="1"/>
+                <field name="shipping_status" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_view_delivery']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="after">
+                <field name="done_packing_qty" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_list_upload_inherit_shipping" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.shipping</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="shipping_status" decoration-success="shipping_status == 'done'" decoration-info="shipping_status == 'draft'"
+                widget="badge" optional="show" width="150"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

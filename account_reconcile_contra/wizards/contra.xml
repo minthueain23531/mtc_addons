@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_contra_check_wizard" model="ir.ui.view">
+            <field name="name">contra.check.wizard</field>
+            <field name="model">contra.check</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <div class="alert alert-info mb-0" role="alert" style="text-align: center;" >
+                            Please select at least one contra journal.
+                        </div>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="move_id" invisible="1"/>
+                            <field name="filter_move_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <field name="move_ids" context="{
+                                     'list_view_ref': 'account_reconcile_contra.view_move_contra_tree',
+                                  }" widget="one2many_list" colspan="5" nolabel="1" mode="list" options="{'no_create': True, 'no_create_edit': True}">
+                        <list create="0" edit="0">
+                            <field name="date"/>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="ref"/>
+                            <field name="journal_id"/>
+                            <field name="amount_total_in_currency_signed"/>
+                             <field name="entry_balance"/>
+                            <field name="entry_balance_currency"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                    <footer>
+                        <button name="action_post" type="object" string="Post" class="btn btn-info"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+</odoo>

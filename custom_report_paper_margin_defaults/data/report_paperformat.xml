@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="report.paperformat" name="write">
+        <value eval="[
+            ref('custom_report_qweb.debit_credit_voucher'),
+            ref('custom_report_qweb.debit_note_with_tax'),
+            ref('custom_report_qweb.debit_note_without_tax'),
+            ref('custom_report_qweb.logo_address'),
+            ref('custom_report_qweb.logo_address_invoice'),
+            ref('custom_report_qweb.logo_address_order_tempo'),
+            ref('custom_report_qweb.logo_address_quotation'),
+            ref('custom_report_qweb.logo_address_shipping'),
+            ref('custom_report_qweb.logo_name_address'),
+            ref('custom_report_qweb.logo_name_address_delivery'),
+            ref('custom_report_qweb.logo_name_address_do_return'),
+            ref('custom_report_qweb.logo_name_address_do_return2'),
+            ref('custom_report_qweb.logo_name_address_receipt'),
+            ref('custom_report_qweb.logo_name_stock_out'),
+            ref('custom_report_qweb.logo_name_stock_out_usage'),
+            ref('custom_report_qweb.no_header'),
+            ref('custom_report_qweb.no_header_delivery'),
+            ref('custom_report_qweb.no_header_invoice'),
+            ref('custom_report_qweb.no_header_order'),
+            ref('custom_report_qweb.no_header_order_tempo'),
+            ref('custom_report_qweb.no_header_sale_order'),
+            ref('custom_report_qweb.no_header_shipping'),
+            ref('custom_report_qweb.only_logo'),
+            ref('custom_report_qweb.only_logo_mr'),
+            ref('custom_report_qweb.only_logo_pr'),
+            ref('custom_report_qweb.only_logo_rfq'),
+            ref('custom_report_qweb.paperformat_custom_print'),
+            ref('custom_report_qweb.payment_request_a5'),
+            ref('custom_report_qweb.purchase_order'),
+            ref('custom_report_qweb.sale_return_sale_demand'),
+        ]"/>
+        <value eval="{
+            'margin_bottom': 45,
+            'other_pages_bottom_margin': 20,
+            'last_page_bottom_margin_only': True,
+        }"/>
+    </function>
+</odoo>

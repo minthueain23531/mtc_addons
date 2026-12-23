@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_purchase_return_voucher_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="picking">
+
+                <t t-set="show_print_info" t-value="True"/>
+                <t t-call="custom_report_qweb.custom_external_layout_logo_address_do_return">
+                    <t t-set="doc" t-value="picking"/>
+                    <div class="page" style="margin-top:30px;">
+                        <t t-set="total_qty" t-value="picking.get_total_qty()"/>
+                        <t t-set="total_demand" t-value="picking.get_total_demand()"/>
+                        <!-- Table -->
+                        <div>
+
+                            <table class="table table-sm"
+                                   style="width:100%;
+                                      margin-top:0px;
+                                      border:1px solid #000;
+                                      border-collapse: collapse;font-size: 10;">
+
+                                <thead style="font-size:10;display: table-header-group;font-size: 10;">
+                                    <tr style="font-size: 10;">
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;
+                                               width:5%;">
+                                            No.
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:13%;">
+                                            SKU Code
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:30%;">
+                                            Description
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:6%;">
+                                            UOM
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:10%;">
+                                            QTY
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:6%;">
+                                            Base UOM
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:10%;">
+                                            Base QTY
+                                        </th>
+
+                                        <th style="font-weight:bold;
+                                               border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               width:10%;">
+                                            QTY (Nos/Sheet)
+                                        </th>
+
+                                    </tr>
+                                </thead>
+
+                                <tbody style="font-size:10;">
+
+                                    <t t-set="total_ground_qty" t-value="0"/>
+
+                                    <t t-foreach="enumerate(picking.move_ids_without_package, start=1)"
+                                       t-as="line">
+
+                                        <t t-set="idx" t-value="line[0]"/>
+                                        <t t-set="line" t-value="line[1]"/>
+
+                                        <t t-set="total_ground_qty"
+                                           t-value="total_ground_qty + float((line.ground_qty or '0').split()[0])"/>
+
+                                        <tr style="font-size: 10;
+                                               page-break-inside: avoid;">
+
+                                            <!-- No -->
+                                            <td style="border:1px solid #000;
+                                                   text-align:center;font-size: 10;">
+                                                <t t-esc="idx"/>
+                                            </td>
+
+                                            <!-- SKU -->
+                                            <td style="border:1px solid #000;
+                                                   text-align:center;font-size: 10;"
+                                                t-esc="line.product_id.default_code or ''"/>
+
+                                            <!-- Description -->
+                                            <td style="border:1px solid #000;font-size: 10;"
+                                                t-esc="line.product_id.name or ''"/>
+
+                                            <!-- UOM -->
+                                            <td style="border:1px solid #000;font-size: 10;
+                                                   text-align:center;"
+                                                t-esc="line.product_uom.display_name or ''"/>
+
+                                            <!-- Qty -->
+                                            <td style="border:1px solid #000;font-size: 10;
+                                                   text-align:right;"
+                                                t-esc="'%.5f' % line.quantity"/>
+
+                                            <!-- Base UOM -->
+                                            <td style="border:1px solid #000;font-size: 10;
+                                                   text-align:center;"
+                                                t-esc="line.base_uom_name or ''"/>
+
+                                            <!-- Base Qty -->
+                                            <td style="border:1px solid #000;font-size: 10;
+                                                   text-align:right;"
+                                                t-esc="'%.5f' % line.base_qty"/>
+
+                                            <!-- Ground Qty -->
+                                            <td style="border:1px solid #000;font-size: 10;
+                                                   text-align:right;
+                                                   padding-right:5px;">
+
+                                                <t t-esc="'%.5f' % float((line.ground_qty or '0').split()[0])"/>
+
+                                            </td>
+
+                                        </tr>
+
+                                    </t>
+
+                                    <!-- Totals -->
+                                    <tr style="font-size: 10;">
+
+                                        <td colspan="3"
+                                            style="border:1px solid #000;
+                                               text-align:center;font-size: 10;
+                                               font-weight:bold;">
+                                            Total Qty
+                                        </td>
+
+                                        <td colspan="2"
+                                            style="border:1px solid #000;font-size: 10;
+                                               text-align:right;"
+                                            t-esc="'%.5f' % (total_qty or 0.00000)"/>
+
+                                        <td colspan="2"
+                                            style="border:1px solid #000;font-size: 10;
+                                               text-align:right;"
+                                            t-esc="'%.5f' % (total_demand or 0.00000)"/>
+
+                                        <td style="border:1px solid #000;font-size: 10;
+                                               text-align:right;
+                                               padding-right:5px;">
+
+                                            <t t-esc="'%.5f' % total_ground_qty"/>
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                        <!-- Remark -->
+                        <table style="border-collapse: separate;
+                                      border-spacing: 0;
+                                      border:none;
+                                      width:100%;">
+
+                            <tbody>
+
+                                <tr style="font-size:10;">
+                                    <td style="font-weight:bold;padding:4px;">
+                                        Remark :
+                                    </td>
+                                </tr>
+
+                                <tr style="font-size:10;">
+                                    <td style="padding:4px;"
+                                        t-esc="picking.note or ''"/>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </t>
+        </t>
+    </template>
+</odoo>
+

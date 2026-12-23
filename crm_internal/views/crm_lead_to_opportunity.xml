@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_crm_lead2opportunity_partner_inherit" model="ir.ui.view">
+        <field name="name">crm.lead2opportunity.partner.form.inherit.partner</field>
+        <field name="model">crm.lead2opportunity.partner</field>
+        <field name="inherit_id" ref="crm.view_crm_lead2opportunity_partner"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="after">
+                <field name="partner_name"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+            </field>
+        </field>
+    </record>
+</odoo>
+

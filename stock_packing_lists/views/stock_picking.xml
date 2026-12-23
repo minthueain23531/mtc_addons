@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--    inherited stock picking form-->
+        <record id="view_picking_form_inherited_packing_lists" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherited</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='owner_id']" position="before">
+                    <!--                    <field name="car_no" invisible="picking_type_code != 'outgoing'" readonly="1"/>-->
+                    <field name="vendor_address" invisible="picking_type_code != 'incoming'" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+                    <field name="pack_lot_name" column_invisible="True"/>
+                    <field name="packing_lists_line_id"/>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='date']" position="after">
+                    <field name="car_no" optional="hide"/>
+                </xpath>
+                <xpath expr="//field[@name='product_uom']" position="before">
+                    <field name="is_inventory_uom" column_invisible="True"/>
+                </xpath>
+                <xpath expr="//field[@name='product_uom']" position="attributes">
+                    <!--                    <attribute name="readonly">parent.picking_type_code == 'outgoing' or is_inventory_uom == True</attribute>-->
+                    <attribute name="readonly">parent.picking_type_code in ['outgoing']</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <xpath expr="(//field[@name='location_dest_id'])[2]/following-sibling::field[@name='partner_id'][1]" position="move"/>
+                    <field name="delivery_address"/>
+                    <field name="purchase_sequence_type_id" readonly="True" invisible="picking_type_code != 'incoming'"/>
+                </xpath>
+                <xpath expr="(//field[@name='location_id'])[2]" position="after">
+                    <field name="order_confirm_date" readonly="state == 'done'"
+                           invisible="picking_type_code == 'incoming'"/>
+                    <field name="partner_id" readonly="1" invisible="picking_type_code in ['incoming', 'internal']"/>
+                </xpath>
+                <xpath expr="//field[@name='delivery_address']" position="before">
+                    <xpath expr="(//field[@name='location_id'])[2]/following-sibling::field[@name='partner_id'][1]"
+                           position="move"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_picking_form_inherited_inherited" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherited.inherited</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock_internal.view_picking_form_inherited"/>
+            <field name="arch" type="xml">
+                <xpath expr="(//button[@name='button_validate'])[1]" position="attributes">
+                    <attribute name="invisible" add="not is_tc_approve and use_transportation_charges"
+                               separator=" or "/>
+                </xpath>
+                <xpath expr="(//button[@name='button_validate'])[2]" position="attributes">
+                    <attribute name="invisible" add="not is_tc_approve and use_transportation_charges"
+                               separator=" or "/>
+                </xpath>
+                <xpath expr="//field[@name='tc_qty']" position="attributes">
+                    <attribute name="readonly">not parent.is_resupply or not parent.can_edit_qty or parent.is_tc_approve or parent.picking_type_code == 'outgoing'</attribute>
+                </xpath>
+                <!--                <xpath expr="//field[@name='location_dest_id']" position="after">-->
+                <!--                    <field name="order_type_id" readonly="1"/>-->
+                <!--                </xpath>-->
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="sales_types_id" readonly="True" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="team_id" readonly="True" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="industry_ids" widget="many2many_tags" readonly="True"
+                           invisible="picking_type_code != 'outgoing'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_material_inquiry_form_inherit_custom_calculate_document_uom">
+        <field name="name">material.inquiry.inherit.custom.calculate.document.uom</field>
+        <field name="model">material.inquiry</field>
+        <field name="inherit_id" ref="innovix_material_requisition.view_material_inquiry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id']" position="attributes">
+                <attribute name="string">Doc UOM</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id']" position="after">
+                <field name="qty" string="Doc Qty" readonly="parent.state in ('done', 'confirmed')"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='remark']" position="before">
+               <field name="base_uom_name" readonly="1"/>
+                <field name="base_qty" readonly="1"/>
+                <field name="ground_qty" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

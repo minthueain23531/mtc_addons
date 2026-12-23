@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_demand_form_details">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="custom_report_qweb.custom_external_layout_logo">
+                    <t t-set="doc" t-value="doc"/>
+                    <div class="page">
+                        <div>
+                            <div class="custom_title_header"
+                                 style="width: 60%; margin: 0 auto 10px auto; text-align: center;">
+                                <div class="custom-title-header" style="margin-bottom: 8px;">
+                                    <div style="margin: 0; font-size: 12; font-weight: bold; color: black;white-space:nowrap;">
+                                        MOTTAMA TRADING COMPANY LIMITED
+                                    </div>
+                                    <div style="margin: 2px 0 8px; font-size: 12; font-weight: bold; color: black;">
+                                        DEMAND FORM
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-8"/>
+                                <div class="col-4">
+                                    <table class="table table-sm"
+                                           style="width: 100%; font-size: 9; border: none !important;">
+                                        <tbody style="border:none;">
+                                            <tr style="border:none;font-size: 9;">
+                                                <td style="width: 40%; border: none !important;">
+                                                    <b>Date</b>
+                                                </td>
+                                                <td style="width: 5%; border: none !important;">:</td>
+                                                <td style="width: 55%; border: none !important;">
+                                                    <span t-esc="doc.date and doc.date.strftime('%d/%m/%Y') or ''"/>
+                                                </td>
+                                            </tr>
+<!--                                            <tr style="border:none;">-->
+<!--                                                <td style="width: 30%; border: none !important;">-->
+<!--                                                    <b>Time</b>-->
+<!--                                                </td>-->
+<!--                                                <td style="width: 5%; border: none !important;">:</td>-->
+<!--                                                <td style="width: 65%; border: none !important;">-->
+<!--                                                    <span t-esc="doc.get_print_time()"/>-->
+<!--                                                </td>-->
+<!--                                            </tr>-->
+                                            <tr style="border:none;font-size: 9;">
+                                                <td style="width: 30%; border: none !important;">
+                                                    <b>Reference No.</b>
+                                                </td>
+                                                <td style="width: 5%; border: none !important;">:</td>
+                                                <td style="width: 65%; border: none !important;">
+                                                    <span t-field="doc.name"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Table of items -->
+                        <table class="table table-bordered table-sm"
+                               style="width: 100%; margin-top: 30px; border-collapse: collapse;">
+                            <thead style="display: table-header-group;">
+                                <tr style="border: 1px solid black;font-size: 9; ">
+                                    <th style="border: 1px solid black; text-align: center; width: 5%;font-weight: bold;">No
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 20%;font-weight: bold;">
+                                        Description
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        Thick
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        Grade
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        Length(M)
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        Kg/Nos
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        Unit
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 10%;font-weight: bold;">
+                                        QTY
+                                    </th>
+                                    <th style="border: 1px solid black; text-align: center; width: 15%;font-weight: bold;">
+                                        Remark
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.line_ids" t-as="line">
+                                    <tr style="font-size: 9;page-break-inside: avoid;">
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-esc="line_index + 1"/>
+                                        </td>
+                                        <td style="border: 1px solid black;">
+                                            <span t-field="line.product_id.name"/>
+                                        </td>
+
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-field="line.product_grade"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-field="line.product_id.thick"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-field="line.product_id.length"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <!--                                            <span t-field="line.kg_nos"/>-->
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-field="line.product_id.uom_id.display_name"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-esc="'%.2f' % line.qty"/>
+                                        </td>
+                                        <td style="border: 1px solid black; text-align: center;">
+                                            <span t-field="line.remark"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="font-size: 9">
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;">
+                                        <b>Total</b>
+                                    </td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                    <td style="border: 1px solid black; text-align: center;"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row" style="margin-top: 20px;">
+                            <table class="table table-sm table-condensed"
+                                   style="margin-top:15px; width:30%; border:none; border-collapse:collapse;">
+                                <tbody style="border:none;">
+                                    <tr style="border:none; font-size: 12;">
+                                        <td colspan="4" style="font-weight:bold; font-size:12; border: none;">
+                                            <u>REMARK</u>
+                                        </td>
+                                    </tr>
+                                    <!--                                    <div class="col-12" style="margin-top: 5px;">-->
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 3px;border :none;font-weight: bold">1.</td>
+                                        <td style="width: 10px;border :none;font-weight: bold">Quantity Tolerance</td>
+                                        <td style="width: 1px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">2.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Standard</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">3.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Weight tolerance</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">4.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Price Terms</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">5.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">S&amp;T</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">6.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Loading Method</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">7.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Shipment Date</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">8.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Port of Loading</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">9.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Payment Term</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">10.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Country Origin</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                    <tr style="border :none;font-size: 9;">
+                                        <td style="width: 10px;border :none;font-weight: bold">11.</td>
+                                        <td style="width: 30px;border :none;font-weight: bold">Validity Date</td>
+                                        <td style="width: 10px;border :none;">:</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <!--                            </div>-->
+                        </div>
+                        <div class="row" style="margin-top: 80px; text-align: center; font-size: 9">
+                            <div class="col-4">
+                                <p style="margin-top: 40px;">___________________________</p>
+                                <p>
+                                    <b>Requested By</b>
+                                </p>
+                            </div>
+                            <div class="col-4">
+                                <p style="margin-top: 40px;">___________________________</p>
+                                <p>
+                                    <b>Approved By</b>
+                                </p>
+                            </div>
+                            <div class="col-4">
+                                <p style="margin-top: 40px;">___________________________</p>
+                                <p>
+                                    <b>Accepted By</b>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Footer Section -->
+<!--                        <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+<!--                        <t t-set="footer_value_1"-->
+<!--                           t-value="doc.date.strftime('%d/%m/%Y') if doc.date else ''"/>-->
+<!--                        <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+<!--                        <t t-set="footer_value_2"-->
+<!--                           t-value="doc.expected_date.strftime('%d/%m/%Y') if doc.expected_date else ''"/>-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

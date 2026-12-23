@@ -1,0 +1,31 @@
+{
+    "name": "Innovix QC",
+    "author": "Innovix Solutions",
+    "depends": ["quality", "product", "quality_control", "stock", "quality_mrp", 'innvoix_master_data', 'product_internal', 'dynamic_approval_matrix'],
+    "data": [
+        "data/quality_control_data.xml",
+        "security/ir.model.access.csv",
+        "views/menus.xml",
+        "views/mrp.xml",
+        "wizard/quality_print_control.xml",
+        "views/quality_point.xml",
+        "views/quality_check.xml",
+        "views/quality_alert.xml",
+        "views/picking.xml",
+        "views/quality_view.xml",
+        "views/qc_issue_type.xml",
+        # "views/product.xml",
+        # "views/product.xml",
+        "views/print_category.xml",
+        "reports/quality_print_report.xml",
+        "reports/header_footer_layout.xml",
+        "wizard/quality_check_wizard_views.xml",
+        "wizard/qc_checks_generate.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "innovix_qc/static/src/**/*",
+        ],
+    },
+    "license": "LGPL-3",
+}

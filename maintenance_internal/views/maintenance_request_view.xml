@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_equipment_request_view_form_inherit" model="ir.ui.view">
+        <field name="name">maintenance.request.form.inherit</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="machine_no"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_approve_1" type="object" string="Approve I"
+                        invisible="stage_id != 1"/>
+                <button name="action_approve_2" type="object" string="Approve II"
+                        invisible="stage_id != 5"/>
+                <button name="action_approve_3" type="object" string="Approve III"
+                        invisible="stage_id != 6"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Approver">
+                    <group>
+                        <group>
+                            <field name="approver_1_ids" widget="many2many_tags" readonly="stage_id != 1"/>
+                            <field name="approver_2_ids" widget="many2many_tags" readonly="stage_id != 1"/>
+                            <field name="approver_3_ids" widget="many2many_tags" readonly="stage_id != 1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

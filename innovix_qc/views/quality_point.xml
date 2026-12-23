@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="quality_point_view_form_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">quality.point.innovix.qc</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="after">
+                <field name="sr_no" digits="[12,1]"/>
+<!--                <field name="aql_limit_level"/>-->
+            </field>
+            <field name="title" position="before">
+                <field name="inspection_type"/>
+                <field name="is_view"/>
+            </field>
+            <field name="picking_type_ids" position="before">
+                <field name="operation_type" required="True" />
+            </field>
+            <xpath expr="//field[@name='picking_type_ids']" position="attributes">
+                <attribute name="domain">[('code', '=', operation_type)]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

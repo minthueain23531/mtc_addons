@@ -1,0 +1,1 @@
+from .sales_types import sales_types

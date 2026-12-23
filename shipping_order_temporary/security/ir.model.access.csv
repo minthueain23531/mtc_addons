@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_order_tempo,access_order_tempo,model_order_tempo,,1,1,1,1
+access_order_tempo_line,access_order_tempo_line,model_order_tempo_line,,1,1,1,1

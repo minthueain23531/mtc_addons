@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--    inherited stock picking form-->
+        <record id="view_picking_form_inherited" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherited</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_put_in_pack']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="(//field[@name='location_dest_id'])[2]" position="after">
+                    <field name="partner_id" readonly="1"  invisible="picking_type_code == 'outgoing'"/>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']" position="before">
+                    <div class="alert alert-info mb-0" role="alert" style="text-align: center;"
+                         invisible="not show_lot_warning or state in ['draft', 'done', 'cancel']">
+                        Ensure lot/serial numbers are checked in item lines before finalizing.
+                    </div>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']/list/field[@name='quantity']"
+                       position="after">
+                    <field name="check_lot_done" column_invisible="1"/>
+                    <field name="remark" readonly="state == 'done'"/>
+                </xpath>
+                <xpath expr="//field[@name='location_id']" position="after">
+                    <field name="tc_document_id" invisible="not use_transportation_charges"
+                           context="{'search_default_filter_folder_id': 1}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='user_id']" position="replace">
+                    <field name="user_id" domain="[('share', '=', False)]" readonly="state in ['cancel', 'done']"/>
+                </xpath>
+                <xpath expr="//button[@name='action_confirm']" position="before">
+                    <button name="action_tc_approve"
+                            invisible="is_tc_approve or not use_transportation_charges or (need_quality_check and not skip_quality_check and detail_qc_status != 'done')"
+                            string="TC Approve" type="object"
+                            class="oe_highlight" data-hotkey="q"/>
+                </xpath>
+                <xpath expr="//sheet/group/group/field[@name='partner_id']" position="before">
+                    <widget name="web_ribbon" title="TC Approved" invisible="not is_tc_approve"/>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_id']" position="before">
+                    <field name="product_code"/>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_id']" position="attributes">
+                    <attribute name="context">{'display_default_code': False}</attribute>
+                    <attribute name="string">Product Name</attribute>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_id']" position="after">
+                    <field name="coil_no" optional="show" readonly="True"/>
+                    <field name="product_description" optional="show"/>
+                    <field name="color" optional="show" readonly="True"/>
+                    <field name="size" optional="show" readonly="True"/>
+                    <field name="net_weight" optional="show" readonly="True"/>
+                    <field name="gross_weight" optional="show" readonly="True"/>
+                    <field name="length" optional="show" readonly="True"/>
+                    <field name="m_ton" optional="show" readonly="True"/>
+                    <!--                    <field name="qty" optional="show"/>-->
+                    <field name="kgs_m" optional="show" readonly="True"/>
+                    <field name="coil" optional="show" readonly="True"/>
+                    <field name="tc_qty" optional="show"
+                           readonly="not use_transportation_charges"/>
+                    <!--                    <field name="sec_uom" optional="show" readonly="1"/>-->
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="warranty_date" invisible="state != 'done'" readonly="1"/>
+                    <field name="floor"/>
+                    <field name="backup_data_ref" invisible="picking_type_code != 'incoming'"
+                           readonly="state == 'done'"/>
+                    <field name="sap_no_ref" readonly="state == 'done'"/>
+                    <field name="can_edit_qty" invisible="1"/>
+                </xpath>
+                <!--                <xpath expr="//sheet" position="inside">-->
+                <!--                    <field name="message_ids" widget="mail_thread"/>-->
+                <!--                </xpath>-->
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="invisible">picking_type_code == 'internal'</attribute>
+                </xpath>
+                <xpath expr="//field[@name='note']" position="attributes">
+                    <attribute name="readonly">state == 'done'</attribute>
+                </xpath>
+                <xpath expr="//field[@name='picking_type_id']" position="replace">
+                    <field name="picking_type_id" options="{'no_open': True}" readonly="
+                (picking_type_code == 'outgoing' and state != 'draft')
+                or
+                (picking_type_code != 'outgoing' and is_tc_approve)"/>
+                </xpath>
+                <xpath expr="//field[@name='picking_type_id']" position="attributes">
+<!--                    <attribute name="domain">context.get('restricted_picking_type_code') and [('code', '=', context.get('restricted_picking_type_code'))] or []</attribute>-->
+                    <attribute name="domain">context.get('restricted_picking_type_code') == 'incoming' and [('code', '=', 'incoming'), ('is_return_type', '=', False)] or (context.get('restricted_picking_type_code') and [('code', '=', context.get('restricted_picking_type_code'))] or [])</attribute>
+                    <attribute name="context">{'default_picking_type_id': context.get('default_picking_type_id')}
+                    </attribute>
+                </xpath>
+                <xpath expr="//div[@class='o_td_label']/label[@for='partner_id'][3]" position="attributes">
+                    <attribute name="invisible">"picking_type_code == 'internal'"</attribute>
+                </xpath>
+                <xpath expr="//div[@class='o_td_label']/label[@for='partner_id'][1]" position="attributes">
+                    <attribute name="invisible">"picking_type_code == 'outgoing'"</attribute>
+                </xpath>
+                <xpath expr="//div[@class='o_td_label']/label[@for='partner_id'][2]" position="attributes">
+                    <attribute name="invisible">"picking_type_code == 'incoming'"</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="employee_id" invisible="picking_type_code != 'internal'"/>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_uom_qty']"
+                       position="attributes">
+                    <attribute name="column_invisible">1</attribute>
+                </xpath>
+                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_uom_qty']"
+                       position="after">
+                    <field name="product_uom_qty"
+                           readonly="parent.picking_type_code in ['outgoing', 'incoming'] or parent.state in ['done', 'cancel']"
+                           string="Demand"/>
+                </xpath>
+                <!--                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_uom_qty']"-->
+                <!--                       position="attributes">-->
+                <!--&lt;!&ndash;                    <attribute name="readonly">parent.picking_type_code in ('outgoing')</attribute>&ndash;&gt;-->
+                <!--                </xpath>-->
+                <!--                <xpath expr="//notebook/page[@name='operations']//list/field[@name='product_uom_qty']"-->
+                <!--                       position="attributes">-->
+                <!--                    <attribute name="readonly">parent.picking_type_code in ('outgoing', 'incoming')</attribute>-->
+                <!--                </xpath>-->
+                <xpath expr="//notebook/page[@name='note']" position="after">
+                    <page string="TC Note" name="tc_note">
+                        <group>
+                            <group string="TC Notes" name="tc_notes">
+                                <field name="tc_note" string="TC Note" readonly="state == 'done'"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//button[@name='%(stock.act_stock_return_picking)d']" position="attributes">
+                    <attribute name="string">Reversal</attribute>
+                </xpath>
+                <xpath expr="//notebook//page[@name='extra']//field[@name='company_id']" position="after">
+                    <field name="loading_at" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="unloading_at" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="delivery_date" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="tc_info" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="other_service" readonly="state == 'done'"
+                           invisible="picking_type_code != 'outgoing'"/>
+                    <field name="contact_info" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                    <field name="truck_info" readonly="state == 'done'" invisible="picking_type_code != 'outgoing'"/>
+                </xpath>
+                <xpath expr="//sheet/group/group/field[@name='location_id'][2]" position="attributes">
+                    <attribute name="readonly">state == 'done' or picking_type_code == 'internal'</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+                <xpath expr="//sheet/group/group/field[@name='location_dest_id'][2]" position="attributes">
+                    <attribute name="readonly">is_tc_approve</attribute>
+                    <attribute name="force_save">1</attribute>
+                    <attribute name="domain">[('usage', '!=', 'view')]</attribute>
+                </xpath>
+                <!--                <xpath expr="//notebook/page[@name='note']" position="after">-->
+                <!--                    <page string="Term &amp; Condition" invisible="picking_type_code != 'outgoing'">-->
+                <!--                        <group>-->
+                <!--                            <group>-->
+                <!--                                <field name="payment_term_id" readonly="state != 'draft'" />-->
+                <!--                                <field name="payment_method" readonly="state != 'draft'"/>-->
+                <!--                                <field name="price_term" readonly="state != 'draft'"/>-->
+                <!--                                <field name="term_locations" readonly="state != 'draft'"/>-->
+                <!--                                <field name="weighing" readonly="state != 'draft'"/>-->
+                <!--                                <field name="term_delivery" readonly="state != 'draft'"/>-->
+                <!--                                <field name="scheduled_date" string="Validity" readonly="state != 'draft'"/>-->
+                <!--                            </group>-->
+                <!--                        </group>-->
+                <!--                    </page>-->
+                <!--                </xpath>-->
+                <xpath expr="//field[@name='scheduled_date']" position="attributes">
+                    <attribute name="string">Effective Date</attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_done']" position="attributes">
+                    <attribute name="string">Validate Date</attribute>
+                </xpath>
+                <xpath expr="//field[@name='note']" position="replace">
+                    <field name="note_html_to_text" string="Note" placeholder="Add an internal note that will be printed on the Picking Operations sheet"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="stock.action_picking_tree_incoming" model="ir.actions.act_window">
+            <field name="context">{'search_default_incoming': 1, 'restricted_picking_type_code': 'incoming'}</field>
+        </record>
+
+        <record id="stock.action_picking_tree_outgoing" model="ir.actions.act_window">
+            <field name="context">{ 'search_default_outgoing': 1, 'restricted_picking_type_code': 'outgoing' }</field>
+        </record>
+
+        <record id="stock.action_picking_tree_internal" model="ir.actions.act_window">
+            <field name="context">{ 'search_default_internal': 1, 'restricted_picking_type_code': 'internal' }</field>
+        </record>
+
+
+        <!--    inherited stock move tree-->
+        <record id="view_move_tree_inherited" model="ir.ui.view">
+            <field name="name">stock.move.tree.inherited</field>
+            <field name="model">stock.move</field>
+            <field name="inherit_id" ref="stock.view_move_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="coil_no" optional="show"/>
+                    <field name="product_description" optional="show"/>
+                    <field name="color" optional="show"/>
+                    <field name="size" optional="show"/>
+                    <field name="net_weight" optional="show"/>
+                    <field name="gross_weight" optional="show"/>
+                    <field name="length" optional="show"/>
+                    <field name="m_ton" optional="show"/>
+                    <!--                    <field name="qty" optional="show"/>-->
+                    <field name="kgs_m" optional="show"/>
+                    <field name="coil" optional="show"/>
+                    <field name="tc_qty" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_stock_vpicktree_inherited" model="ir.ui.view">
+            <field name="name">stock.picking.vpicktree.inherited</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="sap_no_ref"/>
+                </xpath>
+                <xpath expr="//field[@name='visual_qc_status']" position="after">
+                    <field name="tc_approve_status"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="width">120</attribute>
+                </xpath>
+                <xpath expr="//field[@name='scheduled_date']" position="attributes">
+                    <attribute name="string">Effective Date</attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_done']" position="attributes">
+                    <attribute name="string">Validate Date</attribute>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="invoice_no"/>
+                    <field name="invoice_date"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

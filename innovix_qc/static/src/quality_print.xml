@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="innovix_qc.QualityPrint">
+        <style>
+            .no-border-table,
+            .no-border-table th,
+            .no-border-table tbody,
+            .no-border-table tr,
+            .no-border-table td {
+            border: none !important;
+            }
+        </style>
+        <!-- Scrollable container for the whole template -->
+        <div class="qc_print_div" style="max-height: 80vh; overflow: auto;">
+            <div class="container-fluid" t-if="record">
+<!--                <t t-set="checks_1" t-value="record.checks_1 || {}" />-->
+                <t t-set="print_type" t-value="record.checks_1.print_type" />
+                <t t-set="titles" t-value="Object.entries(record.checks_1.titles || {})" />
+                <t t-set="title_values" t-value="record.checks_1.title_values || {}" />
+                <t t-set="steps" t-value="record.checks_1.steps || []" />
+                <t t-set="total_steps" t-value="record.checks_1.total_steps || {}" />
+                <t t-set="steps_str" t-value="record.checks_1.steps_str || {}" />
+                <t t-set="checks" t-value="record.checks_1.checks || []" />
+                <t t-set="inspect_type" t-value="record.inspect_type" />
+                <t t-set="merge_count" t-value="record.checks_1.merge_count || 0" />
+                <t t-set="print_category" t-value="record.print_category" />
+                <t t-set="check_items" t-value="record.check_items" />
+                <t t-set="issue_types" t-value="record.issue_types" />
+                <t t-set="mill_test_summary" t-value="record.checks_1.mill_test_summary || {}" />
+                <t t-set="approval_signatures" t-value="record.approval_signatures || {}" />
+                <div class="row">
+                    <div class="col-md-4">
+                        <button class="btn btn-custom" t-on-click="() => this.executePdfAction('download')" style="margin-left: 15px;">
+                            <i class="fa fa-download me-2"/>
+                            <span>Download (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="qc-print-area" class="main-section" align="center" style="margin-top: 40px;">
+                    <div class="row">
+                        <div class="col-md-12" style="text-align: center;" t-if="inspect_type == 'detailed'">
+                            <h2><strong>MOTTAMA TRADING COMPANY LIMITED</strong></h2>
+                            <h4 t-if="print_type == 'InBound'"><strong>INSPECTION CHECKLISTS OF <span t-esc="print_category"/> (<span t-esc="print_type"/>) </strong></h4>
+                            <h4 t-if="print_type == 'OutBound'"><strong>INSPECTION CHECKLISTS (<span t-esc="print_type"/>) </strong></h4>
+                            <h5><strong><span t-esc="record.product_with_lot"/></strong></h5>
+                        </div>
+                        <div class="col-md-12" style="text-align: center;" t-if="inspect_type == 'visual'">
+                            <h2><strong>MOTTAMA TRADING COMPANY LIMITED</strong></h2>
+                            <h4 t-if="print_type == 'InBound'"><strong>MATERIAL RECEIVING INSPECTION REPORT </strong></h4>
+                            <h4><strong>(<span t-esc="print_category"/>) </strong></h4>
+                        </div>
+                        <div class="col-md-12" style="text-align: center;" t-if="inspect_type == 'mill_test'">
+                            <h2><strong>MOTTAMA TRADING COMPANY LIMITED</strong></h2>
+                            <h4 t-if="print_type == 'InBound'"><strong>MILL TEST CERTIFICATE CHECKLIST </strong></h4>
+<!--                            <h4><strong>(<span t-esc="print_category"/>) </strong></h4>-->
+                        </div>
+                    </div>
+<!--                    <div class="row">-->
+<!--                        <div class="col-md-4">-->
+<!--                            <button class="btn btn-custom" t-on-click="() => this.executePdfAction('download')" style="margin-left: 15px;">-->
+<!--                                <i class="fa fa-download me-2"/>-->
+<!--                                <span>Download (PDF)</span>-->
+<!--                            </button>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <div>
+                        <!-- First table -->
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-md-12">
+                                <div class="table-responsive report-item-line">
+                                    <t t-if="inspect_type == 'mill_test'">
+                                        <div style="width: 100%;">
+                                            <t t-foreach="titles" t-as="title" t-key="title[0]">
+                                                <t t-foreach="title[1]" t-as="val" t-key="val">
+                                                    <div style="margin-bottom: 5px;text-align: left;">
+                                                        <span style=" display: inline-block; width: 120px; font-weight: bold;">
+                                                            <t t-esc="val"/>
+                                                        </span>
+                                                        <span> : </span>
+                                                        <span>
+                                                            <t t-esc="title_values[val] || ' '"/>
+                                                        </span>
+                                                    </div>
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <table class="table table-bordered">
+                                            <tbody>
+                                                <t t-foreach="titles" t-as="entry" t-key="entry[0]">
+                                                    <tr>
+                                                        <t t-foreach="entry[1]" t-as="val" t-key="val">
+                                                            <td><strong><t t-esc="val"/></strong></td>
+                                                            <td style="text-align: center;">
+                                                                <t t-if="title_values[val]">
+                                                                    <span t-esc="title_values[val] || '-'"/>
+                                                                </t>
+                                                            </td>
+                                                        </t>
+                                                    </tr>
+                                                </t>
+                                                <tr t-if="inspect_type == 'detailed'">
+                                                    <td colspan="4"><strong>Description: <t t-esc="record.print_description"/></strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- First table -->
+                        <div class="row" style="margin-top: 10px;" t-if="inspect_type == 'visual'">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center;font-weight: bold;">Product Name</th>
+                                                <th style="text-align: center;font-weight: bold;">Lot/Batch Size</th>
+                                                <th style="text-align: center;font-weight: bold;">Inspection Qty</th>
+                                                <th style="text-align: center;font-weight: bold;">Unit</th>
+                                                <th style="text-align: center;font-weight: bold;">Defect <br/> Qty</th>
+                                                <th style="text-align: center;font-weight: bold;">Defect Type</th>
+                                                <th style="text-align: center;font-weight: bold;">Remark</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="check_items" t-as="item" t-key="item.id">
+                                                <tr style="text-align: center;">
+                                                    <td><span><t t-esc="item.product or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.lot_name or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.inspect_qty or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.uom or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.defect_qty_per or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.defect_type or '-'"/></span></td>
+                                                    <td><span><t t-esc="item.remark or '-'"/></span></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Second table -->
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-md-12">
+                                <div class="table-responsive report-item-line">
+                                    <table class="table table-bordered">
+                                        <thead style="position: sticky; top: 0; background: #fff; z-index: 10;">
+                                            <tr>
+                                                <th rowspan="2" style="text-align: center;font-weight: bold;">Sr</th>
+                                                <th rowspan="2" style="text-align: center;font-weight: bold;">Particular</th>
+                                                <t t-foreach="steps" t-as="step" t-key="step">
+                                                    <th colspan="2" t-if="inspect_type == 'mill_test'" style="text-align: center;font-weight: bold;">Checking Status</th>
+                                                    <th colspan="2" t-elif="steps.length == 1 and inspect_type == 'visual'" style="text-align: center;font-weight: bold;">Inspection</th>
+                                                    <th colspan="2" t-else="" style="text-align: center;font-weight: bold;"><span t-esc="steps_str[step]"/> Inspection</th>
+                                                </t>
+                                                <t t-if="inspect_type == 'detailed'">
+                                                    <th rowspan="2" style="text-align: center;font-weight: bold;">Measured/<br/>Number</th>
+<!--                                                    <th rowspan="2" style="text-align: center;font-weight: bold;">Tolerance as <br/> per raw <br/>standard</th>-->
+                                                    <th rowspan="2" style="text-align: center;font-weight: bold;">Root<br/>cause</th>
+                                                    <th rowspan="2" style="text-align: center;font-weight: bold;">Issue <br/> Type</th>
+                                                </t>
+                                                <t t-elif="inspect_type == 'visual'">
+                                                    <th rowspan="2" style="text-align: center;font-weight: bold;">Number</th>
+                                                </t>
+                                                <th rowspan="2" style="text-align: center;font-weight: bold;">Remark</th>
+
+                                            </tr>
+                                            <tr>
+                                                <t t-foreach="steps" t-as="step" t-key="step">
+                                                    <td style="text-align: center">Yes</td>
+                                                    <td style="text-align: center">No</td>
+                                                </t>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="checks" t-as="check" t-key="check.idx">
+                                                <tr>
+                                                    <td t-att-colspan="merge_count">
+                                                        <span class="text-dark">
+                                                            <span style="font-weight: bold;"><t t-if="print_type == 'InBound'" t-esc="check.sr"/> <t t-esc="check.title"/></span>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <t t-foreach="check.checks" t-as="line" t-key="line.sr">
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-dark">
+                                                                <span style="font-weight: bold;"><t t-esc="line.sr"/></span>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="text-dark">
+                                                                <span><t t-esc="line.note"/></span>
+                                                            </span>
+                                                        </td>
+                                                        <t t-foreach="steps" t-as="step" t-key="step">
+                                                            <td style="text-align: center;">
+                                                                <input type="checkbox" t-att-checked="line.steps[step] == 'pass' ? true : false" disabled="true"/>
+                                                            </td>
+                                                            <td style="text-align: center;">
+                                                                <input type="checkbox" t-att-checked="line.steps[step] == 'fail' ? true : false" disabled="true"/>
+                                                            </td>
+                                                        </t>
+                                                        <t t-if="inspect_type == 'detailed'">
+                                                            <td>
+                                                                <span class="text-dark" style="padding-left: 10px;">
+                                                                    <span><t t-esc="line.measure_no || '-'"/></span>
+                                                                </span>
+                                                            </td>
+<!--                                                            <td>-->
+<!--                                                                <span class="text-dark" style="padding-left: 10px;">-->
+<!--                                                                    <span></span>-->
+<!--                                                                </span>-->
+<!--                                                            </td>-->
+                                                            <td>
+                                                                <span class="text-dark" style="padding-left: 10px;">
+                                                                    <span><t t-esc="line.root_cause || '-'"/></span>
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <span class="text-dark" style="padding-left: 10px;">
+                                                                    <span><t t-esc="line.issue_type || '-'"/></span>
+                                                                </span>
+                                                            </td>
+                                                        </t>
+                                                        <t t-elif="inspect_type == 'visual'">
+                                                            <td>
+                                                                <span class="text-dark" style="padding-left: 10px;">
+                                                                    <span><t t-esc="line.number || '-'"/></span>
+                                                                </span>
+                                                            </td>
+                                                        </t>
+                                                        <td>
+                                                            <span class="text-dark" style="padding-left: 10px;">
+                                                                <span><t t-esc="line.remark || '-'"/></span>
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+
+                                            </t>
+<!--                                            <tr>-->
+<!--                                                <td t-att-colspan="merge_count">-->
+<!--                                                    <span><u>Other Comments</u></span>-->
+<!--                                                </td>-->
+<!--                                            </tr>-->
+                                            <t t-if="inspect_type !=='mill_test'">
+                                                <tr style="text-align: center">
+                                                    <td t-att-colspan="2">Total Qty</td>
+                                                    <t t-foreach="steps" t-as="step" t-key="step">
+                                                        <t t-if="total_steps">
+                                                            <td><t t-esc="total_steps[step][0]"/></td>
+                                                            <td><t t-esc="total_steps[step][1]"/></td>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        </t>
+
+                                                    </t>
+                                                    <t t-if="inspect_type == 'detailed'"><td t-att-colspan="4"></td></t>
+                                                    <t t-elif="inspect_type == 'visual'"><td t-att-colspan="2"></td></t>
+                                                    <t t-else=""><td t-att-colspan="1"></td></t>
+                                                </tr>
+                                            </t>
+<!--                                            <t t-if="inspect_type == 'visual'">-->
+<!--                                                <tr>-->
+<!--                                                    <td t-att-colspan="merge_count">-->
+<!--                                                        <span>Visual Inspection</span>-->
+<!--                                                    </td>-->
+<!--                                                </tr>-->
+<!--                                                <tr>-->
+<!--                                                    <th><span>Sr.</span></th>-->
+<!--                                                    <th><span>Type of Issue</span></th>-->
+<!--                                                    <th><span>Yes</span></th>-->
+<!--                                                    <th><span>No</span></th>-->
+<!--                                                    <th><span>Occurrence<br/> of issue</span></th>-->
+<!--                                                    <th><span>Remark</span></th>-->
+<!--                                                </tr>-->
+<!--                                                <t t-foreach="issue_types" t-as="line" t-key="line.sr">-->
+<!--                                                    <tr>-->
+<!--                                                        <td><span><t t-esc="line.sr or '-'"/></span></td>-->
+<!--                                                        <td><span><t t-esc="line.name or '-'"/></span></td>-->
+<!--                                                        <th><span></span></th>-->
+<!--                                                        <th><span></span></th>-->
+<!--                                                        <th><span></span></th>-->
+<!--                                                        <th><span></span></th>-->
+<!--                                                    </tr>-->
+<!--                                                </t>-->
+<!--                                                <tr style="text-align: center"><td t-att-colspan="4">Total Qty</td></tr>-->
+<!--                                                <th><span></span></th>-->
+<!--                                                <th><span></span></th>-->
+<!--                                            </t>-->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Approval Section-->
+                        <div t-if="inspect_type == 'mill_test'">
+                            <div class="row" style="margin-top: 20px;">
+                                <div class="col-md-6">
+                                    <table class="table table-bordered table-sm total-check">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: center; font-weight: bold;">Status Summary</th>
+                                                <th style="text-align: center; font-weight: bold;">Count (Nos)</th>
+                                                <th style="text-align: center; font-weight: bold;">Percentage (%)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="mill_test_summary.rows || []" t-as="row" t-key="row.title">
+                                                <tr>
+                                                    <td><t t-esc="row.title"/></td>
+                                                    <td style="text-align: center;">
+                                                        <t t-if="row.title == 'Result'">
+                                                            <input type="checkbox" t-att-checked="row.count == 'Pass' ? true : false" disabled="true"/>
+                                                            Pass
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-esc="row.count"/>
+                                                        </t>
+                                                    </td>
+                                                    <td style="text-align: center;">
+                                                        <t t-if="row.percent !== ''">
+                                                            <t t-if="row.title == 'Result'">
+                                                                <input type="checkbox" t-att-checked="row.percent == 'Fail' ? true : false" disabled="true"/>
+                                                                Fail
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t t-esc="row.percent"/>
+                                                            </t>
+                                                        </t>
+                                                        <t t-else="">-</t>
+                                                    </td>
+                                                </tr>
+
+                                            </t>
+                                            <tr>
+                                                <td>REMARK</td>
+                                                <td colspan="2">
+                                                    <span style="text-align: left"><t t-esc="mill_test_summary.remark || '-'"/></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-md-2"/>
+                                <div class="col-md-4">
+                                    <table class="table table-bordered table-sm total-check">
+                                        <tbody>
+                                            <tr >
+                                                <td rowspan="2"  style="text-align: center; font-weight: bold; vertical-align: middle;">Rating</td>
+                                                <td style="text-align: left; font-weight: bold; vertical-align: middle;">
+                                                    Pass ("Yes" count exceeds 40%)
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left; font-weight: bold; vertical-align: middle;">
+                                                    Fail ("Yes" count below 40%)
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row"/>
+                            <div class="row text-center qc-approval-signatures">
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.prepared_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.prepared_by.signature" style="max-width: 160px; max-height: 54px;" alt="Prepared By signature"/></div>
+                                    <strong>Prepared By</strong><div t-if="approval_signatures.prepared_by.name" t-esc="approval_signatures.prepared_by.name"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.checked_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.checked_by.signature" style="max-width: 160px; max-height: 54px;" alt="Checked By signature"/></div>
+                                    <strong>Checked By</strong><div t-if="approval_signatures.checked_by.name" t-esc="approval_signatures.checked_by.name"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.approved_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.approved_by.signature" style="max-width: 160px; max-height: 54px;" alt="Approved By signature"/></div>
+                                    <strong>Approved By</strong><div t-if="approval_signatures.approved_by.name" t-esc="approval_signatures.approved_by.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-if="inspect_type == 'detailed'">
+                            <table class="table table-sm no-border-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="height: 58px;"><img t-if="approval_signatures.prepared_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.prepared_by.signature" style="max-width: 160px; max-height: 54px;" alt="Prepared By signature"/></div>
+                                            <strong>Prepared By</strong><div t-if="approval_signatures.prepared_by.name" t-esc="approval_signatures.prepared_by.name"/>
+                                        </td>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="height: 58px;"><img t-if="approval_signatures.checked_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.checked_by.signature" style="max-width: 160px; max-height: 54px;" alt="Checked By signature"/></div>
+                                            <strong>Checked By</strong><div t-if="approval_signatures.checked_by.name" t-esc="approval_signatures.checked_by.name"/>
+                                        </td>
+                                        <td class="text-center" style="width: 33%;">
+                                            <div style="height: 58px;"><img t-if="approval_signatures.approved_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.approved_by.signature" style="max-width: 160px; max-height: 54px;" alt="Approved By signature"/></div>
+                                            <strong>Approved By</strong><div t-if="approval_signatures.approved_by.name" t-esc="approval_signatures.approved_by.name"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-elif="inspect_type == 'visual'" style="text-align: left;">
+                            <div style="text-align: left;"><u>For Detail Inspection</u></div>
+                            <div class="row">
+                                <div class="col-md-3">AQL Level</div>
+                                <div class="col-md-2"><t t-esc="title_values['AQL Level']"/><hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                                <div class="col-md-3">Inspection Type</div>
+                                <div class="col-md-2">Visual<hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">Inspection Level</div>
+                                <div class="col-md-2"><t t-esc="title_values['Inspection Level']"/><hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                                <div class="col-md-3">Accept Point</div>
+                                <div class="col-md-2"><t t-esc="title_values['Accept Point']"/><hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">Sample Size</div>
+                                <div class="col-md-2"><t t-esc="title_values['Sample Size']"/><hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                                <div class="col-md-3">Reject Point</div>
+                                <div class="col-md-2"><t t-esc="title_values['Reject Point']"/><hr style="border-top: 1px dashed black;"/></div>
+                                <div class="col-md-1"/>
+                            </div>
+                            <div class="row text-center qc-approval-signatures">
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.prepared_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.prepared_by.signature" style="max-width: 160px; max-height: 54px;" alt="Prepared By signature"/></div>
+                                    <strong>Prepared By</strong><div t-if="approval_signatures.prepared_by.name" t-esc="approval_signatures.prepared_by.name"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.checked_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.checked_by.signature" style="max-width: 160px; max-height: 54px;" alt="Checked By signature"/></div>
+                                    <strong>Checked By</strong><div t-if="approval_signatures.checked_by.name" t-esc="approval_signatures.checked_by.name"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <div style="height: 58px;"><img t-if="approval_signatures.approved_by.signature" t-att-src="'data:image/png;base64,' + approval_signatures.approved_by.signature" style="max-width: 160px; max-height: 54px;" alt="Approved By signature"/></div>
+                                    <strong>Approved By</strong><div t-if="approval_signatures.approved_by.name" t-esc="approval_signatures.approved_by.name"/>
+                                </div>
+                            </div>
+                            <br/>
+                            <div class="row">
+                                <div class="col-md-6"/>
+                                <div class="col-md-3"><strong>Acknowledge to-</strong></div>
+                                <div class="col-md-1"><strong>Warehouse</strong></div>
+                                <div class="col-md-2"><strong>Procurement</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

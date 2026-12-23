@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_innovix_branch_packing_lists_inherited" model="ir.ui.view">
+        <field name="name">packing.lists.form.inherit.branch</field>
+        <field name="model">packing.lists</field>
+        <field name="inherit_id" ref="stock_packing_lists.packing_lists_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='schedule_date']" position="after">
+                <field name="res_branch_id" readonly="1" force_save="1"/>
+            </xpath>
+<!--            <xpath expr="//field[@name='packing_lists_line_ids']/list/field[@name='uom_id']"-->
+<!--                   position="attributes">-->
+<!--                <attribute name="readonly">parent.type == 'receipt' or parent.state == 'done'</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='packing_lists_line_ids']/form//field[@name='uom_id']"-->
+<!--                   position="attributes">-->
+<!--                <attribute name="readonly">parent.type == 'receipt' or parent.state == 'done'</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+</odoo>

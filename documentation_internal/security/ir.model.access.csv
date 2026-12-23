@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_shipping_document,access_shipping_document,model_shipping_document,base.group_user,1,1,1,1
+access_shipping_document_line,access_shipping_document_line,model_shipping_document_line,base.group_user,1,1,1,1
+
+
+
+

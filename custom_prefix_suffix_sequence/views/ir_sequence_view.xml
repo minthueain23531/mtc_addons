@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="ir_sequence_form_inherit">
+        <field name="name">ir.sequence.form.inherit</field>
+        <field name="model">ir.sequence</field>
+        <field name="inherit_id" ref="base.sequence_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page/group[2]/group[1]/span[2]" position="after">
+                <span colspan="2">Range Year by Fiscal Year: %%(fiscal_range)s</span>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">purchase.request.form</field>
+        <field name="model">purchase.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submit'"/>
+                    <!--                    <button name="action_approve_1" type="object" string="Approve I" invisible="state != 'submit'"/>-->
+                    <!--                    <button name="action_approve_2" type="object" string="Approve II" invisible="state != 'approve_1'"/>-->
+                    <!--                    <button name="action_approve_3" type="object" string="Approve III"-->
+                    <!--                            invisible="state != 'approve_2'"/>-->
+                    <button name="action_manual_close_wizard" type="object" string="Closed"
+                            invisible="state != 'final_approve'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit" readonly="1"/>
+                </header>
+                <sheet>
+                    <h2>
+                        <field name="name" readonly="1" force_save="1"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="reference_no" readonly="state in ('final_approve', 'reject')"/>
+                            <field name="date" readonly="state in ('final_approve', 'reject')"/>
+                            <field name="schedule_date" string="Required Date" readonly="state in ('final_approve', 'reject')"/>
+                            <field name="supplier_mill_name" invisible="1"/>
+                            <field name="country_origin" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="payment_term_id" invisible="1"/>
+                            <field name="date_approve" invisible="state != 'final_approve'"/>
+                            <field name="trade_term_id" invisible="1"/>
+                            <field name="shipment_date" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="remark" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="products">
+                            <field name="request_line_ids" mode="list" readonly="state == 'final_approve'">
+                                <list string="Purchase Request Lines" editable="bottom">
+                                    <field name="product_code" readonly="1"/>
+                                    <field name="product_id" context="{'display_default_code': False}" readonly="1"/>
+                                    <!--                                    <field name="description"/>-->
+                                    <field name="remark" readonly="1"/>
+                                    <field name="unit" readonly="1"/>
+                                    <field name="qty"/>
+                                    <field name="product_uom_category_id" column_invisible="1"/>
+                                    <field name="on_hand_qty" readonly="1"/>
+                                    <!--                                    <field name="unit_price" />-->
+                                    <!--                                    <field name="amount" />-->
+                                </list>
+                            </field>
+                            <!--                            <div>-->
+                            <!--                                <div class="oe_title" style="text-align: right; margin-top: 10px;">-->
+                            <!--                                    <label for="grand_total" string="Grand Total:"/>-->
+                            <!--                                    <field name="grand_total" readonly="1" widget="monetary"-->
+                            <!--                                           options="{'currency_field': 'currency_id'}"/>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                        </page>
+                        <page string="Approver">
+                            <group>
+                                <group>
+                                    <field name="approver_1_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                    <field name="approver_2_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                    <field name="approver_3_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Additional Info">
+                            <group>
+                                <field name="reason" readonly="True"/>
+                                <field name="remark" readonly="state == 'final_approve'"/>
+                                <field name="company_id" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <group colspan="2">
+                        <field name="note" nolabel="1" placeholder="Define your terms and conditions ..."
+                               readonly="state == 'final_approve'"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="purchase_request_view_tree" model="ir.ui.view">
+        <field name="name">purchase.request.view.tree</field>
+        <field name="model">purchase.request</field>
+        <field name="arch" type="xml">
+            <list string="Product Request">
+                <field name="name"/>
+                <field name="reference_no"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="supplier_mill_name"/>
+                <field name="country_origin"/>
+                <field name="picked" widget="boolean_toggle" string="RFQ" readonly="1"/>
+                <field name="payment_term_id"/>
+                <field name="shipment_date"/>
+                <field name="state" optional="show" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'final_approve'"/>
+                <field name="date_approve"/>
+                <field name="company_id" optional="show" readonly="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_purchase_request" model="ir.actions.act_window">
+        <field name="name">Purchase Request</field>
+        <field name="res_model">purchase.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_inventory_purchase_request" name="Purchase Request" sequence="200"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="purchase_internal.action_purchase_request"/>
+</odoo>

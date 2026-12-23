@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="customer_complain_pdf" model="ir.actions.report">
+        <field name="name">Customer Complain Report</field>
+        <field name="model">customer.complain</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">customer_complain_report.customer_complain_reports</field>
+        <field name="report_file">customer_complain_report.customer_complain_reports</field>
+    </record>
+</odoo>

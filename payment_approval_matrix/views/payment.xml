@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="view_account_payment_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">account.payment.inherit.approval.matrix</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status" invisible="0" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_account_payment_form_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">account.payment.inherit.approval.matrix</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="To Approve Persons">
+                            <field name="show_approval_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                                <list editable="bottom" create="0" delete="0" edit="0">
+                                    <field name="user_ids" widget="many2many_tags" />
+                                    <field name="level"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="seq_return_return" model="ir.sequence">
+        <field name="name">Return Reference</field>
+        <field name="code">stock.return</field>
+        <field name="prefix">REPO/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_stock_sale_return" model="ir.sequence">
+        <field name="name">Stock Sale Return</field>
+        <field name="code">stock.sale.return</field>
+        <field name="prefix">RESO/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

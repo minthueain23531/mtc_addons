@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_order_form_sale_internal_inherited" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.sale_internal</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Closure Reasons" invisible="state not in ['cancel', 'sale']">
+                    <field name="cancel_reason_id" readonly="1" invisible="not cancel_reason_id"/>
+                    <field name="close_reason_id" readonly="1" invisible="not close_reason_id"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="order_type" options="{'no_open': True, 'no_create': True}"
+                       readonly="state in ['cancel', 'sale']"/>
+                <!--                <field name="car_no" readonly="state in ['cancel', 'sale']"/>-->
+            </xpath>
+            <xpath expr="//field[@name='client_order_ref']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_type']" position="after">
+                <field name="order_confirm_date" readonly="state in ['cancel', 'sale']"/>
+                <field name="backup_data_ref"/>
+                <field name="client_order_ref"/>
+            </xpath>
+            <xpath expr="//div[label[@for='date_order']][@groups]" position="attributes">
+                <attribute name="groups"/>
+            </xpath>
+
+            <xpath expr="//field[@name='date_order'][@groups]" position="attributes">
+                <attribute name="groups"/>
+            </xpath>
+
+
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="employee_id" options="{'no_open': True, 'no_create': True}"
+                       readonly="state in ['cancel', 'sale']"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="string">Login User</attribute>
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+                <attribute name="domain">[('state', '=', 'approved')]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='tax_id']" position="after">
+                <field name="price_tax" string="Tax Amt"/>
+                <field name="old_uom" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="before">
+                <field name="price_total" string="Untaxed Total" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_packaging_qty']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_packaging_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_delivered']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='qty_invoiced']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="before">
+                <field name="product_code"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="attributes">
+                <attribute name="context">{'display_default_code': False}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_template_id']" position="attributes">
+                <attribute name="string">Product Name</attribute>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="attributes">
+                <attribute name="readonly">is_confirm == True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']"
+                   position="attributes">
+                <attribute name="options">{'no_open': True}</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/group/group[@name='partner_details']" position="inside">
+                <field name="customer_type" readonly="True"/>
+                <field name="team_id" context="{'kanban_view_ref': 'sales_team.crm_team_view_kanban'}"
+                       options="{'no_create': True}" required="True" readonly="state in ['cancel', 'sale']"/>
+                <field name="department_id"/>
+                <!--                <field name="sale_channel_id" readonly="state in ['cancel', 'sale']" domain="[('id','in',team_channel_ids)]"/>-->
+                <field name="industry_ids" widget="many2many_tags" readonly="state in ['cancel', 'sale']"/>
+                <field name="sales_types_id" readonly="state not in 'draft'" required="True"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[('state', 'in', ['approved']),
+                    ('customer_rank', '>', 0)]
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal']" position="after">
+                <field name="remark" optional="show"/>
+                <field name="close_reason_id" string="Close Reason" optional="show" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Term &amp; Condition" invisible="parent_sale_order_id">
+                    <group>
+                        <group>
+                            <field name="payment_term_id" readonly="1" force_save="1"/>
+                            <field name="payment_method" readonly="state != 'draft'"/>
+                            <field name="price_term" readonly="state != 'draft'"/>
+                            <field name="term_locations" readonly="state != 'draft'"/>
+                            <field name="weighing" readonly="state != 'draft'"/>
+                            <!--                            <field name="term_delivery" readonly="state != 'draft'"/>-->
+                            <field name="validity_date" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='report_grids']" position="after">
+                <field name="loading_at" readonly="state == 'done'"/>
+                <field name="unloading_at" readonly="state == 'done'"/>
+                <field name="tc_info" readonly="state == 'done'"/>
+                <field name="other_service" readonly="state == 'done'"/>
+                <field name="contact_info" readonly="state == 'done'"/>
+                <field name="truck_info" readonly="state == 'done'"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="before">
+                <field name="delivery_address"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="replace">
+                <field colspan="2" name="note_text" nolabel="1" placeholder="Terms and conditions..."/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_order_form_inherit_hide_qty_widget" model="ir.ui.view">
+        <field name="name">sale.order.form.hide.qty.widget</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock_qty"/>
+        <field name="arch" type="xml">
+
+            <!-- Hide the qty_at_date_widget in the form view (detailed line view) -->
+            <xpath expr="//page/field[@name='order_line']/form/group/group/div[@name='ordered_qty']/widget[@name='qty_at_date_widget']"
+                   position="replace"/>
+
+            <!-- Hide the qty_at_date_widget in the tree/list view -->
+            <xpath expr="//page/field[@name='order_line']/list/widget[@name='qty_at_date_widget']" position="replace"/>
+
+        </field>
+    </record>
+    <record id="view_quotation_tree_with_onboarding_inherit_sale_internal" model="ir.ui.view">
+        <field name="name">sale.order.inherit.sale.internal</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <!--                <field name="employee_id" optional="show"/>-->
+                <field name="backup_data_ref" optional="show" width="200"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="width">120</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="width">240</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="width">200</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount_untaxed']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id'][2]" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='warehouse_id']" position="attributes">
+                <attribute name="width">200</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_status']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_list_upload_inherit_sale_internal" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='user_id']" position="after">-->
+            <!--                <field name="employee_id" optional="show"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_state']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="width">250</attribute>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="attributes">
+                <attribute name="width">180</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount_untaxed']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id'][2]" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='warehouse_id']" position="attributes">
+                <attribute name="width">200</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_status']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='delivery_status']" position="attributes">
+                <attribute name="width">150</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="width">120</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+
+    <record id="sale_order_tree_inherit_sale_internal" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.sale_internal</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='user_id']" position="after">
+                <field name="employee_id" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_view_order_tree_inherit_sale_internal" model="ir.ui.view">
+        <field name="name">sale.view.order.tree.inherit.sale_internal</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='employee_id']" position="after">
+                <field name="backup_data_ref" optional="show" width="120"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="width">120</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

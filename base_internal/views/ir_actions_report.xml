@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="vact_report_xml_view_inherit_base_internal">
+        <field name="name">ir.actions.report.inherit.base.internal</field>
+        <field name="model">ir.actions.report</field>
+        <field name="inherit_id" ref="base.act_report_xml_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='print_report_name']" position="after">
+                <field name="domain"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

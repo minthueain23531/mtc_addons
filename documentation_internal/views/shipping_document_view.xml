@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shipping_document_form" model="ir.ui.view">
+        <field name="name">shipping.document.form</field>
+        <field name="model">shipping.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                        <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                        <button name="action_prepared_by" type="object" string="Prepared By" invisible="state != 'submit'"/>
+                        <button name="action_approved_by" type="object" string="Approved By" invisible="state != 'prepared_by'"/>
+                        <button name="action_manual_close" type="object" string="Closed" invisible="state != 'approved_by'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,submit,prepared_by,approved_by,close" readonly="1"/>
+                </header>
+                <sheet>
+                    <h2>
+                        <field name="name" readonly="1" force_save="1"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="company_id" />
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="prepared_date" readonly="state != 'submit'"/>
+                            <field name="approved_date" readonly="state != 'prepared_by'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Document" name="document">
+                            <field name="document_line" mode="list" >
+                                <list string="Shipping Document Lines" editable="bottom">
+                                    <field name="no"/>
+                                    <field name="document_id"/>
+                                    <field name="file_location" />
+                                    <field name="remark"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="shipping_document_view_tree" model="ir.ui.view">
+        <field name="name">shipping.document.view.tree</field>
+        <field name="model">shipping.document</field>
+        <field name="arch" type="xml">
+            <list string="Shipping Document Requirement">
+                <field name="name"/>
+                <field name="department_id" />
+            </list>
+        </field>
+    </record>
+    <record id="action_shipping_document" model="ir.actions.act_window">
+        <field name="name">Documentation Form</field>
+        <field name="res_model">shipping.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_shipping_document" name="Documentation Form" sequence="25"
+            parent="documents.Config" action="action_shipping_document"/>
+
+
+</odoo>

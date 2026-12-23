@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="packing_lists_form_view_inherit_lot_qty_snapshot_button" model="ir.ui.view">
+        <field name="name">packing.lists.form.inherit.lot.qty.snapshot.button</field>
+        <field name="model">packing.lists</field>
+        <field name="inherit_id" ref="sale_shipping_lot.packing_lists_form_view_inherit_sale_shipping_note"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='packing_lists_line_ids']/list/field[@name='reserve_lot_ids']" position="after">
+                <button name="action_view_lot_balance"
+                        type="object"
+                        string="View Lot Balance"
+                        class="btn-link"
+                        invisible="not show_lot" column_invisible="parent.type != 'delivery'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">purchase_order_form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_button_box" name="button_box" position="before">
+                <field name="po_state" invisible="1"/>
+                <widget name="web_ribbon" title="Open" bg_color="text-bg-success"
+                        invisible="po_state != 'open' or state == 'draft'"/>
+                <widget name="web_ribbon" title="Close" bg_color="text-bg-danger" invisible="po_state != 'closed'"/>
+            </div>
+            <header position="inside">
+                <button name="action_close_wizard" type="object"
+                        invisible="state == 'draft' or po_state == 'closed'"
+                        string="Close" class="btn btn-primary"/>
+            </header>
+            <field name="analytic_distribution" position="before">
+                <field name="po_state" widget="badge"
+                       decoration-success="po_state == 'open'"
+                       decoration-danger="po_state == 'closed'"
+                       optional="hide"/>
+            </field>
+
+        </field>
+    </record>
+</odoo>

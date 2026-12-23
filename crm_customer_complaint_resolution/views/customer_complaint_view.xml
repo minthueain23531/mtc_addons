@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customer_complaint_form" model="ir.ui.view">
+        <field name="name">customer.complaint.form</field>
+        <field name="model">customer.complaint</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="complaint_stage_id"
+                           widget="statusbar"
+                           options="{'clickable': True, 'fold_field': 'fold'}"/>
+                    <field name="hide_sale_return" invisible="True"/>
+                    <button name="action_create_sale_return"
+                            type="object"
+                            string="Sale Return"
+                            class="btn-primary"
+                            invisible="not is_done_stage or hide_sale_return"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_returns"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-undo"
+                                invisible="sale_return_count == 0">
+                            <field name="sale_return_count"
+                                   widget="statinfo"
+                                   string="Sales Returns"/>
+                        </button>
+                    </div>
+                    <h2>
+                        <field name="name" readonly="1" force_save="1"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create_edit': True,'no_create': True}"
+                                   domain="[('state', '=', 'approved')]"/>
+                            <field name="number_of_complain" readonly="1" force_save="1"/>
+                            <field name="sale_order_id"/>
+                            <field name="picking_ids" widget="many2many_tags"/>
+                            <field name="sale_team_id"/>
+                            <field name="salesperson_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="department_id" invisible="1"/>
+                            <field name="inspection_date"/>
+                            <field name="delivery_date"/>
+                            <field name="complain_date"/>
+                        </group>
+                        <group>
+                            <field name="target_date"/>
+                            <field name="complete_date" readonly="1"/>
+                            <field name="description"/>
+                            <field name="root_cause_id"/>
+                            <field name="solution_id"/>
+                            <field name="remark"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products" name="products">
+                            <field name="line_ids">
+                                <list string="Products" editable="bottom">
+                                    <field name="picking_id" readonly="1" force_save="1"/>
+                                    <field name="product_code" readonly="1" force_save="1"/>
+                                    <field name="product_id" domain="[('purchase_ok', '=', True)]"
+                                           context="{'display_default_code': False}" readonly="1" force_save="1"/>
+                                    <field name="product_description" invisible="product_description == ''" readonly="1"
+                                           force_save="1"/>
+                                    <field name="qty" readonly="1" force_save="1"/>
+                                    <field name="product_uom_category_id" readonly="1" force_save="1"/>
+                                    <field name="product_uom" readonly="1" force_save="1"/>
+                                    <field name="quantity" readonly="parent.hide_sale_return"/>
+<!--                                    <field name="base_uom_name" readonly="1" force_save="1"/>-->
+<!--                                    <field name="base_qty" readonly="1" force_save="1"/>-->
+                                    <field name="ground_qty" readonly="1" force_save="1"/>
+                                    <field name="unit_price" readonly="1" force_save="1"/>
+                                    <field name="effective_date" readonly="1" force_save="1"/>
+                                    <field name="remark" readonly="parent.is_done_stage"/>
+                                    <field name="balance" column_invisible="1"/>
+                                    <field name="specification" optional="hide"/>
+                                    <field name="product_uom_id" string="Sales Uom" groups="uom.group_uom"
+                                           optional="show"
+                                           required="product_id" column_invisible="1"/>
+
+                                    <field name="ft_ton" optional="hide"/>
+                                    <field name="color_id" optional="hide"/>
+                                    <field name="product_grade" optional="hide"/>
+                                    <field name="coating_id" optional="hide"/>
+                                    <field name="brand_id" optional="hide"/>
+                                    <field name="model_id" optional="hide"/>
+                                </list>
+
+                            </field>
+                            <separator string="Terms and Conditions"/>
+                            <field name="description" class="oe-bordered-editor"/>
+                        </page>
+                    </notebook>
+                    <!--                        <group>-->
+                    <!--                            <field name="note" nolabel="1" placeholder="Note..." />-->
+                    <!--                        </group>-->
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="quick_create_complaint_form" model="ir.ui.view">
+        <field name="name">customer.complaint.form.quick_create</field>
+        <field name="model">customer.complaint</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="partner_id" widget="res_partner_many2one"/>
+                    <field name="name"/>
+                    <field name="number_of_complain" invisible="1" readonly="1" force_save="1"/>
+                    <field name="sale_order_id"/>
+                    <field name="picking_ids" widget="many2many_tags"/>
+                    <field name="inspection_date" invisible="1"/>
+                    <field name="delivery_date" invisible="1"/>
+                    <field name="complain_date" invisible="1"/>
+                    <field name="target_date" invisible="1"/>
+                    <field name="complete_date" invisible="1"/>
+                    <field name="description" invisible="1"/>
+                    <field name="root_cause_id" invisible="1"/>
+                    <field name="solution_id" invisible="1"/>
+                    <field name="remark" invisible="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="customer_complaint_view_tree" model="ir.ui.view">
+        <field name="name">customer.complaint.view.tree</field>
+        <field name="model">customer.complaint</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <!--                    <field name="number_of_complain" option="hide"/>-->
+                <field name="sale_order_id"/>
+                <field name="picking_ids" widget="many2many_tags"/>
+                <field name="inspection_date"/>
+                <field name="delivery_date"/>
+                <field name="complain_date"/>
+                <field name="target_date"/>
+                <field name="complete_date"/>
+                <field name="description"/>
+                <field name="root_cause_id"/>
+                <field name="solution_id"/>
+                <field name="remark"/>
+                <field name="complaint_stage_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="customer_complaint_kanban_view" model="ir.ui.view">
+        <field name="name">customer.complaint.kanban</field>
+        <field name="model">customer.complaint</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <kanban default_group_by="complaint_stage_id"
+                    group_create="false"
+                    group_delete="false"
+                    class="o_kanban_small_column">
+                <templates>
+                    <t t-name="menu">
+                        <t t-if="widget.editable">
+                            <a role="menuitem" type="open" class="dropdown-item">Edit</a>
+                        </t>
+                        <t t-if="widget.deletable">
+                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                        </t>
+                    </t>
+
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div>
+                            <field name="partner_id"/>
+                            <field name="number_of_complain"/>
+                            <field name="sale_order_id"/>
+                            <field name="picking_ids" widget="many2many_tags"/>
+                            <field name="inspection_date"/>
+                            <field name="delivery_date"/>
+                            <field name="complain_date"/>
+                            <field name="target_date"/>
+                            <field name="complete_date"/>
+                            <field name="description"/>
+                            <field name="root_cause_id"/>
+                            <field name="solution_id"/>
+                            <field name="remark"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_customer_complaint_opportunities_filter" model="ir.ui.view">
+        <field name="name">customer.complaint.search.opportunity</field>
+        <field name="model">customer.complaint</field>
+        <field name="priority">15</field>
+        <field name="arch" type="xml">
+            <search string="Search Complaints">
+                <field name="name" string="Complaint"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="number_of_complain"/>
+                <field name="sale_order_id" string="Sale Order"/>
+                <field name="picking_ids" string="Delivery Order"/>
+                <field name="inspection_date"/>
+                <field name="delivery_date"/>
+                <field name="complain_date"/>
+                <field name="target_date"/>
+                <field name="complete_date"/>
+                <field name="root_cause_id" string="Root Cause"/>
+                <field name="solution_id" string="Solution"/>
+                <field name="complaint_stage_id" string="Action"/>
+                <field name="remark"/>
+                <separator/>
+
+                <!-- Example custom filters -->
+                <filter string="Complaints Today" name="complaints_today"
+                        domain="[('complain_date', '=', context_today())]"/>
+                <filter string="Completed" name="filter_completed"
+                        domain="[('complete_date', '!=', False)]"/>
+                <filter string="Overdue" name="filter_overdue"
+                        domain="[('target_date', '&lt;', context_today()), ('complete_date', '=', False)]"/>
+
+                <separator/>
+                <group expand="0" string="Group By" colspan="16">
+                    <filter string="Customer" name="group_by_customer" context="{'group_by':'partner_id'}"/>
+                    <filter string="Sale Order" name="group_by_sale_order" context="{'group_by':'sale_order_id'}"/>
+                    <filter string="Delivery Order" name="group_by_picking" context="{'group_by': 'picking_ids'}"/>
+                    <filter string="Inspection Date" name="group_by_inspection_date"
+                            context="{'group_by':'inspection_date'}"/>
+                    <filter string="Delivery Date" name="group_by_delivery_date"
+                            context="{'group_by':'delivery_date'}"/>
+                    <filter string="Complain Date" name="group_by_complain_date"
+                            context="{'group_by':'complain_date'}"/>
+                    <filter string="Target Date" name="group_by_target_date" context="{'group_by':'target_date'}"/>
+                    <filter string="Complete Date" name="group_by_complete_date"
+                            context="{'group_by':'complete_date'}"/>
+                    <filter string="Root Cause" name="group_by_root_cause" context="{'group_by':'root_cause_id'}"/>
+                    <filter string="Solution" name="group_by_solution" context="{'group_by':'solution_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_customer_complaint" model="ir.actions.act_window">
+        <field name="name">Customer Complaint</field>
+        <field name="res_model">customer.complaint</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_customer_complaint_opportunities_filter"/>
+    </record>
+    <menuitem id="menu_complaint" name="Complaint" sequence="1"
+              parent="menu_customer_complaint" action="action_customer_complaint"/>
+</odoo>

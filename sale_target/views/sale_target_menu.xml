@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu -->
+    <menuitem id="menu_sales_target_root" name="Sales Target"
+              sequence="1003" parent="sale.menu_sale_config"/>
+
+    <menuitem id="menu_sales_target_generate" name="Sales Target Generate"
+              sequence="1" action="sale_target.action_sales_target_generate"
+              parent="menu_sales_target_root"/>
+
+    <menuitem id="menu_sales_target" name="Sales Target"
+              sequence="2" action="sale_target.action_sales_target"
+              parent="menu_sales_target_root"/>
+</odoo>

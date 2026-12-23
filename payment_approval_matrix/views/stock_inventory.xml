@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_inventory_group_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">stock.inventory.inherit.approval.matrix</field>
+            <field name="model">stock.inventory</field>
+            <field name="inherit_id" ref="stock_inventory.view_inventory_group_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status" invisible="0" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <record id="action_trade_term" model="ir.actions.act_window">
+        <field name="name">Trade Term</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">trade.term</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_trade_term" sequence="10"
+        name="Trade Term"
+        parent="purchase.menu_purchase_config"
+        action="action_trade_term"/>
+
+    <menuitem
+        id="menu_purchase_invoice_method" sequence="20"
+        name="Invoice Method"
+        parent="purchase.menu_purchase_config"
+        action="account_internal.action_invoice_method"/>
+
+
+
+</odoo>
+

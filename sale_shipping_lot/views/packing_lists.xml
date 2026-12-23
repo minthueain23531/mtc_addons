@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="packing_lists_form_view_inherit_sale_shipping_note" model="ir.ui.view">
+        <field name="name">packing.lists.form.inherit.sale.shipping.note</field>
+        <field name="model">packing.lists</field>
+        <field name="inherit_id" ref="stock_packing_lists.packing_lists_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='packing_lists_line_ids']/list/field[@name='lot']" position="after">
+                <field name="reserve_lot_ids" widget="many2many_tags" readonly="1" force_save="1" optional="hide"/>
+                <field name="org_lot_ids" widget="many2many_tags" column_invisible="1" />
+                <field name="onhand_qty_by_lot" optional="hide"/>
+            </xpath>
+           <xpath expr="//field[@name='packing_lists_line_ids']" position="after">
+                <group name="shipping_note_group" class="mt-3">
+                    <field name="note" readonly="state == 'done'" nolabel="1" placeholder="Define your terms and conditions ..." widget="text"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,72 @@
+<odoo>
+    <template id="external_layout_psc">
+        <!-- Set document -->
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <!-- Set company context -->
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <div class="article o_report_layout_standard">
+            <!-- Header -->
+            <div>
+                <img t-att-src="'/web/image/res.company/%s/logo' % user.company_id.id"
+                     style="width: 1.4in; height: 0.40in;" alt="Company Logo"/>
+            </div>
+            <div class="text-center" style="font-size: 9px;">
+                <span>
+                    <span t-esc="company.name.upper()"/>
+                </span>
+                <p>SUPPLIER COMPARISON CHART</p>
+            </div>
+
+            <!-- Report Content -->
+            <div class="article_content">
+                <t t-raw="0"/>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+
+                <div style="width:100%; margin-top:5px; font-size:8pt; white-space:nowrap;">
+                    <div style="display:inline-block; width:10%; text-align:left; vertical-align:top;">
+                        <p>Controlled Document</p>
+                    </div>
+                    <!-- ISO info -->
+                    <div style="display:inline-block; width:80%; text-align:center; vertical-align:top;">
+                        <t t-set="iso_doc"
+                           t-value="request.env['iso.document'].sudo().search([('report_id.report_name', '=', report_name)], limit=1)"/>
+                        <t t-if="iso_doc">
+                            <span t-esc="iso_doc.iso_number"/>
+                            <t t-if="iso_doc.issue_date">
+                                Issue Date:
+                                <span t-esc="iso_doc.issue_date.strftime('%d/%m/%Y')"/>
+                            </t>
+                            <t t-if="iso_doc.effective_date">
+                                Effective Date:
+                                <span t-esc="iso_doc.effective_date.strftime('%d/%m/%Y')"/>
+                            </t>
+                        </t>
+                    </div>
+
+                    <!-- Page number -->
+                    <div style="display:inline-block; width:10%; text-align:right; vertical-align:top;">
+                        Page
+                        <span class="page"/>
+                        of
+                        <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

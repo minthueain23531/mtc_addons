@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <!-- Top menu item -->
+        <menuitem name="Material Requisition"
+            id="menu_material_requisition_root"
+            web_icon="innovix_material_requisition,static/description/requisition.png"
+                  sequence="700"/>
+
+        <menuitem id="menu_material_requisition_sub_root" name="Operation" sequence="1"
+              parent="innovix_material_requisition.menu_material_requisition_root" />
+
+        <menuitem id="menu_material_requisition_configuration" name="Configuration" sequence="100"
+              parent="innovix_material_requisition.menu_material_requisition_root" />
+</odoo>

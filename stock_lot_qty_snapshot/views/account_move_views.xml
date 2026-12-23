@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_lot_qty_snapshot_button" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.lot.qty.snapshot.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account_move_create_picking.view_move_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='lot_no']" position="after">
+                <button name="action_view_lot_balance"
+                        type="object"
+                        string="View Lot Balance"
+                        class="btn-link"
+                        column_invisible="parent.move_type not in ['out_invoice']"
+                        invisible="not lot_no"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

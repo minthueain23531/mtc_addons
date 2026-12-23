@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<odoo>
+
+	<!-- NRC Type Form -->
+	<record id="view_nrc_type_form" model="ir.ui.view">
+		<field name="name">nrc.type.form</field>
+		<field name="model">nrc.type</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<group>
+							<field name="name"/>						
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<!-- NRC Type Tree -->
+	<record id="view_nrc_type_tree" model="ir.ui.view">
+		<field name="name">nrc.type.tree</field>
+		<field name="model">nrc.type</field>
+		<field name="arch" type="xml">
+			<list>
+				<field name="name"/>				
+			</list>
+		</field>
+	</record>
+
+	<!-- NRC Type Filter -->
+    <record id="ncr_type_filter" model="ir.ui.view">
+        <field name="name">nrc.type.filter</field>
+        <field name="model">nrc.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>                
+            </search>
+        </field>
+    </record>
+
+	<!-- NRC Type Action -->
+	<record id="action_nrc_type" model="ir.actions.act_window">
+		<field name="name">NRC Type</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">nrc.type</field>
+		<field name="view_mode">list,form</field>
+		<field name="view_id" ref="view_nrc_type_tree"/>
+	</record>
+
+	<!-- NRC Code Form -->
+	<record id="view_nrc_code_form" model="ir.ui.view">
+		<field name="name">nrc.code.form</field>
+		<field name="model">nrc.code</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<group>
+							<label for="name"/>
+                            <div>
+                                <div class="o_row">
+                                    <field name="name" placeholder="Eg. စတန"/>
+                                    <field name="name2" placeholder="Eg. SaTaNa"/>
+                                </div>
+                            </div>
+							<field name="nrc_no_id"/>							
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<!-- NRC Code Tree -->
+	<record id="view_nrc_code_tree" model="ir.ui.view">
+		<field name="name">nrc.code.tree</field>
+		<field name="model">nrc.code</field>
+		<field name="arch" type="xml">
+			<list>
+				<field name="name"/>
+				<field name="nrc_no_id"/>				
+			</list>
+		</field>
+	</record>
+
+	<!-- NRC Code Filter -->
+	<record id="ncr_code_filter" model="ir.ui.view">
+        <field name="name">nrc.code.filter</field>
+        <field name="model">nrc.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="nrc_no_id"/>
+                <group expand="0" string="Group By">                        
+                    <filter name="group_nrc_no_id" domain="[]" context="{'group_by':'nrc_no_id'}" string="NCR No." />                    
+                </group>
+            </search>
+        </field>
+    </record>
+
+	<!-- NRC Code Action -->
+	<record id="action_nrc_code" model="ir.actions.act_window">
+		<field name="name">NRC Code</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">nrc.code</field>
+		<field name="view_mode">list,form</field>
+		<field name="view_id" ref="view_nrc_code_tree"/>
+	</record>
+
+	<!-- NRC No Form -->
+	<record id="view_nrc_no_form" model="ir.ui.view">
+		<field name="name">nrc.no.form</field>
+		<field name="model">nrc.no</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<group>
+							<field name="name"/>	
+							<field name="body" widget="html"/>					
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<!-- NRC No Tree -->
+	<record id="view_nrc_no_tree" model="ir.ui.view">
+		<field name="name">nrc.no.tree</field>
+		<field name="model">nrc.no</field>
+		<field name="arch" type="xml">
+			<list>
+				<field name="name"/>				
+			</list>
+		</field>
+	</record>
+
+	<!-- NRC No Filter -->
+	<record id="ncr_no_filter" model="ir.ui.view">
+        <field name="name">nrc.no.filter</field>
+        <field name="model">nrc.no</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>                
+            </search>
+        </field>
+    </record>
+
+	<!-- NRC No Action -->
+	<record id="action_nrc_no" model="ir.actions.act_window">
+		<field name="name">NRC No</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">nrc.no</field>
+		<field name="view_mode">list,form</field>
+		<field name="view_id" ref="view_nrc_no_tree"/>
+	</record>
+
+	<!-- NRC Root Menu -->
+	<menuitem id="root_menu_nrc" parent="account.menu_finance_configuration" name="NRC" sequence="7" />
+
+	<!-- NRC No Menu -->
+	<menuitem id="menu_nrc_no" parent="root_menu_nrc" name="NRC No" sequence="1" action="action_nrc_no"/>
+
+	<!-- NRC Code Menu -->
+	<menuitem id="menu_nrc_code" parent="root_menu_nrc" name="NRC Code" sequence="2" action="action_nrc_code"/>
+
+	<!-- NRC Type Menu -->
+	<menuitem id="menu_nrc_type" parent="root_menu_nrc" name="NRC Type" sequence="3" action="action_nrc_type"/>
+
+
+</odoo>

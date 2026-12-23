@@ -1,0 +1,46 @@
+<odoo>
+  <data>
+    <record id="res_partner_type_tree_view" model="ir.ui.view">
+            <field name="name">res.partner.type.list.view</field>
+            <field name="model">res.partner.type</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="type"/>
+                    <field name="type_code"/>
+                    <field name="partner_type" />
+                </list>
+            </field>
+        </record>
+
+        <record id="res_partner_type_form_view" model="ir.ui.view">
+            <field name="name">res.partner.type.form.view</field>
+            <field name="model">res.partner.type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                    	<group>
+                            <group>
+                                <field name="type"/>
+                                <field name="type_code"/>
+                                <field name="partner_type" />
+                            </group>
+	                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_res_partner_type">
+            <field name="name">Partner Type</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner.type</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem name="Partner Type"
+        		action="action_res_partner_type"
+        		id="menu_res_partner_type"
+        		parent="contacts.res_partner_menu_config"
+                />
+  </data>
+</odoo>

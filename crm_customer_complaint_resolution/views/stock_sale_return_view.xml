@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_sale_return_form_inherited_customer_complaint" model="ir.ui.view">
+            <field name="name">stock.sale.return.form.inherited.customer.complaint</field>
+            <field name="model">stock.sale.return</field>
+            <field name="inherit_id" ref="stock_return_enhancement.view_stock_sale_return_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='so_id']" position="before">
+                    <field name="complaint_id"
+                           domain="[('is_done_stage', '=', True)]"
+                           options="{'no_create': True, 'no_create_edit': True}" readonly="state != 'draft'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

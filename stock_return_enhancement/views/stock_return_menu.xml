@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_return_root" name="Returns" parent="purchase.menu_procurement_management" sequence="90"/>
+    <menuitem id="menu_sale_return_root" name="Returns" parent="sale.sale_order_menu" sequence="90"/>
+
+    <record id="action_purchase_return" model="ir.actions.act_window">
+        <field name="name">Returns</field>
+        <field name="res_model">stock.return</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_sale_return" model="ir.actions.act_window">
+        <field name="name">Returns</field>
+        <field name="res_model">stock.sale.return</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_return_form" name="Return Purchase Order" parent="menu_return_root"
+              action="action_purchase_return"/>
+    <menuitem id="menu_sale_return_form" name="Return Sale Order" parent="menu_sale_return_root"
+              action="action_sale_return"/>
+</odoo>

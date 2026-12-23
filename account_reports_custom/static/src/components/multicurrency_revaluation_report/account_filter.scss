@@ -1,0 +1,15 @@
+.o_multicurrency_account_filter {
+    width: 600px;
+    min-width: 360px;
+    max-width: calc(100vw - 2rem);
+
+    .o_multicurrency_account_selector {
+        padding: 0.5rem;
+    }
+
+    .o_multi_record_selector {
+        align-content: flex-start;
+        max-height: 16rem;
+        overflow-y: auto;
+    }
+}

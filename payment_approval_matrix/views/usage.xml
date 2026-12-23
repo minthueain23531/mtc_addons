@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    	<record id="material_usage_tree_inherit_approval_matrix" model="ir.ui.view">
+            <field name="name">material.usage.inherit.approval.matrix</field>
+            <field name="model">material.usage</field>
+            <field name="inherit_id" ref="innovix_material_usage.material_usage_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="approval_status" invisible="0" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

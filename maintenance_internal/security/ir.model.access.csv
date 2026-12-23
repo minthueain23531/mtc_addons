@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipment_brand,equipment.brand,model_equipment_brand,,1,1,1,1
+access_equipment_model,equipment.model,model_equipment_model,,1,1,1,1
+access_measurement_type_model,measurement.type.model,model_measurement_type,,1,1,1,1

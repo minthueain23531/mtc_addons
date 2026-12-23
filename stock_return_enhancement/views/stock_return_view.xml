@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_stock_return_form" model="ir.ui.view">
+        <field name="name">stock.return.form</field>
+        <field name="model">stock.return</field>
+        <field name="arch" type="xml">
+            <form string="Return Form">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submitted'"
+                            class="btn-success"/>
+                    <!-- Return PO Button -->
+                    <button name="action_return_po" type="object" string="Make Return" invisible="state != 'approved'"
+                            class="btn-secondary"/>
+                    <button name="action_create_refund_bill" type="object" string="Refund Bill"
+                            invisible="refund_bill_count > 0 or state != 'returned'"
+                            class="btn-secondary"/>
+                    <button name="action_view_return_pickings" string="View Receipt Return" invisible="state != 'returned'"
+                            class="oe_highlight" type="object"/>
+                    <button name="action_view_refund_bills"
+                            string="View Refund Bills"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="refund_bill_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,returned"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="po_id" readonly="state in ('submitted','approved','returned')"/>
+                            <field name="date" readonly="state in ('submitted','approved','returned')"/>
+                            <field name="partner_id"/>
+                            <field name="picking_ids" widget="many2many_tags"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="partner_ref"/>
+                            <field name="reference_date"/>
+                            <field name="order_type"/>
+                            <field name="reference_no"/>
+                            <field name="remark" readonly="state in ('submitted','approved','returned')"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Return Lines">
+                            <field name="return_line_ids">
+                                <list editable="bottom" create="0">
+                                    <field name="picking_id" readonly="1"/>
+                                    <field name="product_code"/>
+                                    <field name="product_id" readonly="1" string="Product Name" context="{'display_default_code': False}"/>
+                                    <field name="description" readonly="1"/>
+                                    <field name="quantity" readonly="1"/>
+                                    <field name="uom_id" readonly="parent.state == 'returned'"/>
+                                    <field name="return_qty" readonly="parent.state == 'returned'"/>
+                                    <field name="cost" readonly="parent.state == 'returned'"/>
+                                    <field name="amount"/>
+                                    <field name="effective_date" readonly="1"/>
+                                    <field name="ref_stock_move_id" column_invisible="1"/>
+                                    <field name="balance" optional="hide"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="picking_id" readonly="1"/>
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="description" readonly="1"/>
+                                        <field name="quantity" readonly="1"/>
+                                        <field name="return_qty"/>
+                                        <field name="uom_id" readonly="1"/>
+                                        <field name="cost"/>
+                                        <field name="effective_date" readonly="1"/>
+                                    </group>
+                                </form>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_qty_by_uom"/>
+                                <field name="total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stock_return_tree" model="ir.ui.view">
+        <field name="name">stock.return.tree</field>
+        <field name="model">stock.return</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="po_id"/>
+                <field name="partner_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'returned'"/>
+                <field name="remark"/>
+                <field name="company_id" optional="show" readonly="1"/>
+            </list>
+        </field>
+    </record>
+</odoo>
+

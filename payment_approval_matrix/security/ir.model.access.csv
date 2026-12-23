@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_approval_matrix,access_payment_approval_matrix,model_payment_approval_matrix,,1,1,1,1
+access_payment_approval,access_payment_approval,model_payment_approval,,1,1,1,1
+access_approval_level_matrix,access_approval_level_matrix,model_approval_level_matrix,,1,1,1,1
+access_show_approval,access_show_approval,model_show_approval,,1,1,1,1

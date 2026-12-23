@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="innovix_qc.QualityStatus">
+        <!-- Scrollable container for the whole template -->
+        <div class="qc_print_div" style="height: 900px; overflow-y: auto;font-family: Arial">
+            <div class="container-fluid">
+                <div class="main-section" align="center" style="margin-top: 40px;">
+                    <div class="row">
+                        <div class="d-flex col-md-9 mb-3 mt-2" style="height: 40px;">
+                            <h3 style="margin-top: 10px;"><strong>Remaining Process List </strong></h3>
+                        </div>
+                    </div>
+
+                    <!-- Second table -->
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-md-11">
+                            <div class="table-responsive report-item-line">
+                                <table class="table table-bordered">
+                                    <thead style="position: sticky; top: 0; background: #fff; z-index: 10;">
+                                        <tr>
+                                            <th style="text-align: center;font-weight: bold;">Functional</th>
+                                            <th style="text-align: center;font-weight: bold;">Process No</th>
+                                            <th style="text-align: center;font-weight: bold;">Product</th>
+                                            <th style="text-align: center;font-weight: bold;">Standard Step Count</th>
+                                            <th style="text-align: center;font-weight: bold;">Current Step Count</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody t-if="state.datas">
+                                        <t t-foreach="state.datas" t-as="row" t-key="row.id">
+                                            <tr style="text-align: center;">
+                                                <td>
+                                                    <span class="text-dark">
+                                                        <span style="font-weight: bold;"><t t-esc="row.function"/></span>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-dark">
+                                                        <span style="font-weight: bold;"><t t-esc="row.name"/></span>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span class="text-dark">
+                                                        <span style="font-weight: bold;"><t t-esc="row.product"/></span>
+                                                    </span>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span class="text-dark">
+                                                        <span style="font-weight: bold;"><t t-esc="row.standard"/></span>
+                                                    </span>
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    <span class="text-dark">
+                                                        <span style="font-weight: bold;"><t t-esc="row.current"/></span>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span>
+                                                        <div class="button confirm highlight btn btn-lg btn-primary" t-on-click="() => this.generateChecks(row)">
+                                                            Generate Checks
+                                                        </div>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

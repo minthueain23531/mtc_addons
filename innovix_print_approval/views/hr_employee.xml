@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">view_employee_form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page name="Print Approval">
+                    <field name="innovix_report_approval_ids" readonly="True">
+                        <list>
+                            <field name="report_ids" widget="many2many_tags"/>
+                            <field name="state"/>
+                            <field name="request_count"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

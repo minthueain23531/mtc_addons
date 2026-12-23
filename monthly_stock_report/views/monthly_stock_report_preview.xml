@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_preview" name="Monthly Stock Report">
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <title>Monthly Stock Report</title>
+                <style>
+                    body { margin: 24px; font: 13px system-ui, sans-serif; color: #222; }
+                    h1 { font-size: 22px; }
+                    .report-table { overflow-x: auto; }
+                    table { width: 100%; border-collapse: collapse; }
+                    th, td { border: 1px solid #d8dae1; padding: 6px 9px; }
+                    th { background: #e7ebf2; }
+                    td.qty { text-align: right; white-space: nowrap; }
+                </style>
+            </head>
+            <body>
+                <h1>Monthly Stock Report</h1>
+                <p><span t-esc="from_date.strftime('%d.%m.%Y')"/> – <span t-esc="to_date.strftime('%d.%m.%Y')"/></p>
+                <div class="report-table">
+                    <table t-if="rows">
+                        <thead>
+                            <tr>
+                                <th t-foreach="dimension_headers" t-as="label" rowspan="2" t-esc="label"/>
+                                <th t-foreach="quantity_groups" t-as="label" colspan="2" t-esc="label"/>
+                            </tr>
+                            <tr>
+                                <t t-foreach="quantity_groups" t-as="group">
+                                    <th t-foreach="quantity_headers" t-as="label" t-esc="label"/>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="rows" t-as="row">
+                                <td t-esc="row[0].strftime('%d.%m.%Y')"/>
+                                <td t-esc="row[1].strftime('%d.%m.%Y')"/>
+                                <td t-foreach="row[2:12]" t-as="cell" t-esc="cell"/>
+                                <td t-foreach="row[12:]" t-as="qty" class="qty"
+                                    t-esc="('{:,.%df}' % precision).format(qty)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p t-else="">No completed stock movements or opening balances match the filters.</p>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

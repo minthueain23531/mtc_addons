@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_payment_approval_wizard" model="ir.ui.view">
+            <field name="name">payment.approval.wizard</field>
+            <field name="model">payment.approval</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <div class="alert alert-info mb-0" role="alert" style="text-align: center;" >
+                            <field name="info_text" force_save="1"/>
+                        </div>
+                    </group>
+
+
+                    <group>
+<!--                        <div class="alert alert-warning mb-0" role="alert" style="text-align: center;" attrs="{'invisible': [('next_level','=', '')]}" >-->
+<!--                            <field name="next_level" force_save="1"/>-->
+<!--                        </div>-->
+                        <group>
+                            <field name="model" invisible="1"/>
+                            <field name="res_id" invisible="1"/>
+                            <field name="amount" invisible="1"/>
+                            <field name="level" invisible="1"/>
+                            <field name="action" invisible="1"/>
+                            <field name="next_level_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="remark"/>
+                    </group>
+                    <group>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve" type="object" string="Approve" class="btn btn-info"/>
+                        <button name="action_reject" type="object" string="Reject" class="btn btn-danger"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree -->
+        <record id="payment_approval_wizard_view_tree" model="ir.ui.view">
+            <field name="name">payment.approval.tree</field>
+            <field name="model">payment.approval</field>
+            <field name="arch" type="xml">
+                <list string="name">
+                    <field name="model"/>
+                    <field name="res_id"/>
+                    <field name="amount"/>
+                    <field name="level"/>
+                    <field name="company_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="payment_approval_wizard_action" model="ir.actions.act_window">
+            <field name="name">Approval Transaction</field>
+            <field name="res_model">payment.approval</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="payment_approval_wizard_view_tree"/>
+        </record>
+
+        <menuitem id="menu_payment_approval_wizard"
+                name = "Approval Transaction"
+                sequence="100"
+                parent = 'account.menu_finance_configuration' groups="base.group_system"
+                action="payment_approval_wizard_action"/>
+</odoo>

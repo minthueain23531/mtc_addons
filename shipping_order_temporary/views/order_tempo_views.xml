@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_order_tempo_list" model="ir.ui.view">
+        <field name="name">order.tempo.list</field>
+        <field name="model">order.tempo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="warehouse_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_order_tempo_form" model="ir.ui.view">
+        <field name="name">order.tempo.form</field>
+        <field name="model">order.tempo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                            invisible="state not in ('draft')"/>
+                    <button name="action_cancel" string="Cancel" type="object" class="btn_secondary"
+                            invisible="state not in ('done')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1 class="d-flex align-items-center">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <!-- Partner (Customer/Vendor) -->
+                        <group>
+                            <div class="o_td_label">
+                                <label for="partner_id" string="Customer" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                                <label for="partner_id" string="Vendor" style="font-weight:bold;"
+                                       invisible="type != 'receipt'"/>
+                            </div>
+                            <div>
+                                <field name="partner_id" readonly="state == 'done'" domain="[('state', '=', 'approved')]" options="{'no_create': True, 'no_open': True}"/>
+                            </div>
+                            <field name="type" invisible="1"/>
+                        </group>
+
+                        <!-- Address -->
+                        <group>
+                            <div class="o_td_label">
+                                <label for="address" string="Delivery Address" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                                <label for="address" string="Receipt Address" style="font-weight:bold;"
+                                       invisible="type != 'receipt'"/>
+                            </div>
+                            <div>
+                                <field name="address" readonly="state == 'done'"/>
+                            </div>
+                        </group>
+
+                        <!-- Date -->
+                        <group>
+                            <div class="o_td_label">
+                                <label for="date" string="Delivery Date" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                                <label for="date" string="Receipt Date" style="font-weight:bold;"
+                                       invisible="type != 'receipt'"/>
+                            </div>
+                            <div>
+                                <field name="date" readonly="state == 'done'"/>
+                            </div>
+                        </group>
+
+                        <!-- Linked Sale / Purchase Document -->
+                        <group>
+                            <div class="o_td_label">
+                                <label for="picking_id" string="Delivery Name" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                                <label for="picking_id" string="Receipt Name" style="font-weight:bold;"
+                                       invisible="type != 'receipt'"/>
+                            </div>
+                            <div>
+                                <field name="picking_id" readonly="state == 'done'"/>
+                            </div>
+                        </group>
+
+                        <!-- Linked Picking Reference -->
+                        <group>
+                            <div class="o_td_label">
+                                <label for="sale_order_id" string="Sale Order No" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                                <label for="purchase_order_id" string="Purchase Order No" style="font-weight:bold;"
+                                       invisible="type != 'receipt'"/>
+                            </div>
+                            <div>
+                                <field name="sale_order_id" invisible="type != 'delivery'" readonly="state == 'done'"/>
+                                <field name="purchase_order_id" invisible="type != 'receipt'"
+                                       readonly="state == 'done'"/>
+                            </div>
+                        </group>
+                        <group>
+                            <div class="o_td_label">
+                                <label for="warehouse_id" string="Loading Location" style="font-weight:bold;"/>
+                            </div>
+                            <div>
+                                <field name="warehouse_id" readonly="state == 'done'"/>
+                            </div>
+                        </group>
+                        <group>
+                            <div class="o_td_label">
+                                <label for="car_no" string="Car Number" style="font-weight:bold;"
+                                       invisible="type != 'delivery'"/>
+                            </div>
+                            <div>
+                                <field name="car_no" readonly="state == 'done'"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <!-- Lines -->
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="product_uom"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_order_tempo" model="ir.actions.act_window">
+        <field name="name">Shipping Order Tempo</field>
+        <field name="res_model">order.tempo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_sale_order_tempo" model="ir.actions.act_window">
+        <field name="name">Shipping Order Tempo</field>
+        <field name="res_model">order.tempo</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_type': 'delivery'}</field>
+        <field name="domain">[('type', '=', 'delivery')]</field>
+    </record>
+
+    <menuitem id="menu_order_tempo_root" name="Shipping Order Tempo" sequence="140"
+              parent="stock.menu_stock_warehouse_mgmt"/>
+    <menuitem id="menu_order_tempo" name="Orders" parent="menu_order_tempo_root" sequence="20"
+              action="action_order_tempo"/>
+    <menuitem id="menu_order_tempo" name="Shipping Order Tempo" parent="sale.sale_order_menu" sequence="100"
+              action="action_sale_order_tempo"/>
+
+</odoo>

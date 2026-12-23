@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--    <menuitem-->
+    <!--        id="sub_menu_stock_reserve"-->
+    <!--        parent="stock.menu_stock_warehouse_mgmt"-->
+    <!--        sequence="110"-->
+    <!--        name="Reservation"-->
+    <!--    />-->
+    <record id="view_stock_reserve_form" model="ir.ui.view">
+        <field name="name">stock.reserve.form</field>
+        <field name="model">stock.reserve</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submit'"/>
+                    <button
+                            name="action_reserve"
+                            type="object"
+                            string="Reserve"
+                            class="oe_highlight"
+                            invisible="reserve_state != 'draft' or state != 'approved'"
+                    />
+                    <button
+                            name="action_release_reserve"
+                            type="object"
+                            string="Release"
+                            class="oe_highlight"
+                            invisible="reserve_state not in ['assigned','confirmed','partially_available','done'] or state != 'approved'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit" readonly="1"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="RESERVED" bg_color="text-bg-danger"
+                            invisible="reserve_state not in ['assigned','confirmed','partially_available','done'] or state != 'approved'"/>
+                    <widget name="web_ribbon" title="RELEASE" bg_color="text-bg-danger"
+                            invisible="reserve_state not in ['cancel'] or state != 'approved'"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button string="Moves" type="object"
+                                name="action_view_moves"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="reserve_state == 'draft'"
+                        />
+                    </div>
+                    <h2>
+                        <field name="name" nolabel="True" readonly="True"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state not in ['draft', 'submit']"/>
+                            <field name="department_id"/>
+                            <field name="ref"/>
+                            <field name="location_id" readonly="state not in ['draft', 'submit']"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state not in ['draft']"/>
+                            <field name="company_id" force_save="1"/>
+                            <field name="reserve_state" invisible="1"/>
+                            <field name="desc"/>
+                        </group>
+                    </group>
+                    <!--                    readonly="state not in ['draft', 'submit']"-->
+                    <field name="lines" widget="one2many_list" colspan="5" nolabel="1" mode="list"
+                           context="{'default_date_validity': date, 'default_location_id': location_id}">
+                        <list string="Usage Items" editable="bottom">
+                            <field name="product_id"
+                                   context="{'display_default_code': False}"/>
+                            <field name="product_code"/>
+                            <field name="sale_qty"/>
+                            <field name="sale_uom_id"/>
+                            <field name="product_uom_qty" string="Base Qty"/>
+                            <field name="base_uom_id"/>
+                            <field name="name"/>
+                            <field name="location_id" readonly="1" force_save="1" optional="hide"/>
+                            <field name="location_dest_id" readonly="1" force_save="1" optional="hide"/>
+                            <field name="date_validity" readonly="1" force_save="1" optional="hide"/>
+                            <field name="availability"/>
+                            <field name="reserve_lot_id" readonly="not show_reserve_lot"
+                                   domain="[('product_id', '=', product_id), ('location_id', '=', location_id), ('product_qty', '>', 0)]"/>
+                            <field name="show_reserve_lot"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_stock_reserve_search" model="ir.ui.view">
+        <field name="name">stock.reserve.search</field>
+        <field name="model">stock.reserve</field>
+        <field name="arch" type="xml">
+            <search string="Stock Reservations">
+                <group expand="0" string="Group By...">
+                    <filter
+                            string="Date"
+                            name="groupby_date"
+                            domain="[]"
+                            context="{'group_by': 'date'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_stock_reserve_tree" model="ir.ui.view">
+        <field name="name">stock.reserve.tree</field>
+        <field name="model">stock.reserve</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="location_id"/>
+                <field name="desc"/>
+                <field name="date"/>
+                <field name="reserve_state" string="Reserve Status"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_stock_reserve" model="ir.actions.act_window">
+        <field name="name">Stock Reserve</field>
+        <field name="res_model">stock.reserve</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_id" ref="view_stock_reserve_tree"/>
+        <field name="search_view_id" ref="view_stock_reserve_search"/>
+    </record>
+    <menuitem
+            action="action_stock_reserve"
+            id="menu_action_stock_reserve"
+            parent="menu_stock_reserve_root"
+            sequence="1"
+    />
+</odoo>

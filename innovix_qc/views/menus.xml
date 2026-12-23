@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.actions.client" id="innovix_qc_print_client_action">
+        <field name="name">Quality Print</field>
+        <field name="tag">innovix_qc.QualityPrint</field>
+    </record>
+
+    <record model="ir.actions.client" id="innovix_qc_quality_status_client_action">
+        <field name="name">List View</field>
+        <field name="tag">innovix_qc.QualityStatus</field>
+    </record>
+
+    <menuitem id="menu_root_functional_qc"
+                name = "Functions"
+                sequence="100"
+                parent = 'quality_control.menu_quality_control'
+                />
+</odoo>

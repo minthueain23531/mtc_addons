@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_monthly_stock_report_wizard_form" model="ir.ui.view">
+        <field name="name">monthly.stock.report.wizard.form</field>
+        <field name="model">monthly.stock.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Stock Report">
+                <group>
+                    <field name="company_id" invisible="1"/>
+                    <field name="month" widget="monthly_stock_report_month"/>
+                    <field name="main_category_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="group_category_id" string="Group Category"
+                           domain="main_category_id and [('parent_id', '=', main_category_id)] or [('parent_id', '!=', False), ('parent_id.parent_id', '=', False)]"
+                           options="{'no_create': True, 'no_open': True}"/>
+                    <field name="sub_category_id" string="Sub Category"
+                           domain="group_category_id and [('parent_id', '=', group_category_id)] or [('parent_id.parent_id', '!=', False)]"
+                           options="{'no_create': True, 'no_open': True}"/>
+                    <field name="product_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="warehouse_ids" widget="many2many_tags" domain="[('company_id', '=', company_id)]"
+                           options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_preview" type="object" string="View" class="oe_highlight"/>
+                    <button name="action_print_xlsx" type="object" string="Print XLSX" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_monthly_stock_report_wizard" model="ir.actions.act_window">
+        <field name="name">Monthly Stock Report</field>
+        <field name="res_model">monthly.stock.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_monthly_stock_report" name="Monthly Stock Report"
+              parent="stock.menu_warehouse_report" action="action_monthly_stock_report_wizard"
+              sequence="51" groups="stock.group_stock_manager"/>
+</odoo>

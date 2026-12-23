@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="purchase_return_report_view_form" model="ir.ui.view">
+            <field name="name">purchase.return.report.view.form</field>
+            <field name="model">purchase.return.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="True"/>
+                            <label for="date_from" string="Purchase Order Return From Date"/>
+                            <div class="o_row">
+                                <field name="date_from" nolabel="1"/>
+                                <label for="date_to" string="To Date"/>
+                                <field name="date_to" nolabel="1"/>
+                            </div>
+                            <field name="purchase_order_ids" domain="[('state', 'not in', ['draft', 'cancel'])]"
+                                   options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                   widget="many2many_tags"/>
+                            <field name="order_type_id"/>
+                            <field name="location_ids"
+                                   options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                   widget="many2many_tags"/>
+                            <field name="vendor_ids"
+                                   options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                   widget="many2many_tags"/>
+                            <field name="state"/>
+                            <field name="category_id"
+                                   options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"/>
+                            <field name="group_category_id" domain="group_category_domain"/>
+                            <field name="sub_category_id" domain="sub_category_domain"/>
+                            <field name="product_ids"
+                                   options="{ 'no_create': True, 'no_create_edit': True,'no_open': True }"
+                                   widget="many2many_tags"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                   <footer>
+
+                        <button name="action_preview"
+                                type="object"
+                                string="View"
+                                class="oe_highlight"/>
+
+                        <button name="print_report"
+                                type="object"
+                                string="Print XLSX"
+                                class="oe_highlight"/>
+
+                        <button special="cancel"
+                                string="Cancel"/>
+
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_purchase_return_report" model="ir.actions.act_window">
+            <field name="name">Purchase Return Report</field>
+            <field name="res_model">purchase.return.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        <menuitem
+                action="action_purchase_return_report"
+                id="menu_purchase_return_report"
+                parent="purchase.purchase_report"
+        />
+        <menuitem
+                action="action_purchase_return_report"
+                id="menu_purchase_return_report_inventory"
+                parent="stock.menu_warehouse_report"
+        />
+    </data>
+</odoo>

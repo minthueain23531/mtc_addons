@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="sale_detail_report_preview">
+
+        <html>
+            <head>
+
+                <meta charset="utf-8"/>
+
+                <title>
+                    Sale Detail Report
+                </title>
+
+                <style>
+
+                    body {
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                    background: #f8f9fa;
+                    }
+
+                    .report-container {
+                    background: white;
+                    padding: 20px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 15px;
+                    }
+
+                    .report-title {
+                    font-size: 20px;
+                    font-weight: bold;
+                    }
+
+                    .report-info {
+                    margin-bottom: 15px;
+                    }
+
+                    .report-info table {
+                    border-collapse: collapse;
+                    }
+
+                    .report-info td {
+                    padding: 5px 10px;
+                    border: 1px solid #ddd;
+                    }
+
+                    .report-info .label {
+                    font-weight: bold;
+                    background: #d3d3d3;
+                    }
+
+                    .xlsx-button {
+                    display: inline-block;
+                    padding: 8px 16px;
+                    background: #714B67;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 4px;
+                    font-weight: bold;
+                    }
+
+                    .xlsx-button:hover {
+                    color: white;
+                    }
+
+                    .table-wrapper {
+                    max-height: 70vh;
+                    max-width: 100%;
+                    overflow-x: auto;
+                    overflow-y: auto;
+                    border: 1px solid #ccc;
+                    }
+
+                    .report-table {
+                    border-collapse: collapse;
+                    min-width: 1800px;
+                    width: max-content;
+                    }
+
+                    .report-table th {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background: #d3d3d3;
+                    border: 1px solid #000;
+                    padding: 7px;
+                    text-align: center;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .report-table td {
+                    border: 1px solid #000;
+                    padding: 6px;
+                    white-space: nowrap;
+                    font-size: 13px;
+                    }
+
+                    .text-center {
+                    text-align: center;
+                    }
+
+                    .text-right {
+                    text-align: right;
+                    }
+
+                    .grand-total {
+                    font-weight: bold;
+                    background: #eeeeee;
+                    }
+
+                </style>
+
+            </head>
+
+            <body>
+                <div class="report-container">
+
+                    <!-- ================================================= -->
+                    <!-- Header                                             -->
+                    <!-- ================================================= -->
+
+                    <div class="report-header">
+
+                        <div class="report-title">
+                            Sale Detail Report
+                        </div>
+
+                        <div>
+                            <a t-att-href="'/sale_detail_report/download/excel?id=%s' % wizard.id" class="xlsx-button">
+                                Print XLSX
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-info">
+
+                        <table>
+
+                            <tr>
+                                <td class="label">
+                                    From
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_from.strftime('%d/%m/%Y') if wizard.date_from else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    To
+                                </td>
+
+                                <td>
+                                    <t t-esc="wizard.date_to.strftime('%d/%m/%Y') if wizard.date_to else ''"/>
+                                </td>
+
+                                <td class="label">
+                                    Records
+                                </td>
+
+                                <td>
+                                    <t t-esc="report_count"/>
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+                <div class="table-wrapper">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Order No</th>
+                                <th>Order Date</th>
+                                <th>Customer</th>
+                                <th>Customer Type</th>
+                                <th>Industry</th>
+                                <th>Sale Team</th>
+                                <th>Sale Channel</th>
+                                <th>Sales Person</th>
+                                <th>Currency</th>
+
+                                <th>Main Category Code</th>
+                                <th>Main Category</th>
+                                <th>Group Category Code</th>
+                                <th>Group Category</th>
+                                <th>Sub Category Code</th>
+                                <th>Sub Category</th>
+
+                                <th>Product Code</th>
+                                <th>Product Name</th>
+                                <th>Warehouse</th>
+
+                                <th>Doc Uom</th>
+                                <th>Doc Qty</th>
+
+                                <th>Base Uom</th>
+                                <th>Base Qty</th>
+
+                                <th>Shipping Doc Uom</th>
+                                <th>Shipping Doc Qty</th>
+
+                                <th>TC Doc Uom</th>
+                                <th>TC Doc Qty</th>
+
+                                <th>Delivered Doc Uom</th>
+                                <th>Delivered Doc Qty</th>
+
+                                <th>Invoice Doc Uom</th>
+                                <th>Invoice Doc Qty</th>
+
+                                <th>Unit Price</th>
+                                <th>Mark up (%)</th>
+                                <th>Margin (%)</th>
+                                <th>Discount (%)</th>
+                                <th>SubTotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <t t-foreach="report_lines" t-as="line">
+
+                                <tr>
+
+                                    <td>
+                                        <span t-esc="line.get('no', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('order_no', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('order_date', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('customer', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('customer_type', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('industry', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('team_name', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('sale_channel', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('sale_man', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('currency', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('main_category_code', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('main_category', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('group_category_code', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('group_category', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('sub_category_code', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('sub_category', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('product_code', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('product_name', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('warehouse_name', '')"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('doc_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('doc_qty', 0.0)"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('base_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('base_qty', 0.0)"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('shipping_doc_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('shipping_doc_qty', 0.0)"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('tc_doc_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('tc_doc_qty', 0.0)"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('delivered_doc_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('delivered_doc_qty', 0.0)"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line.get('invoiced_doc_uom', '')"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('invoiced_doc_qty', 0.0)"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('unit_price', 0.0)"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('markup_percent', 0.0) * 100"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('margin_percent', 0.0)"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('discount_percent', 0.0)"/>
+                                    </td>
+
+                                    <td class="text-right">
+                                        <span t-esc="line.get('subtotal', 0.0)"/>
+                                    </td>
+
+                                </tr>
+
+                            </t>
+
+                        </tbody>
+
+
+                    </table>
+                </div>
+
+            </div>
+
+        </body>
+    </html>
+
+</template>
+
+        </odoo>

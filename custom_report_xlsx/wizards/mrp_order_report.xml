@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="mrp_detail_report_wizard_view_form" model="ir.ui.view">
+            <field name="name">wizard.mrp.order.report.form</field>
+            <field name="model">wizard.mrp.order.report</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="company_id"
+                                   options="{'no_open':True,'no_create_edit': True,'no_create': True}"/>
+                            <label for="date_from" string="Manufacture Date"/>
+                            <div class="o_row">
+                                <field name="date_from" nolabel="1"/>
+                                <field name="date_to" nolabel="1"/>
+                            </div>
+                            <!--                            <field name="vehicle_id" options="{'no_open':True,'no_create_edit': True,'no_create': True}"/>-->
+
+                            <field name="category_id"
+                                   options="{'no_open':True,'no_create_edit': True,'no_create': True}"/>
+                            <field name="product_id"
+                                   options="{'no_open':True,'no_create_edit': True,'no_create': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="print_report" type="object" string="Print XLSX" class="oe_highlight"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_wizard_mrp_oder_report" model="ir.actions.act_window">
+            <field name="name">Monthly Productivity Status Report</field>
+            <field name="res_model">wizard.mrp.order.report</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem action="action_wizard_mrp_oder_report"
+                  id="menu_action_wizard_mrp_oder_report"
+                  name="Monthly Productivity Status Report"
+                  parent="mrp.menu_mrp_reporting" />
+    </data>
+</odoo>

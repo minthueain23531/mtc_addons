@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_material_requisition_form_inherited_innovix_branch" model="ir.ui.view">
+        <field name="name">material.requisition.form.inherit.branch</field>
+        <field name="model">material.requisition</field>
+        <field name="inherit_id" ref="innovix_material_requisition.view_material_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="branch_id" readonly="state  != 'draft'" required="True"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

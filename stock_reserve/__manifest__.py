@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Stock Reservation",
+    "summary": "Stock reservations on products",
+    "version": '1.1',
+    "author": "Innovix",
+    "category": "Warehouse",
+    "license": "AGPL-3",
+    "complexity": "normal",
+    "website": "",
+    "depends": ["stock", "innovix_material_requisition", "sale_mrp", "sale"],
+    "data": [
+        "view/stock_reserve.xml",
+        "view/reserve.xml",
+        "view/product.xml",
+        "view/mr.xml",
+        "view/picking.xml",
+        "view/sale.xml",
+        "data/stock_data.xml",
+        "data/sequence.xml",
+        "security/ir.model.access.csv",
+        "data/cron.xml",
+    ],
+    "auto_install": False,
+    "installable": True,
+}

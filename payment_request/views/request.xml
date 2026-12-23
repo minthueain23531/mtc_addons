@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_request_form" model="ir.ui.view">
+        <field name="name">payment.request.form</field>
+        <field name="model">payment.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reviewed" type="object" string="Reviewed"
+                            invisible="state != 'requested' or hide_review_btn"
+                            groups="hr_internal.group_higher_level_line_manager"/>
+                    <button name="action_hod_approve" type="object" string="HOD Approve"
+                            invisible="state != 'reviewed' or hide_hod_approve_btn" groups="hr_internal.group_higher_level_hod"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            invisible="state != 'hod_approve'"/>
+                    <button name="action_finance_approve" type="object" string="Finance Approve"
+                            invisible="state != 'approved'"
+                            groups="hr_internal.group_finance_manager_final_approver"/>
+                    <button name="action_cfo_approve" type="object" string="CFO/Finance Approve"
+                            invisible="state != 'finance_approve' or not need_level_1_approve "
+                            groups="account.group_account_invoice"/>
+                    <button name="action_ceo_approve" type="object" string="CEO Approve"
+                            invisible="state != 'cfo_approve' or not need_level_2_approve"
+                            groups="account.group_account_invoice"/>
+                    <button name="action_generate_payment" type="object" string="Generate Payment"
+                            invisible="1"/>
+
+                    <button name="action_reset_to_draft" type="object" string="Reset To Draft"
+                            invisible="state != 'requested'"/>
+                    <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            invisible="payment_state != 'draft' or not can_reject"
+                            style="background-color: red;"/>
+                    <button name="action_cancel_to_request" type="object" string="Cancel Reqeust"
+                            invisible="state not in ['approved', 'finance_approve', 'cfo_approve', 'ceo_approve'] or payment_state != 'draft' or has_request_to_cancel == False"/>
+                    <button name="action_request_to_cancel" type="object" string="Request To Cancel"
+                            invisible="not is_request_user or state not in ['approved', 'finance_approve', 'cfo_approve', 'ceo_approve'] or payment_state != 'draft' or has_request_to_cancel == True"/>
+                    <button name="action_create_expense" type="object" string="Create Expense"
+                            invisible="state not in ['final_approve'] or type != 'expense' or expense_created"/>
+                    <button name="action_create_advance" type="object" string="Create Advance"
+                            invisible="state not in ['final_approve'] or type != 'advance' or advance_created"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested"
+                           readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button string="Refund Payments" type="object"
+                                name="action_view_refund_payment"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="type != 'customer' or sub_type != 'deposit' or state != 'final_approve'"
+                        />
+                        <button string="Payments" type="object"
+                                name="action_view_payment"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="payment_state in ['draft'] or not id"
+                        />
+                        <button string="Expense" type="object"
+                                name="action_view_expense"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="type != 'expense' or state != 'final_approve'"
+                        />
+                        <button string="Advance" type="object"
+                                name="action_view_advance"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="type != 'advance' or state != 'final_approve'"
+                        />
+                        <button type="object"
+                                class="oe_stat_button"
+                                name="action_open_sales"
+                                icon="fa-shopping-cart">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="sale_count"/>
+                                </span>
+                                <span class="o_stat_text">Sales</span>
+                            </div>
+                        </button>
+
+                        <button type="object"
+                                class="oe_stat_button"
+                                name="action_open_purchases"
+                                icon="fa-shopping-bag">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="purchase_count"/>
+                                </span>
+                                <span class="o_stat_text">Purchases</span>
+                            </div>
+                        </button>
+
+                        <button type="object"
+                                class="oe_stat_button"
+                                name="action_open_invoices"
+                                icon="fa-file-text-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="invoice_count"/>
+                                </span>
+                                <span class="o_stat_text">Invoices</span>
+                            </div>
+                        </button>
+
+                        <button type="object"
+                                class="oe_stat_button"
+                                name="action_open_bills"
+                                icon="fa-money">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="bill_count"/>
+                                </span>
+                                <span class="o_stat_text">Bills</span>
+                            </div>
+                        </button>
+                    </div>
+                    <h2>
+                        <field name="name" nolabel="True" readonly="True"/>
+                    </h2>
+                    <h2>
+                        <field name="desc" placeholder="Description" readonly="state == 'final_approve'"/>
+                    </h2>
+                    <group>
+                        <group>
+                            <div class="o_row o_td_label" invisible="generate_type == 'customer'">
+                                <label for="type" string="Type"/>
+                            </div>
+                            <div class="o_row" invisible="generate_type == 'customer'">
+                                <field name="type"
+                                       readonly="state in ['final_approve', 'ceo_approve', 'approved', 'reject']"/>
+<!--                                invisible="type != 'supplier'"-->
+                                <label for="sub_type" string="-" invisible="type not in ['supplier', 'customer']"/>
+                                <field name="sub_type" readonly="state in ['final_approve', 'ceo_approve']"
+                                       required="type == 'supplier'" invisible="type not in ['supplier', 'customer']"/>
+                            </div>
+                            <field name="employee_id"
+                                   readonly="state in ['final_approve', 'ceo_approve', 'reject']"/>
+                            <field name="department_id"/>
+                            <field name="payment_type"
+                                   readonly="state in ['final_approve', 'ceo_approve']"/>
+                            <field name="team_id"
+                                   readonly="state in ['final_approve', 'ceo_approve']" invisible="sub_type != 'deposit' or type != 'customer'"/>
+                            <field name="ref_info" required="type == 'supplier' and sub_type == 'deposit'"
+                                   readonly="state in ['final_approve', 'ceo_approve']"/>
+                            <field name="order_type_id"/>
+                            <field name="budget_type" invisible="show_type" readonly="state == 'final_approve'"/>
+                            <field name="advance_type" invisible="show_type" readonly="state == 'final_approve'"/>
+                            <field name="other_type" invisible="advance_type != 'other_specify'" readonly="state == 'final_approve'"/>
+                            <field name="payment_request_type" invisible="not show_type" readonly="state == 'final_approve'"/>
+                            <field name="useful_life" invisible="payment_request_type != 'fixed_asset'" readonly="state == 'final_approve'"/>
+                            <field name="payment_method" invisible="not show_type" readonly="state == 'final_approve'"/>
+                            <field name="urgency" invisible="show_type" readonly="state == 'final_approve'"/>
+                            <field name="project_name" invisible="show_type" readonly="state == 'final_approve'"/>
+                            <field name="change_amt" invisible="1"/>
+                            <!--                            <field name="request_type"-->
+                            <!--                                readonly="state in ['final_approve', 'ceo_approve']" />-->
+                        </group>
+                        <group>
+                            <field name="generate_type" invisible="1"/>
+                            <field name="partner_id"
+                                   domain="[('state', '=', 'approved'),('supplier_rank', '>', 0)]"
+                                   readonly="state in ['final_approve', 'ceo_approve']"
+                                   required="type not in ['expense', 'advance']"
+                                   invisible="type in ['customer']"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="partner_id"
+                                   domain="[('state', '=', 'approved'),('customer_rank', '>', 0)]"
+                                   readonly="state in ['final_approve', 'ceo_approve']"
+                                   invisible="type not in ['customer']"
+                                   required="type not in ['expense', 'advance']"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="schedule_date"
+                                   readonly="state in ['final_approve', 'ceo_approve']" string="Request Date"/>
+                            <field name="dead_date"
+                                   readonly="state in ['final_approve', 'ceo_approve']"/>
+                            <field name="payment_state" invisible="1"/>
+                            <field name="need_level_1_approve" invisible="1"/>
+                            <field name="need_level_2_approve" invisible="1"/>
+                            <field name="company_id" readonly="state == 'final_approve'"/>
+                            <field name="is_request_user" invisible="1"/>
+                            <field name="currency_id" invisible="0" readonly="state == 'final_approve'"/>
+                            <field name="analytic_distribution" widget="analytic_distribution" readonly="state == 'final_approve'" />
+                            <field name="po_reference_no" invisible="type != 'supplier'" readonly="state == 'final_approve'"/>
+                            <field name="grn_reference_no" invisible="type != 'supplier'" readonly="state == 'final_approve'"/>
+                            <field name="payment_category_id" invisible="type != 'supplier'" readonly="state == 'final_approve'"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="hide_review_btn" invisible="1"/>
+                            <field name="hide_hod_approve_btn" invisible="1" />
+                            <field name="hide_finance_approve_btn" invisible="1" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Details">
+                            <field name="request_line" widget="one2many_list" colspan="5"
+                                   nolabel="1" mode="list" readonly="state == 'final_approve'">
+                                <list editable="bottom">
+                                    <field name="name" readonly="parent.state in ['final_approve']"/>
+                                    <field name="shipping_note" optional="show"/>
+                                    <field name="department_code" readonly="parent.state in ['final_approve']"/>
+                                    <field name="inv_no"/>
+                                    <!--                                    ('id','in', filter_move_ids),-->
+                                    <field name="purchase_ids" readonly="parent.state in ['final_approve']"
+                                           widget="many2many_tags" column_invisible="parent.type not in ['supplier']"
+                                           domain="[('currency_id', '=', currency_id), ('state', 'in', ['purchase', 'done']), ('partner_id', '=', parent.partner_id)]"/>
+                                    <field name="move_ids" readonly="parent.state in ['final_approve']"
+                                           widget="many2many_tags" column_invisible="parent.type not in ['supplier']"
+                                           domain="[('currency_id', '=', currency_id), ('move_type', '=', 'in_invoice'), ('amount_residual', '>', 0.0), ('state', '=', 'posted'), ('partner_id', '=', parent.partner_id)]"/>
+
+                                    <!--                                    ('id','in', filter_move_ids),-->
+                                    <field name="payment_ids" readonly="parent.state in ['final_approve']" domain="[('partner_type', '=', 'customer'), ('payment_type', '=', 'inbound'), ('currency_id', '=', currency_id), ('state', '=', 'paid'),('partner_type', '=', 'customer'), ('partner_id', '=', parent.partner_id), ('pr_balance', '!=', 0.0)]" widget="many2many_tags" column_invisible="parent.type not in ['customer'] or parent.sub_type in ['other']"/>
+                                    <field name="refund_payment_ids" widget="many2many_tags" column_invisible="1" />
+                                    <field name="sale_ids" readonly="parent.state in ['final_approve']"
+                                           widget="many2many_tags"
+                                           column_invisible="parent.type not in ['customer'] or parent.sub_type in ['deposit']"
+                                           domain="[('currency_id', '=', currency_id), ('state', 'in', ['sale']), ('partner_id', '=', parent.partner_id)]"/>
+                                    <field name="invoice_ids" readonly="parent.state in ['final_approve']"
+                                           widget="many2many_tags"
+                                           column_invisible="parent.type not in ['customer'] or parent.sub_type in ['deposit']"
+                                           domain="[('currency_id', '=', currency_id), ('move_type', '=', 'out_refund'), ('amount_residual', '>', 0.0), ('state', '=', 'posted'), ('partner_id', '=', parent.partner_id)]"/>
+                                    <field name="po_amount" readonly="True" column_invisible="1"/>
+<!--                                     or (parent.sub_type == 'deposit' and parent.type == 'customer')-->
+                                    <field name="amount" force_save="1" readonly="parent.state in ['final_approve']" sum="amount" />
+                                    <field name="generated_amount" column_invisible="1"/>
+                                    <field name="balance" readonly="1" force_save="1" column_invisible="(parent.sub_type == 'deposit' and parent.type == 'customer') or (parent.sub_type == 'other' and parent.type == 'supplier')"/>
+                                    <field name="transit_amount" readonly="1" force_save="1" optional="show" column_invisible="parent.sub_type == 'deposit' and parent.type == 'customer'"/>
+<!--                                    readonly="parent.state in ['final_approve']"-->
+                                    <field name="currency_id" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="payment_id" column_invisible="1"/>
+                                    <field name="journal_id" column_invisible="1"/>
+                                    <field name="date" column_invisible="parent.type not in ['customer'] or parent.sub_type in ['other']" readonly="ref_move_ids"/>
+<!--                                    <field name="journal_id"-->
+<!--                                           column_invisible="parent.state not in ['final_approve', 'ceo_approve'] or parent.sub_type in ['other']"-->
+<!--                                           groups="account.group_account_invoice"/>-->
+<!--                                    <field name="date"-->
+<!--                                           column_invisible="parent.state not in ['final_approve', 'ceo_approve'] or parent.sub_type in ['other']"-->
+<!--                                           groups="account.group_account_invoice"/>-->
+                                    <field name="filter_move_ids" widget="many2many_tags" column_invisible="1"/>
+                                    <field name="ref_move_ids" widget="many2many_tags" column_invisible="1"/>
+                                    <field name="has_refund" column_invisible="1"/>
+                                    <button name="action_generate_line_payment" confirm="Are you sure you want to generate refund.?" type="object" string="Generate Refund" column_invisible="parent.state not in ['ceo_approve', 'final_approve'] or parent.type != 'customer' or parent.sub_type != 'deposit' " invisible="generated_amount >= amount"/>
+                                    <button type="object" string="Register Payment" name="action_generate_line_payment" invisible="generated_amount >= amount" class="oe_highlight"
+                                    column_invisible="parent.state not in ['ceo_approve', 'final_approve'] or parent.payment_state == 'full' or parent.type in ['expense', 'advance'] or parent.sub_type in ['other'] or (parent.type == 'customer' and parent.sub_type == 'deposit')"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group col="12" class="oe_invoice_lines_tab overflow-hidden">
+                        <group colspan="4">
+                            <group class="oe_subtotal_footer">
+                                <field name="po_amount_total" class="oe_subtotal_footer_separator" invisible="1"/>
+                                <field name="amount_base_total" class="oe_subtotal_footer_separator" invisible="company_currency_id == currency_id" />
+                                <field name="amount_total"/>
+                                <field name="amount_due" invisible="type not in ['customer', 'supplier'] or sub_type == 'other'"/>
+                                <field name="actual_payment" invisible="type not in ['customer', 'supplier']"/>
+                                <!--                                 invisible="sub_type != 'other'"-->
+                            </group>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" nolabel="1" placeholder="Note..."/>
+                    </group>
+
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="payment_request_view_tree" model="ir.ui.view">
+        <field name="name">payment.request.view.tree</field>
+        <field name="model">payment.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="type" string="Request Type" />
+                <field name="sub_type" optional="show"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="payment_type"/>
+                <field name="team_id"/>
+                <field name="schedule_date"/>
+                <field name="dead_date" decoration-danger="dead_date &lt; current_date"/>
+                <field name="actual_payment"/>
+                <field name="amount_due" invisible="sub_type == 'other'"/>
+                <field name="amount_total"/>
+                <field name="currency_id"/>
+                <field name="payment_state" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="payment_request_filter" model="ir.ui.view">
+        <field name="name">payment.request.filter</field>
+        <field name="model">payment.request</field>
+        <field name="arch" type="xml">
+           <search string="name">
+               <field name="name" string="No." />
+               <field name="partner_id" string="Partner" />
+               <field name="type" string="Request Type" />
+               <field name="employee_id" string="Request Person" />
+               <field name="currency_id" string="Currency" />
+               <group expand="0" string="Group By">
+                   <filter string="Partner" name="group_partner_id"  domain="[]" context="{'group_by': 'partner_id'}"/>
+                   <filter string="Request Type" name="group_type"  domain="[]" context="{'group_by': 'type'}"/>
+                   <filter string="Requested Employee" name="group_employee_id"  domain="[]" context="{'group_by': 'employee_id'}"/>
+                   <filter string="Department" name="group_department_id"  domain="[]" context="{'group_by': 'department_id'}"/>
+                   <filter string="Schedule Date" name="group_schedule_date"  domain="[]" context="{'group_by': 'schedule_date'}"/>
+                   <filter string="Currency" name="group_currency_id"  domain="[]" context="{'group_by': 'currency_id'}"/>
+                   <filter string="Status" name="group_state"  domain="[]" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_payment_request" model="ir.actions.act_window">
+        <field name="name">Payment Request</field>
+        <field name="res_model">payment.request</field>
+        <field name="context">{'default_type': 'supplier', 'default_generate_type': 'vendor'}</field>
+        <field name="domain">[('generate_type', '=', 'vendor')]</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_payment_request" name="Payment Request" sequence="1"
+              parent="payment_request.menu_payment_request_sub_root"
+              action="payment_request.action_payment_request"/>
+
+    <record id="action_customer_payment_request" model="ir.actions.act_window">
+        <field name="name">Customer Deposit</field>
+        <field name="res_model">payment.request</field>
+        <field name="context">{'default_type': 'customer', 'default_generate_type': 'customer'}</field>
+        <field name="domain">[('generate_type', '=', 'customer')]</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    <menuitem id="menu_customer_payment_request" name="Customer Deposit" sequence="2"-->
+<!--              parent="payment_request.menu_payment_request_sub_root"-->
+<!--              action="payment_request.action_customer_payment_request"/>-->
+</odoo>

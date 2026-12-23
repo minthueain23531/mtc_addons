@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <!-- Top menu item -->
+        <menuitem name="Payment Request"
+            id="menu_payment_request_root"
+            web_icon="payment_request,static/description/payment_request.png"
+                  sequence="700"/>
+
+        <menuitem id="menu_payment_request_sub_root" name="Operation" sequence="1"
+              parent="payment_request.menu_payment_request_root" />
+</odoo>

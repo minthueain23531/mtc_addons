@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="internal_layout" model="ir.ui.view">
+            <field name="name">internal_layout</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml">
+                <t t-name="custom_report_xlsx.internal_layout">
+                    <div class="article">
+                        <link rel="stylesheet" href="/custom_report_xlsx/static/src/css/billing_list.css"/>
+                        <t t-out="0"/>
+                    </div>
+                    <div class="footer">
+                        <div class="row" style="font-size: 10px;">
+                            <div class="col-6">
+                                <span t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                            </div>
+                            <div class="col-6 text-end text-right">
+                                <span class="page"/>
+                                /
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </field>
+        </record>
+        <record id="report_billing_list_report_base" model="ir.ui.view">
+            <field name="name">report_billing_list_report_base</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml">
+                <t t-name="custom_report_xlsx.report_billing_list_report_base">
+                    <div class="text-center mb-2 py-2 w-100"
+                         style="font-size: 16px; font-weight: bold; width: 100%;">
+                        <span t-esc="o.company_id.name or o.env.company.name"/>
+                    </div>
+                    <div class="text-center mb-3 py-2 w-100"
+                         style="background-color: #4472C4; color: white; font-size: 16px; font-weight: bold; width: 100%;">
+                        Billing List
+                    </div>
+                    <table class="o_filter_table w-100" style="width: 100%; border-collapse: separate;">
+                        <tr>
+                            <td class="filter_header" style="width:7%;">Date From:</td>
+                            <td style="width:20%;">
+                                <span t-field="o.date_from" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/>
+                            </td>
+                            <td class="filter_header" style="width:7%;">Date To:</td>
+                            <td style="width:68%;">
+                                <span t-field="o.date_to" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/>
+                            </td>
+                        </tr>
+                        <t t-if="o.customer_ids">
+                            <tr>
+                                <td class="filter_header">Customers:</td>
+                                <td colspan="3">
+                                    <span t-esc="', '.join(o.customer_ids.mapped('name'))"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.sale_team_ids">
+                            <tr>
+                                <td class="filter_header">Sale Teams:</td>
+                                <td colspan="3">
+                                    <span t-esc="', '.join(o.sale_team_ids.mapped('name'))"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.employee_ids">
+                            <tr>
+                                <td class="filter_header">Sales Persons:</td>
+                                <td colspan="3">
+                                    <span t-esc="', '.join(o.employee_ids.mapped('name'))"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                    <table class="o_billing_excel_table w-100 mt-2" style="width: 100%; table-layout: auto;">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-nowrap">Date</th>
+                                <th rowspan="2" class="text-nowrap">Invoice No</th>
+                                <th rowspan="2" class="text-nowrap">Sale Order</th>
+                                <th rowspan="2" class="text-nowrap">Sale Team</th>
+                                <th rowspan="2" class="text-nowrap">Currency</th>
+                                <th rowspan="2" class="text-nowrap">Customer Code</th>
+                                <th rowspan="2" class="text-nowrap">Payment Term</th>
+                                <th rowspan="2" class="text-nowrap">Customer Name</th>
+                                <th rowspan="2" class="text-nowrap">Sale Person Name</th>
+                                <th colspan="2" class="text-center text-nowrap">Net Amount</th>
+                                <th colspan="2" class="text-center text-nowrap">Discount</th>
+                                <th colspan="2" class="text-center text-nowrap">Tax</th>
+                                <th colspan="2" class="text-center text-nowrap">Net Total</th>
+                            </tr>
+                            <tr>
+                                <th class="text-nowrap">Doc Amount</th>
+                                <th class="text-nowrap">Local Amount</th>
+                                <th class="text-nowrap">Doc Amount</th>
+                                <th class="text-nowrap">Local Amount</th>
+                                <th class="text-nowrap">Doc Amount</th>
+                                <th class="text-nowrap">Local Amount</th>
+                                <th class="text-nowrap">Doc Amount</th>
+                                <th class="text-nowrap">Local Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_net_local" t-value="0.0"/>
+                            <t t-set="total_discount_local" t-value="0.0"/>
+                            <t t-set="total_tax_local" t-value="0.0"/>
+                            <t t-set="total_net_total_local" t-value="0.0"/>
+
+                            <t t-foreach="o.view_ids" t-as="line">
+                                <t t-set="is_refund" t-value="line.move_type == 'out_refund'"/>
+                                <t t-if="is_refund">
+                                    <t t-set="total_net_local" t-value="total_net_local - abs(line.net_amount_local)"/>
+                                    <t t-set="total_discount_local" t-value="total_discount_local - abs(line.discount_local)"/>
+                                    <t t-set="total_tax_local" t-value="total_tax_local - abs(line.tax_local)"/>
+                                    <t t-set="total_net_total_local" t-value="total_net_total_local - abs(line.net_total_local)"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-set="total_net_local" t-value="total_net_local + abs(line.net_amount_local)"/>
+                                    <t t-set="total_discount_local" t-value="total_discount_local + abs(line.discount_local)"/>
+                                    <t t-set="total_tax_local" t-value="total_tax_local + abs(line.tax_local)"/>
+                                    <t t-set="total_net_total_local" t-value="total_net_total_local + abs(line.net_total_local)"/>
+                                </t>
+                                <tr>
+                                    <td class="text-center text-nowrap">
+                                        <span t-field="line.date" t-options="{'format': 'dd/MM/yyyy'}"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.invoice_no or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.sale_order or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.sale_team or ''"/>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <span t-esc="line.currency or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.customer_code or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.payment_term or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.customer_name or ''"/>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span t-esc="line.sale_person_name or ''"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.net_amount_doc))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.net_amount_doc))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.net_amount_local))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.net_amount_local))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.discount_doc))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.discount_doc))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.discount_local))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.discount_local))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.tax_doc))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.tax_doc))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.tax_local))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.tax_local))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.net_total_doc))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.net_total_doc))"/>
+                                    </td>
+                                    <td class="text-end text-right text-nowrap font-weight-bold">
+                                        <span t-if="is_refund" t-esc="'({:,.2f})'.format(abs(line.net_total_local))"/>
+                                        <span t-else="" t-esc="'{:,.2f}'.format(abs(line.net_total_local))"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr class="total_row font-weight-bold" style="background-color: #E7E6E6;">
+                                <td colspan="9" class="text-center" style="font-weight: bold; text-align: center;">TOTAL</td>
+                                <td></td>
+                                <td class="text-end text-right text-nowrap">
+                                    <span t-if="total_net_local &lt; 0" t-esc="'({:,.2f})'.format(abs(total_net_local))"/>
+                                    <span t-else="" t-esc="'{:,.2f}'.format(total_net_local)"/>
+                                </td>
+                                <td></td>
+                                <td class="text-end text-right text-nowrap">
+                                    <span t-if="total_discount_local &lt; 0" t-esc="'({:,.2f})'.format(abs(total_discount_local))"/>
+                                    <span t-else="" t-esc="'{:,.2f}'.format(total_discount_local)"/>
+                                </td>
+                                <td></td>
+                                <td class="text-end text-right text-nowrap">
+                                    <span t-if="total_tax_local &lt; 0" t-esc="'({:,.2f})'.format(abs(total_tax_local))"/>
+                                    <span t-else="" t-esc="'{:,.2f}'.format(total_tax_local)"/>
+                                </td>
+                                <td></td>
+                                <td class="text-end text-right text-nowrap font-weight-bold">
+                                    <span t-if="total_net_total_local &lt; 0" t-esc="'({:,.2f})'.format(abs(total_net_total_local))"/>
+                                    <span t-else="" t-esc="'{:,.2f}'.format(total_net_total_local)"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </t>
+            </field>
+        </record>
+        <record id="report_billing_list_report_html" model="ir.ui.view">
+            <field name="name">report_billing_list_report_html</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml">
+                <t t-name="custom_report_xlsx.report_billing_list_report_html">
+                    <div class="o_billing_list_reports_page w-100 p-3" style="width: 100%;">
+                        <t t-call="custom_report_xlsx.report_billing_list_report_base"/>
+                    </div>
+                </t>
+            </field>
+        </record>
+
+    </data>
+</odoo>

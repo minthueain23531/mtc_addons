@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">view_employee_form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page name="Dynamic Approval Lines" strin="Dynamic Approval Lines">
+                    <field name="innovix_dynamic_approval_line_ids">
+                        <list>
+                            <field name="sequence"/>
+                            <field name="dynamic_approval_id"/>
+                            <field name="company_id" optional="hide"/>
+                            <field name="currency_id" optional="hide"/>
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

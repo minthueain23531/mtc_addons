@@ -1,0 +1,25 @@
+.qc_print_div{
+    padding-top :15px;
+    background-color: #f8faff !important;
+    margin-left: 50px;
+    font-family: Arial;
+}
+
+.report-item-line {
+    border-radius: 10px;
+    border: 0px solid;
+    /*box-shadow: 1px -9p*/x 20px 0px rgba(0, 0, 0, 0.1);
+}
+
+.total-check .table,
+.total-check .table th,
+.total-check .table td {
+  border: 2px solid black;
+  text-align: center;
+  vertical-align: middle;
+}
+.total-check .rating-col {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: bold;
+}

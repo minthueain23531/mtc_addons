@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="job_order_pdf" model="ir.actions.report">
+        <field name="name">Job Order Report</field>
+        <field name="model">job.order</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">job_order_report.job_order_reports</field>
+        <field name="report_file">job_order_report.job_order_reports</field>
+    </record>
+</odoo>

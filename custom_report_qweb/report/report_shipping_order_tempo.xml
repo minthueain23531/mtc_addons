@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <template id="report_shipping_order">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="o" t-value="doc"/>
+                <t t-set="show_print_info" t-value="True"/>
+                <t t-call="custom_report_qweb.custom_external_layout_logo_address">
+                    <div class="page">
+                        <div class="row">
+<!--                            <div class="col-12" style="text-align: center;font-weight: bold; font-size: 12;">-->
+<!--                                <div>SHIPPING NOTE</div>-->
+<!--                            </div>-->
+                        </div>
+                        <br/>
+                        <table style="border-collapse: separate; border-spacing: 0; border:1px solid black; width:100%;">
+                            <tbody>
+                                <tr style="font-size: 9;">
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Customer Code</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td style="padding: 3px;">
+                                        <span t-if="doc.partner_id" t-field="doc.partner_id.name"/>
+                                        <t t-else="">try again</t>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;"></td>
+
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Delivery No</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td style="width:20%;">
+                                        <t t-esc="doc.name"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size: 9;">
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Customer Name</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td style="padding: 3px;"></td>
+                                    <td style="padding: 3px; width: 2%;"></td>
+
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Delivery Date</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td>
+                                        <t t-esc="doc.date and doc.date.strftime('%d/%m/%y') or ''"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size: 9;">
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Address</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td>
+                                        <t t-esc="doc.warehouse_id.name or ''"/>
+                                    </td>
+                                    <td style="padding: 3px;"></td>
+
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Po No</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td></td>
+                                </tr>
+                                <tr style="font-size: 9;">
+                                    <!--                                    <td style="padding: 3px; width: 20%;">-->
+                                    <!--                                        <b>Time</b>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td style="padding: 3px; width: 2%;">:</td>-->
+                                    <!--                                    <td>-->
+                                    <!--                                        <t t-esc="doc.get_print_time() or ''"/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td style="padding: 3px;"></td>-->
+
+                                    <td style="padding: 3px; width: 20%;">
+                                        <b>Sales order No</b>
+                                    </td>
+                                    <td style="padding: 3px; width: 2%;">:</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                        <br/>
+                        <table class="table table-sm"
+                               style="border: 1px solid #000; border-collapse: collapse; width: 100%;">
+                            <thead style="font-size:9; text-align:center;display: table-header-group;">
+                                <tr style="font-size: 9;">
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; ">
+                                        <strong>No</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; ">
+                                        <strong>SKU Code</strong>
+                                    </th>
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; ">
+                                        <strong>
+                                            DESCRIPTION
+                                        </strong>
+                                    </th>
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; width: 7%;">
+                                        <strong>
+                                            Nos.UNITS
+                                        </strong>
+                                    </th>
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; width: 7%;">
+                                        <strong>
+                                            QTY
+                                        </strong>
+                                    </th>
+                                    <th style="border: 1px solid #000; text-align:center;padding: 4px; width: 7%;">
+                                        <strong>
+                                            UOM
+                                        </strong>
+                                    </th>
+                                    <th style="border: 1px solid #000;text-align:center; padding: 4px; ">
+                                        <strong>
+                                            Remark
+                                        </strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size:9;">
+                                <tr t-foreach="doc.line_ids" t-as="l" t-foreach-index="i" style="font-size: 9;page-break-inside: avoid;">
+                                    <td style="border: 1px solid #000; padding: 4px; text-align:center;">
+                                        <span t-esc="(i or 0 )+ 1"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px;text-align:center;">
+                                        <span t-field="l.product_id.default_code"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px; text-align:left">
+                                        <span t-field="l.product_id.name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px;text-align:center;">
+
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px;text-align:center;">
+                                        <span t-field="l.quantity"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px;text-align:center;">
+                                        <span t-field="l.product_uom.display_name"/>
+                                    </td>
+                                    <td style="border: 1px solid #000; padding: 4px;text-align:center;">
+
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <br/>
+                        <table style="border-collapse: separate; border-spacing: 0; border:1px solid black; width:100%;">
+                            <tr style="font-size: 9;">
+                                <td colspan="2" style="width:100%; padding:3px;">
+                                    <strong>REMARK</strong>
+                                </td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td colspan="2" style="width:25%; padding:3px;">Order Confirm Date</td>
+                                <td style="width:5%; padding:3px;">:</td>
+                                <td style="width:75%; padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">1</td>
+                                <td style="padding:3px;font-weight: bold">Loading at</td>
+                                <td style="width:5%; padding:3px;">:</td>
+                                <td style="width:30%; padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">2</td>
+                                <td style="padding:3px;font-weight: bold">Unloading to</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">3</td>
+                                <td style="padding:3px;font-weight: bold">Delivery Date</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">4</td>
+                                <td style="padding:3px;font-weight: bold">TC</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">5</td>
+                                <td style="padding:3px;font-weight: bold">Other Service</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">6</td>
+                                <td style="padding:3px;font-weight: bold">Contact Info</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr style="font-size: 9;">
+                                <td style="padding:3px;font-weight: bold">7</td>
+                                <td style="padding:3px;font-weight: bold">Truck Info</td>
+                                <td style="padding:3px;">:</td>
+                                <td style="padding:3px;"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="font-size:9; padding:3px;">
+                                    * We are not responsible for the goods taken out of the warehouse *
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <br/>
+                        <br/>
+                        <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%;">
+                            <tr style="font-size: 9;">
+                                <!-- Approved By -->
+                                <td style="width:50%; text-align:center; border:none;">
+                                    <strong>Approved By</strong>
+                                    <br/>
+                                    <br/>
+                                    <span style="display:inline-block; width:200px; border-top:1px solid #000;"></span>
+                                </td>
+
+                                <!-- Data Key By -->
+                                <td style="width:50%; text-align:center; border:none;">
+                                    <strong>Data Key By</strong>
+                                    <br/>
+                                    <br/>
+                                    <span style="display:inline-block; width:200px; border-top:1px solid #000;"></span>
+                                    <br/>
+                                    <span t-esc="doc.date and doc.date.strftime('%d/%m/%y') or ''"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- Footer Section -->
+<!--                        <t t-set="footer_label_1" t-value="'Issue Date'"/>-->
+<!--                        <t t-set="footer_value_1"-->
+<!--                           t-value="doc.date.strftime('%d/%m/%Y') if doc.date else ''"/>-->
+<!--                        <t t-set="footer_label_2" t-value="'Effective Date'"/>-->
+<!--                        <t t-set="footer_value_2"-->
+<!--                           t-value="doc.date.strftime('%d/%m/%Y') if doc.date else ''"/>-->
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

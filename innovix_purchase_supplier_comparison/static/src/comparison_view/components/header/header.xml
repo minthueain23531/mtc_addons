@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="innovix_purchase_supplier_comparison.Header">
+       <div class="m-3 text-center">
+           <h1 class="m-2"><t t-out="(companyService.currentCompany.name || '').toUpperCase()"/></h1>
+           <h3 class="m-2">SUPPLIER COMPARISON CHART</h3>
+       </div>
+    </t>
+</templates>

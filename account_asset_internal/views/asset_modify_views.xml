@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="asset_modify_form_allow_customer_receipt" model="ir.ui.view">
+        <field name="name">asset.modify.form.allow.customer.receipt</field>
+        <field name="model">asset.modify</field>
+        <field name="inherit_id" ref="account_asset.asset_modify_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_ids']" position="attributes">
+                <attribute name="string">Customer Invoice / Receipt</attribute>
+                <attribute name="domain">[('move_type', 'in', ('out_invoice', 'out_receipt')), ('state', '=', 'posted')]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

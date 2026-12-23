@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_picking_internal_search_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">stock.picking.search.view.innovix.qc</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='reception']" position="after">
+               <filter name="qc_check_picking" string="To Check" domain="['|', ('visual_qc_status', 'not in', ['done']), ('detail_qc_status', 'not in', ['done'])]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_form_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">stock.picking.form.view.innovix.qc</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[1]" position="inside">
+                <button class="oe_stat_button" name="action_open_quality_control" type="object" icon="fa-info">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Print Quality</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="skip_quality_check"
+                       readonly="state in ('done', 'cancel') or (not need_quality_check)"
+                       groups="quality.group_quality_user" force_save="1" />
+                <field name="need_quality_check" groups="quality.group_quality_user"
+                       readonly="state in ('done', 'cancel') or skip_quality_check"
+                       invisible="(skip_quality_check and not quality_check_todo) or state == 'cancel'"/>
+                <field name="is_pass" />
+                <field name="qc_approval_stage" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_mill_test_qc_approve" type="object" string="Mill Test QC Approved"
+                        class="oe_highlight" groups="quality.group_quality_user"
+                        invisible="qc_approval_stage in ('mill_test', 'visual', 'detailed') or not need_quality_check or skip_quality_check or mill_test_status != 'done' or state in ('draft', 'cancel')"/>
+                <button name="action_visual_qc_approve" type="object" string="Visual Check QC Approved"
+                        class="oe_highlight" groups="quality.group_quality_user"
+                        invisible="qc_approval_stage in ('visual', 'detailed') or not need_quality_check or skip_quality_check or visual_qc_status != 'done' or state in ('draft', 'cancel')"/>
+                <button name="action_detail_qc_approve" type="object" string="Detail Check QC Approved"
+                        class="oe_highlight" groups="quality.group_quality_user"
+                        invisible="qc_approval_stage == 'detailed' or not need_quality_check or skip_quality_check or detail_qc_status != 'done' or state in ('draft', 'cancel')"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='note']" position="after">
+                <page string="QC Item Checks" name="qc_item_checks" groups="quality.group_quality_user">
+                    <field name="qc_check_items_line" widget="one2many_list" colspan="5" nolabel="1" mode="list">
+                        <list editable="bottom">
+                            <field name="inspection_type" width="100"/>
+                            <field name="move_line_id"/>
+                            <field name="aql_level"/>
+                            <field name="aql_limit"/>
+                            <field name="inspection_time" optional="hide"/>
+                            <field name="inspection_start_date" width="150" />
+                            <field name="inspection_end_date" width="150" />
+                            <field name="time_humidity"/>
+                            <field name="port_of_discharge" width="150"/>
+                            <field name="inspect_qty"/>
+                            <field name="defect_qty_per" width="100"/>
+                            <field name="defect_type"/>
+                            <field name="inspection_level" width="150"/>
+                            <field name="sample_size"/>
+                            <field name="accept_point" width="100"/>
+                            <field name="reject_point"/>
+                            <field name="remark"/>
+                            <field name="load_line" optional="hide"/>
+                            <field name="vessel_name" optional="hide"/>
+                            <field name="actual_take_out_date" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_picking_view_form_inherit_quality_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">stock.picking.form.view.quality.inherit.innovix.qc</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="quality_control.stock_picking_view_form_inherit_quality"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='check_quality']" position="attributes">
+<!--                <attribute name="invisible">not quality_check_todo or state in ('done',-->
+<!--                                                                                'cancel') or not need_quality_check</attribute>-->
+                <attribute name="invisible">not quality_check_todo or state in ('cancel') or not need_quality_check</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_quality_alert']" position="attributes">
+                <attribute name="invisible">not quality_check_fail or quality_alert_count != 0 or is_pass</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="vpicktree_inherit_quality_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">stock.picking.form.view.quality.inherit.innovix.qc</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="visual_qc_status"
+                        widget="badge"
+                        decoration-info="visual_qc_status == 'in_progress'"
+                        decoration-success="visual_qc_status == 'done'" optional="show" invisible="picking_type_code != 'incoming'"/>
+<!--                <field name="detail_qc_status"-->
+<!--                        widget="badge"-->
+<!--                        decoration-info="detail_qc_status == 'in_progress'"-->
+<!--                        decoration-success="detail_qc_status == 'done'"/>-->
+            </xpath>
+            <xpath expr="//field[@name='scheduled_date']" position="attributes">
+                <attribute name="invisible">False</attribute>
+                <attribute name="string">Effective Date</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="qc_stock_picking_tree" model="ir.ui.view">
+        <field name="name">stock.picking.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <list string="name">
+                <field name="name"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="partner_id"/>
+                <field name="scheduled_date"/>
+                <field name="origin"/>
+                <field name="company_id"/>
+                <field name="state" optional="show" widget="badge" decoration-danger="state=='cancel'" decoration-info="state== 'assigned'" decoration-muted="state == 'draft'" decoration-success="state == 'done'" decoration-warning="state not in ('draft','cancel','done','assigned')"/>
+                <field name="mill_test_status"
+                        widget="badge"
+                        decoration-info="mill_test_status == 'in_progress'"
+                        decoration-success="mill_test_status == 'done'"/>
+                <field name="visual_qc_status"
+                        widget="badge"
+                        decoration-info="visual_qc_status == 'in_progress'"
+                        decoration-success="visual_qc_status == 'done'"/>
+                <field name="detail_qc_status"
+                        widget="badge"
+                        decoration-info="detail_qc_status == 'in_progress'"
+                        decoration-success="detail_qc_status == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!--RECEIPT QC-->
+    <record id="action_picking_tree_incoming_qc" model="ir.actions.act_window">
+        <field name="name">Receipts</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="domain">[('check_ids', '!=', False), ('picking_type_code', '=', 'incoming')]</field>
+        <field name="context">{'contact_display': 'partner_address', 'restricted_picking_type_code': 'incoming',
+                               'search_default_qc_check_picking': 1}</field>
+        <field name="view_id" ref="qc_stock_picking_tree"/>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <menuitem id="menu_incoming_qc"
+              name="Receipt"
+              sequence="1"
+              parent='menu_root_functional_qc'
+              action="action_picking_tree_incoming_qc"/>
+
+    <!--DELIVERY QC-->
+    <record id="action_picking_tree_outgoing_qc" model="ir.actions.act_window">
+        <field name="name">Deliveries</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="domain">[('check_ids', '!=', False), ('picking_type_code', '=', 'outgoing')]</field>
+        <field name="context">{'contact_display': 'partner_address', 'restricted_picking_type_code': 'outgoing',
+                               'search_default_qc_check_picking': 1}</field>
+        <field name="view_id" ref="qc_stock_picking_tree"/>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <menuitem id="menu_outgoing_qc"
+              name="Deliveries"
+              sequence="2"
+              parent='menu_root_functional_qc'
+              action="action_picking_tree_outgoing_qc"/>
+
+</odoo>

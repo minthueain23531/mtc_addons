@@ -1,0 +1,6 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_innovix_dynamic_approval,innovix.dynamic.approval,model_innovix_dynamic_approval,,1,1,1,1
+access_innovix_dynamic_approval_line,innovix.dynamic.approval.line,model_innovix_dynamic_approval_line,,1,1,1,1
+access_innovix_dynamic_approval_state,innovix.dynamic.approval.state,model_innovix_dynamic_approval_state,,1,1,1,1
+access_innovix_dynamic_approval_mixin,innovix.dynamic.approval.mixin,model_innovix_dynamic_approval_mixin,,1,1,1,1
+access_innovix_dynamic_approval_wizard,innovix.dynamic.approval.wizard,model_innovix_dynamic_approval_wizard,,1,1,1,1

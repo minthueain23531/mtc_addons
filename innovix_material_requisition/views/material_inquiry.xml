@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record model="ir.ui.view" id="view_material_inquiry_form">
+        <field name="name">material.inquiry.form</field>
+        <field name="model">material.inquiry</field>
+        <field name="arch" type="xml">
+            <form string="Material Inquiry">
+                <header>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_confirm" invisible="state != 'submit'" string="Confirm" type="object"
+                            class="btn-primary"/>
+                    <button name="action_manual_close_wizard" invisible="state != 'confirmed'" string="Close"
+                            type="object" class="btn-primary"/>
+                    <button name="action_draft" invisible="state != 'cancel'" string="Reset to Draft" type="object"/>
+                    <button name="action_cancel_wizard" invisible="state not in ('draft', 'submit', 'confirmed')" string="Cancel"
+                            type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="name"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_type_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="company_id" readonly="state != 'draft'"/>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="department_id" readonly="state != 'draft'"/>
+                            <field name="user_id" readonly="state != 'draft'" invisible="1"/>
+
+
+                        </group>
+                        <group>
+                            <field name="country_id" readonly="state != 'draft'"/>
+                            <field name="location_id" readonly="state != 'draft'"/>
+                            <!--                            <field name="standard" readonly="state != 'draft'"/>-->
+                            <field name="shipment_date" readonly="state != 'draft'"/>
+                            <field name="create_date" readonly="state != 'draft'"/>
+                            <field name="type" widget="radio" readonly="state != 'draft'" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products" name="products">
+                            <field name="line_ids">
+                                <list string="Products" editable="bottom">
+                                    <field name="toggle_product_flag" invisible="1"/>
+                                    <field name="product_code"
+                                           readonly="parent.state in ('done', 'submit', 'confirmed') or toggle_product_flag in ('description')"/>
+                                    <field name="categ_id" optional="hide"/>
+                                    <field name="product_id" domain="[
+                                                ('purchase_ok', '=', True),
+                                                '|',
+                                                ('categ_id.order_type', '=', parent.order_type_id),
+                                                ('categ_id.order_type', '=', False)
+                                            ]"
+                                           context="{'display_default_code': False}"
+                                           readonly="parent.state in ('done', 'submit', 'confirmed')"/>
+                                    <field name="product_description" invisible="product_description == ''"
+                                           readonly="parent.state in ('done', 'submit', 'confirmed') or toggle_product_flag in ('code')"/>
+                                    <field name="specification" readonly="parent.state in ('done', 'submit', 'confirmed')"/>
+                                    <field name="product_grade" optional="hide"
+                                           readonly="1" force_save="1"/>
+                                    <field name="coating_id" optional="hide"
+                                           readonly="1" force_save="1"/>
+                                    <field name="model_id" optional="hide"
+                                           readonly="1" force_save="1"/>
+                                    <field name="brand_id" optional="hide"
+                                           readonly="1" force_save="1"/>
+                                    <field name="ft_ton" readonly="parent.state in ('done', 'submit', 'confirmed')"
+                                           optional="show"/>
+                                    <field name="color_id" readonly="1" force_save="1" optional="show"/>
+                                    <field name="pr_qty" readonly="parent.state not in ('submit', 'confirmed')"/>
+                                    <field name="qty" readonly="parent.state in ('done', 'submit', 'confirmed')"/>
+                                    <field name="purchased_qty" readonly="parent.state not in ('submit', 'confirmed')"
+                                           optional="show"/>
+                                    <field name="balance_qty" readonly="parent.state not in ('submit', 'confirmed')"
+                                           optional="show"/>
+                                    <!--                                    <field name="allow_uom_ids" column_invisible="True"/>-->
+                                    <field name="product_uom_id" string="UOM" groups="uom.group_uom" optional="show"
+                                           required="product_id" readonly="parent.state in ('done', 'submit','confirmed')"/>
+                                    <field name="remark" readonly="parent.state in ('done')" optional="show"/>
+                                </list>
+
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_qty_by_base" readlonly="1"/>
+                                <field name="total_qty_by_uom" readlonly="1"/>
+                            </group>
+                            <separator string="Terms and Conditions"/>
+                            <field name="description" class="oe-bordered-editor"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_material_inquiry_tree">
+        <field name="name">material.inquiry.list</field>
+        <field name="model">material.inquiry</field>
+        <field name="arch" type="xml">
+            <list string="Material Inquiry" sample="1">
+                <field name="name" string="Sr No."/>
+                <field name="employee_id" optional="show"/>
+                <field name="department_id"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <field name="order_type_id" optional="show"/>
+                <field name="total_qty_by_uom"/>
+                <field name="total_purchased_qty"/>
+                <field name="total_balance_qty"/>
+                <field name="date" optional="show" column_invisible="True"/>
+                <field name="state" optional="show" widget='badge' decoration-success="state == 'done'"
+                       decoration-info="state not in ('done', 'cancel')"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_material_inquiry">
+        <field name="name">Material Inquiry</field>
+        <field name="res_model">material.inquiry</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+            id="menu_material_inquiry" sequence="2"
+            parent="innovix_material_requisition.menu_material_requisition_sub_root"
+            action="action_material_inquiry"/>
+
+</odoo>

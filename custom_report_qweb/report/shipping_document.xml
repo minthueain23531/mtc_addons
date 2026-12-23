@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="shipping_document_static">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="document">
+                <t t-call="custom_report_qweb.custom_external_layout_logo">
+                    <t t-set="doc" t-value="document"/>
+                    <div class="page" style="font-family: Arial, sans-serif; text-align: center; font-weight: bold; font-size: 12">
+                        <div style="color:black">MOTTAMA TRADING COMPANY LIMITED</div>
+                        <div style="color:black">OVERSEA SHIPPING DOCUMENT REQUIREMENT</div>
+                    </div>
+
+                    <br/>
+                    <br/>
+
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 9pt;">
+                        <p>
+                            <b style="font-size: 9pt; font-weight: bold">Department Name :</b>
+                            <b style="font-size: 9pt;">
+                                <t t-esc="document.department_id.name"/>
+                            </b>
+                        </p>
+                        <br/>
+                        <table style="width:100%; border-collapse: collapse; border: 1px solid black;">
+                            <thead style="background:#000046">
+                                <tr style="font-size:9;">
+                                    <th style="border: 1px solid black; padding: 8px; text-align: center; color:white;">
+                                        <b>No.</b>
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 8px; text-align: left; color:white;">
+                                        <b>Document Name</b>
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 8px; text-align: left; color:white;">
+                                        <b>File Location/File Reference No:</b>
+                                    </th>
+                                    <th style="border: 1px solid black; padding: 8px; text-align: left; color:white;">
+                                        <b>Remark</b>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="document.document_line" t-as="d">
+                                    <tr style="font-size:9;">
+                                        <td style="border: 1px solid black; padding: 8px; text-align: center;">
+                                            <span t-esc="i"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 8px;">
+                                            <span t-esc="d.document_id.name"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 8px;">
+                                            <span t-esc="d.file_location"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 8px;">
+                                            <span t-esc="d.remark"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="i" t-value="i+1"/>
+                                </t>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <table style="border-collapse: separate; border-spacing: 0; border:none; width:100%;">
+                            <tbody>
+                                <tr style="font-size:9;">
+                                    <td colspan="2"
+                                        style="width: 50%; padding: 8px;  ">
+                                        <b>Prepared By</b>
+                                    </td>
+                                    <td colspan="2"
+                                        style="width: 50%; padding: 8px;">
+                                        <b>Approved By</b>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:9;">
+                                    <td style="width: 12.5%; padding: 8px; ">Date</td>
+                                    <td style="width: 37.5%; padding: 8px; ">
+                                        <span t-esc="document.prepared_date.strftime('%d/%m/%Y') if document.prepared_date else ''"/>
+                                    </td>
+                                    <td style="width: 12.5%; padding: 8px; ">Date</td>
+                                    <td style="width: 37.5%; padding: 8px; ">
+                                        <span t-esc="document.approved_date.strftime('%d/%m/%Y') if document.approved_date else ''"/>
+                                    </td>
+                                </tr>
+                                <br></br>
+                            </tbody>
+                        </table>
+                        <!-- Footer Section -->
+                        <t t-set="footer_label_1" t-value="'Issue Date'"/>
+                        <t t-set="footer_value_1"
+                           t-value="document.prepared_date.strftime('%d/%m/%Y') if document.prepared_date else ''"/>
+                        <t t-set="footer_label_2" t-value="'Effective Date'"/>
+                        <t t-set="footer_value_2"
+                           t-value="document.approved_date.strftime('%d/%m/%Y') if document.approved_date else ''"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

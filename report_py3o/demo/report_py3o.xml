@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2016 ACSONE SA/NV
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_users_report_py3o" model="ir.actions.report">
+        <field name="name">Py3o Demo Report</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">res.users</field>
+        <field name="report_name">py3o_user_info</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/res_user.odt</field>
+        <field
+                name="print_report_name"
+        >object.name.replace(' ', '_') + '-demo.odt'
+        </field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="invoice_with_tax_py3o" model="ir.actions.report">
+        <field name="name">Sale Invoice With Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">account.move</field>
+        <field name="report_name">py3o_invoice_with_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/invoice_with_tax.odt</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="invoice_without_tax_py3o" model="ir.actions.report">
+        <field name="name">Sale Invoice Without Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">account.move</field>
+        <field name="report_name">py3o_invoice_without_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/invoice_without_tax.odt</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="digital_safe_box_py3o" model="ir.actions.report">
+        <field name="name">Digital Safe Box</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_name">py3o_digital_safe_box</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/digital_safe_box.odt</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="safe_box_py3o" model="ir.actions.report">
+        <field name="name">Safe Box</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_name">py3o_safe_box</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/safe_box.odt</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="shipping_documents_py3o" model="ir.actions.report">
+        <field name="name">Shipping Document Requirement</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">shipping.document</field>
+        <field name="report_name">py3o_shipping_documents</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/shipping_documents.odt</field>
+        <field name="binding_model_id" ref="documentation_internal.model_shipping_document"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="material_requisition_py3o" model="ir.actions.report">
+        <field name="name">Material Requisition</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">material.requisition</field>
+        <field name="report_name">py3o_material_requisition</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/material_requisition.odt</field>
+        <field name="binding_model_id" ref="innovix_material_requisition.model_material_requisition"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="material_inquiry_py3o" model="ir.actions.report">
+        <field name="name">Material Inquiry</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">material.inquiry</field>
+        <field name="report_name">py3o_material_inquiry</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/material_inquiry_print.odt</field>
+        <field name="binding_model_id" ref="innovix_material_requisition.model_material_inquiry"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="purchase_request_py3o" model="ir.actions.report">
+        <field name="name">Purchase Request</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">purchase.request</field>
+        <field name="report_name">py3o_purchase_request</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/purchase_request.odt</field>
+        <field name="binding_model_id" ref="purchase_internal.model_purchase_request"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="request_for_quotation_py3o" model="ir.actions.report">
+        <field name="name">Request for Quotation</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">purchase.requisition</field>
+        <field name="report_name">py3o_purchase_requisition</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/purchase_requisition.odt</field>
+        <field name="binding_model_id" ref="purchase_requisition.model_purchase_requisition"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="psc_py3o" model="ir.actions.report">
+        <field name="name">Purchase Supplier Comparison</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">purchase.supplier.comparison</field>
+        <field name="report_name">py3o_psc</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/psc.odt</field>
+        <field name="binding_model_id" ref="innovix_purchase_supplier_comparison.model_purchase_supplier_comparison"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="purchase_quotation_py3o" model="ir.actions.report">
+        <field name="name">Quotation</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">purchase.order</field>
+        <field name="report_name">py3o_purchase_quotation</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/purchase_quotation.odt</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="purchase_order_py3o" model="ir.actions.report">
+        <field name="name">Purchase Order</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">purchase.order</field>
+        <field name="report_name">py3o_purchase_order</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/purchase_order.odt</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="goods_received_py3o" model="ir.actions.report">
+        <field name="name">Good Received Voucher</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_name">py3o_goods_received</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/good_received.odt</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="bill_py3o" model="ir.actions.report">
+        <field name="name">Vendor Bill</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">account.move</field>
+        <field name="report_name">py3o_bill</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/bill.odt</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="job_order_py3o" model="ir.actions.report">
+        <field name="name">Job Order</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">mrp.production</field>
+        <field name="report_name">py3o_job_order</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/job_order.odt</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+    </record>
+<!--    for sale report-->
+    <record id="sale_demand_py3o" model="ir.actions.report">
+        <field name="name">Sale Demand</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">sale.demand</field>
+        <field name="report_name">py3o_sale_demand</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_demand.odt</field>
+        <field name="binding_model_id" ref="sale_internal.model_sale_demand"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="shipping_note_py3o" model="ir.actions.report">
+        <field name="name">SHIPPING Order Tempo With Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">order.tempo</field>
+        <field name="report_name">py3o_shipping_note</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/shipping_note.odt</field>
+        <field name="binding_model_id" ref="shipping_order_temporary.model_order_tempo"/>
+        <field name="binding_type">report</field>
+    </record>
+     <record id="shipping_note_without_tax_py3o" model="ir.actions.report">
+        <field name="name">SHIPPING Order Tempo Without Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">order.tempo</field>
+        <field name="report_name">py3o_shipping_note_without_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/shipping_note_without_tax.odt</field>
+        <field name="binding_model_id" ref="shipping_order_temporary.model_order_tempo"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="packing_lists_tax_py3o" model="ir.actions.report">
+        <field name="name">SHIPPING NOTE With Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">packing.lists</field>
+        <field name="report_name">py3o_packing_lists_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/packing_lists_tax.odt</field>
+        <field name="binding_model_id" ref="stock_packing_lists.model_packing_lists"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="packing_lists_py3o" model="ir.actions.report">
+        <field name="name">SHIPPING NOTE Without Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">packing.lists</field>
+        <field name="report_name">py3o_packing_lists</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/packing_lists.odt</field>
+        <field name="binding_model_id" ref="stock_packing_lists.model_packing_lists"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="sale_return_py3o" model="ir.actions.report">
+        <field name="name">Sale Return</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">stock.sale.return</field>
+        <field name="report_name">py3o_sale_return</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_return.odt</field>
+        <field name="binding_model_id" ref="stock_return_enhancement.model_stock_sale_return"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="sale_quotation_py3o" model="ir.actions.report">
+        <field name="name">SALES QUOTATION WITH TAX</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">sale.order</field>
+        <field name="report_name">py3o_sale_quotation</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_quotation.odt</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="sale_quotation_without_tax_py3o" model="ir.actions.report">
+        <field name="name">SALES QUOTATION WITHOUT TAX</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">sale.order</field>
+        <field name="report_name">py3o_sale_quotation_without_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_quotation_without_tax.odt</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="order_confirmation_py3o" model="ir.actions.report">
+        <field name="name">Sale Order With Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">sale.order</field>
+        <field name="report_name">py3o_order_confirmation</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_confirmation.odt</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="order_without_tax_py3o" model="ir.actions.report">
+        <field name="name">Sale Order Without Tax</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">sale.order</field>
+        <field name="report_name">py3o_order_without_tax</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/sale_without_tax.odt</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="delivery_order_py3o" model="ir.actions.report">
+        <field name="name">Delivery Order</field>
+        <field name="type">ir.actions.report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_name">py3o_delivery_order</field>
+        <field name="report_type">py3o</field>
+        <field name="py3o_filetype">pdf</field>
+        <field name="module">report_py3o</field>
+        <field name="py3o_template_fallback">demo/delivery_order.odt</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+
+    <!--    <record id="maintenance_request_py3o" model="ir.actions.report">-->
+    <!--        <field name="name">Maintenance Request</field>-->
+    <!--        <field name="type">ir.actions.report</field>-->
+    <!--        <field name="model">maintenance.request</field>-->
+    <!--        <field name="report_name">py3o_maintenance_request</field>-->
+    <!--        <field name="report_type">py3o</field>-->
+    <!--        <field name="py3o_filetype">pdf</field>-->
+    <!--        <field name="module">report_py3o</field>-->
+    <!--        <field name="py3o_template_fallback">demo/maintenance_request.odt</field>-->
+    <!--        <field name="binding_model_id" ref="maintenance.model_maintenance_request"/>-->
+    <!--        <field name="binding_type">report</field>-->
+    <!--    </record>-->
+
+
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_quality_check_wizard_inherit_innovix_qc" model="ir.ui.view">
+        <field name="name">quality.check.wizard.inherit.innovix.qc</field>
+        <field name="model">quality.check.wizard</field>
+        <field name="inherit_id" ref="quality_control.view_quality_check_wizard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="disable_autofocus">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="replace">
+                <field name="note" style="pointer-events: none;"/>
+            </xpath>
+            <xpath expr="//footer" position="inside">
+                <button name="do_pass" type="object" class="btn-success " string="Yes"
+                        invisible="quality_state != 'none' or test_type != 'yesno'" data-hotkey="w"/>
+                <button name="do_fail" type="object" class="btn-danger" string="No"
+                    invisible="quality_state != 'none' or test_type != 'yesno'" data-hotkey="k"/>
+                <button name="not_applicable" type="object" class="btn-success" string="Not Applicable"
+                        invisible="quality_state != 'none' or inspection_type != 'mill_test'"/>
+            </xpath>
+            <xpath expr="//group" position="before">
+                <div class="d-flex justify-content-between items-center">
+                    <div>
+                        <field name="is_lot_product" invisible="1" />
+                        <field name="product_id" />
+                        <field class="w-100" name="move_line_id" invisible="inspection_type != 'detailed' or is_lot_product != True" domain="[('product_id','=',product_id),('picking_id','=',picking_id)]"  placeholder="Product with lot ..."/>
+                    </div>
+                    <div invisible="inspection_type != 'detailed'">
+<!--                        <label for="root_cause" string="Root Cause"/>-->
+                        <field class="w-100" name="root_cause" placeholder="Root Cause ..."/>
+                    </div>
+                    <div invisible="inspection_type != 'detailed'">
+<!--                        <label for="root_cause" string="Issue Type"/>-->
+                        <field class="w-100" name="issue_type" placeholder="Issue Type ..."/>
+                    </div>
+                    <div invisible="inspection_type != 'detailed'">
+<!--                        <label for="root_cause" string="Measure"/>-->
+                        <field class="w-100" name="measure_no" placeholder="Measure ..."/>
+                    </div>
+
+                    <div invisible="inspection_type not in ('visual', 'mill_test')">
+                        <label for="check_number" string="Number : "/>
+                        <field class="ms-2" name="check_number" placeholder="Number ..." required="inspection_type == 'visual'" />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quality_check_wizard_failure_plain_message" model="ir.ui.view">
+        <field name="name">quality.check.wizard.failure.plain.message</field>
+        <field name="model">quality.check.wizard</field>
+        <field name="inherit_id" ref="quality_control.quality_check_wizard_form_failure"/>
+        <field name="arch" type="xml">
+            <field name="failure_message" position="replace">
+                <field name="failure_message_text" nolabel="1" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

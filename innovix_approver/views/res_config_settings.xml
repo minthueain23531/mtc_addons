@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.account.internal</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app" position="inside">
+                <div id="approver_users">
+                    <block title="Approve Level" name="users_setting_container">
+                        <setting id="approve_users_setting">
+                            <div>
+                                <label for="approver_1_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_1_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+
+                            <div>
+                                <label for="approver_2_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_2_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+                            <div>
+                                <label for="approver_3_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_3_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+
+                            <div>
+                                <label for="approver_4_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_4_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+
+                            <div>
+                                <label for="approver_5_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_5_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+                            <div>
+                                <label for="approver_6_ids" class="col-lg-3 o_light_label"/>
+                                <field name="approver_6_ids" context="{'active_test': False}" widget="many2many_tags"
+                                               options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                            </div>
+
+                        </setting>
+                    </block>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

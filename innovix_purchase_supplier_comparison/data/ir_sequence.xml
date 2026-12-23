@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="seq_purchase_supplier_comparison" model="ir.sequence">
+        <field name="name">Purchase Supplier Comparison</field>
+        <field name="code">purchase.supplier.comparison</field>
+        <field name="prefix">PSC</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

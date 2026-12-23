@@ -1,0 +1,8 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_material_requisition,access_material_requisition,model_material_requisition,base.group_user,1,1,1,1
+access_material_inquiry,access_material_inquiry,model_material_inquiry,base.group_user,1,1,1,1
+access_material_inquiry_line,access_material_inquiry_line,model_material_inquiry_line,base.group_user,1,1,1,1
+access_material_requisition_items,access_material_requisition_items,model_material_requisition_items,base.group_user,1,1,1,1
+access_mr_request_compare_report,access.mr.request.compare.report,model_mr_request_compare_report,base.group_user,1,1,1,1
+access_mr_request_type,access.mr.request.type,model_mr_request_type,base.group_user,1,1,1,1
+access_mr_request_type_line,access.mr.request.type.line,model_mr_request_type_line,base.group_user,1,1,1,1

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_account_report_test_python" model="ir.actions.client">
+        <field name="name">Cash Flow Statement (Indirect Method)</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_custom.cash_flow_indirect_report')}" />
+    </record>
+    <menuitem id="menu_account_report_htest_python"
+              parent="account.account_reports_legal_statements_menu" name="Cash Flow Statement (Indirect Method)"
+              action="action_account_report_test_python" groups="account.group_account_readonly"/>
+
+
+    <record id="action_account_report_custom_statement_of_changes_in_equity" model="ir.actions.client">
+        <field name="name">Statement of Changes in Equity</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_custom.custom_soce_report')}" />
+    </record>
+    <menuitem id="menu_action_account_report_custom_statement_of_changes_in_equity"
+              parent="account.account_reports_legal_statements_menu" name="Statement of Changes in Equity"
+              action="action_account_report_custom_statement_of_changes_in_equity" groups="account.group_account_readonly"/>
+
+
+<!--  gross profit report-->
+
+    <record id="action_account_report_gross_profit" model="ir.actions.client">
+        <field name="name">Gross Profit Report</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('account_reports_custom.sale_and_cogs_report')}" />
+    </record>
+
+     <menuitem id="menu_account_report_gross_profit"
+              parent="account.account_reports_legal_statements_menu" name="Gross Profit Report"
+              action="action_account_report_gross_profit" groups="account.group_account_readonly"/>
+
+</odoo>

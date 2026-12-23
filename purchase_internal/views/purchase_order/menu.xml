@@ -1,0 +1,50 @@
+<odoo>
+    <record id="purchase.menu_purchase_rfq" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+    </record>
+    <record id="purchase.menu_purchase_form_action" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+    </record>
+    <menuitem id="menu_purchase_request"
+              name="Purchase Request"
+              sequence="1"
+              parent="purchase.menu_procurement_management"
+              action="action_purchase_request"/>
+
+    <menuitem id="menu_purchase_request_for_sale"
+              name="Purchase Request"
+              sequence="12"
+              parent="sale.sale_menu_root"
+              action="action_purchase_request"/>
+
+    <menuitem action="purchase.purchase_rfq"
+              id="menu_purchase_rfq_custom"
+              parent="purchase.menu_procurement_management"
+              sequence="13"/>
+
+    <menuitem action="purchase.purchase_form_action"
+              id="menu_purchase_form_action_custom"
+              parent="purchase.menu_procurement_management"
+              sequence="14"/>
+    <record id="purchase_internal.menu_purchase_rfq_custom" model="ir.ui.menu">
+        <field name="name">Quotation</field>
+    </record>
+<!--    for product category menu-->
+    <menuitem id="menu_purchase_product_category_level1"
+              name="Main Categories"
+              parent="purchase.menu_product_category_config_purchase"
+              sequence="1"
+              action="product_internal.action_product_category_level1"/>
+    <menuitem id="menu_purchase_product_category_level2"
+              name="Group Categories"
+              parent="purchase.menu_product_category_config_purchase"
+              sequence="2"
+              action="product_internal.action_product_category_level2"/>
+    <menuitem id="menu_purchase_product_category_level3"
+              name="Sub Categories"
+              parent="purchase.menu_product_category_config_purchase"
+              sequence="3"
+              action="product_internal.action_product_category_level3"/>
+
+
+</odoo>

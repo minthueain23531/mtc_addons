@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_move_import_wizard,access_stock_move_import_wizard,model_stock_move_import_wizard,base.group_user,1,1,1,1
+access_internal_transfer_operation_type_warning_wizard,access_internal_transfer_operation_type_warning_wizard,model_internal_transfer_operation_type_warning_wizard,,1,1,1,1

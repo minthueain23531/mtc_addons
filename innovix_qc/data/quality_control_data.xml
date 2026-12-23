@@ -1,0 +1,8 @@
+<odoo>
+    <data noupdate="1">
+        <record id="innovix_qc.test_type_yesno" model="quality.point.test_type">
+            <field name="name">Yes - No</field>
+            <field name="technical_name">yesno</field>
+        </record>
+    </data>
+</odoo>
